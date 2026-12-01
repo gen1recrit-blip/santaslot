@@ -13,6 +13,12 @@
             "weights": "lookUpTable_bonus_0.csv"
         },
         {
+            "name": "christmas",
+            "cost": 250.0,
+            "events": "books_christmas.jsonl.zst",
+            "weights": "lookUpTable_christmas_0.csv"
+        },
+        {
             "name": "extremebonus",
             "cost": 400.0,
             "events": "books_extremebonus.jsonl.zst",
@@ -23,12 +29,6 @@
             "cost": 600.0,
             "events": "books_miracle.jsonl.zst",
             "weights": "lookUpTable_miracle_0.csv"
-        },
-        {
-            "name": "christmas",
-            "cost": 250.0,
-            "events": "books_christmas.jsonl.zst",
-            "weights": "lookUpTable_christmas_0.csv"
         }
     ]
 }

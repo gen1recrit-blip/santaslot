@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.0 - Mr. & Mrs. Claus (2026-12-01)
+
+A full rework after the first review.
+
+- The board is 7 across and 5 down, see-through, with the multipliers shown as small badges over the symbols.
+- 10 paying symbols: Snowman, Christmas Tree, Reindeer, Gingerbread Man, Stuffed Stocking, A, K, Q, J, 10. The Candy Cane,
+  Jingle Bell and Holly are gone, so clusters land more often: about 1 base spin in 2.5 wins (was 1 in 3.2).
+- New in the base game: Santa's Toss (Santa wakes at the bar and throws 1-3 presents onto the board), Mrs. Claus's Touch
+  (every copy of one card symbol turns into one high symbol) and Together (both on one spin: every value laid that spin is
+  doubled). They replace Present Line. Santa's Sleigh, Santa's Sack and the Middle Present are gone. Present Avalanche stays.
+- The Blizzard plays differently now: the squares a present bursts onto freeze, and each one grows by +5 every time a
+  winning cluster lands on it. Snowed In and Christmas Morning are as before.
+- The Christmas Miracle always pays: it never lands without a winning cluster.
+- New Mr. and Mrs. Claus drawings, a new window scene, Christmas lights, a grey glass bar, the Smukiez opening ident.
+- Christmas Morning's fire is animated. TOTAL WIN and the big-win pop-ups are new ("Frosted Ice"): large icy numbers over a
+  dimmed game with falling snow, no icon rain.
+- "Line Drops" are now called Cluster Drops.
+- Sounds: every bell, jingle and voice line was replaced by softer wood, snow and marimba sounds; background music added.
+- Math v17: every mode 96.70% RTP, max win 10,000x.
+
 ## v1.7 - Mr. & Mrs. Claus (2026-11-09)
 
 - The win amount that pops up over a winning cluster's line is now in the multipliers' own colours: the green of the
