@@ -7514,11 +7514,19 @@ const handlers = {
       // (owner, 2026-12-02: "remove the symbol when the dirt comes out") what the shovel digs up - never another
       // shovel - is gone the moment its heap has landed on it: buried, so the cell is empty when the dirt clears
       const buried = new Set((ev.burned || []).filter(p => !isMe(p) && !isZP(p)).map(p => rc(p).join(",")));
+      // (owner, 2026-12-02: "dont throw the dirt on the symbol if it doesnt disappear. but still give it the multiplier")
+      // a symbol the dig leaves standing - another shovel, a clover, a coin... - gets no clod and no heap: only the cells
+      // whose symbol goes (and the empty ones) are covered. Its cell still doubles with the rest (applyCells below).
+      const stays = (r2, y2) => {
+        const s = shownSym[r2] && shownSym[r2][y2];
+        return !!(s && s.name && s.name !== "X") && !(r2 === zr && y2 === zy) && !buried.has(r2 + "," + y2);
+      };
+      const dirt = new Set([...mine].filter(k => { const [dx, dy] = k.split(":").map(Number); return !stays(zr + dx, zy + dy); }));
       let clearing = false;
-      const fx = symFx("shovel", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
+      const fx = symFx("shovel", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => dirt.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
       setCell(zr, zy, { name: "X" });   // (the clip's own shovel, in the same pose, takes its place)
       fx.at("stab").then(() => { sfx("shovelDig"); Cam.punch(me, .4); });
-      for (const k of mine) {
+      for (const k of dirt) {
         const [dx, dy] = k.split(":").map(Number), r2 = zr + dx, y2 = zy + dy;
         fx.at("land:" + k).then(() => {
           sfxGap("dirtThud", 45, .92 + ((dx + dy + 2) % 4) * .05); flashCells([[r2, y2]], "#C98B4E");
@@ -7530,7 +7538,7 @@ const handlers = {
       boardFlash("multi", 16);
       tick(`<b>MAGIC SHOVEL</b> — 3x3 dug up`);
       // another shovel inside this 3x3 doesn't break (its cell doubles like the rest; the math keeps it out of
-      // `burned`): it shakes the dirt off with a flash and digs its own 3x3 next
+      // `burned`): no dirt lands on it, it flashes and digs its own 3x3 next
       const tough = (ev.cells || []).filter(p => !isMe(p) && isZP(p));
       await fx.at("hold");
       // (owner, 2026-12-02: "remove the dirt as soon as the animation's done") the last heap has landed: they all
@@ -8068,12 +8076,14 @@ const handlers = {
     const area = [];
     for (let r = ev.reel - 1; r <= ev.reel + 1; r++) for (let y = ev.row - 2; y <= ev.row; y++) if (r >= 0 && r < REELS && y >= 0 && y < ROWS) area.push([r, y]);
     // the same dig as the base game's (symfx "shovel"): a heap of soil on every cell of its 3x3, the coins under them buried
-    const mine = new Set(area.map(([r, y]) => (r - zr) + ":" + (y - zy)));
+    const buried = new Set((ev.burned || []).map(d => rc(d).join(",")));
+    // (owner, 2026-12-02: no dirt on what the dig leaves standing) a coin or collector in the 3x3 that is not buried gets no heap
+    const stays = (r, y) => !!(state.fill && state.fill[r] && state.fill[r][y]) && !(r === zr && y === zy) && !buried.has(r + "," + y);
+    const mine = new Set(area.filter(([r, y]) => !stays(r, y)).map(([r, y]) => (r - zr) + ":" + (y - zy)));
     let clearing = false;
     const fx = symFx("shovel", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
     setCell(zr, zy, { name: "X" });
     fx.at("stab").then(() => sfx("shovelDig"));
-    const buried = new Set((ev.burned || []).map(d => rc(d).join(",")));
     for (const k of mine) {
       const [dx, dy] = k.split(":").map(Number), r2 = zr + dx, y2 = zy + dy;
       fx.at("land:" + k).then(() => {
