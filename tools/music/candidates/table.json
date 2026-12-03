@@ -67,23 +67,19 @@
  "total_A": {
   "ogg": "assets/music_total_A.ogg",
   "aac": "assets/music_total_A.aac",
-  "frames": 767998,
-  "head": 193135,
-  "headLen": 193135,
+  "frames": 819192,
   "aacStart": 5824,
-  "aacFrames": 971776,
-  "bpm": 120.0,
+  "aacFrames": 830464,
+  "bpm": 112.501,
   "bars": 8
  },
  "total_B": {
   "ogg": "assets/music_total_B.ogg",
   "aac": "assets/music_total_B.aac",
-  "frames": 822858,
-  "head": 209829,
-  "headLen": 209829,
+  "frames": 921602,
   "aacStart": 5824,
-  "aacFrames": 1043456,
-  "bpm": 112.0,
+  "aacFrames": 932864,
+  "bpm": 100.0,
   "bars": 8
  }
 }

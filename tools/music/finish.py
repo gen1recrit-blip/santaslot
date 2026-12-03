@@ -6,7 +6,7 @@
 import json, subprocess, sys, numpy as np, soundfile as sf
 SR = 48000
 CUES = [("base_A", "base_A4"), ("base_B", "base_B"), ("menu_A", "menu_A"), ("menu_B", "menu_B"), ("intro", "intro"),
-        ("bonus_A", "bonus_A"), ("bonus_B", "bonus_B4"), ("total_A", "total_A"), ("total_B", "total_B")]
+        ("bonus_A", "bonus_A"), ("bonus_B", "bonus_B4"), ("total_A", "total_F"), ("total_B", "total_G")]   # round 4: smooth disco-funk, lo-fi with piano (round 3's bluegrass and marimba totals were turned down)
 def dec(path):
     raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2)
