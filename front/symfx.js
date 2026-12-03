@@ -1,4 +1,4 @@
-/* symfx.js - the special symbols' effects (Gnome Rush).
+/* symfx.js - the special symbols' effects (Gnome Gold).
  *
  * The motion is authored in Blender (blender/symfx_build.py, scene "SymFX") and baked to assets/symfx/symfx.json:
  * for every clip, every moving piece's 2D matrix, opacity and "u" (travel along a line the game supplies) at 30 fps.
@@ -88,7 +88,7 @@
     let loose = 0;
     for (const t of clip.tr) {
       if (t.tag && o.only && !o.only(t.tag)) continue;
-      if (o.lite && /^(blade\d|petal|pebble|smoke)$/.test(t.s) && (loose++ & 1)) continue;
+      if (o.lite && /^(blade\d|petal|pebble|smoke|gnug\d|gcoin\d?)$/.test(t.s) && (loose++ & 1)) continue;
       tracks.push({ t, el: null, box: null, n: t.m.length / t.k, gone: false });
     }
     const make = tk => {

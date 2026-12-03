@@ -1,4 +1,4 @@
-# Gnome Rush - round 2 of the game's sounds (owner, 2026-12-02: "change the sounds i said were annoying to something
+# Gnome Gold - round 2 of the game's sounds (owner, 2026-12-02: "change the sounds i said were annoying to something
 # along the theme"). Everything here is synthesised from scratch - no samples, nothing borrowed - in the same earthy,
 # woody way as the mower / shovel / mole sounds the owner marked "fine": soil thuds, wood knocks, kalimba and marimba
 # notes, soft garden chimes, leaves and breeze. Deterministic (fixed seed). Each sound keeps the length and the loudness

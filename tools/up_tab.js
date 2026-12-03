@@ -24,7 +24,7 @@
 (() => {
   const CFG = {
     team: "smukiez",
-    game: "gnome-rush",
+    game: "gnome-gold",
     repo: "gen1recrit-blip/santaslot",              // public repo: the tab reads it without a token
     commit: "PUT-THE-FULL-40-CHARACTER-SHA-HERE",
     parts: {                               // engine.io bundle -> where it lives in the repo

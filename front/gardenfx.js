@@ -1,4 +1,4 @@
-// Gnome Rush - the garden at night, alive (owner, 2026-12-02: "make the whole background animated ... literally
+// Gnome Gold - the garden at night, alive (owner, 2026-12-02: "make the whole background animated ... literally
 // everything"). It replaces Moo From Mars's scenefx.js and keeps its interface (SceneFX.start / layout / surge / react /
 // park ...), so the rest of the game talks to it unchanged.
 //

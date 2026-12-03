@@ -1,4 +1,4 @@
-# Gnome Rush music, round 3: cut seamless loops out of Lyria takes (the same way the game's first music was made).
+# Gnome Gold music, round 3: cut seamless loops out of Lyria takes (the same way the game's first music was made).
 import json, os, subprocess, sys
 import numpy as np, librosa, soundfile as sf
 from scipy import signal

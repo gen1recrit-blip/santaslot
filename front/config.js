@@ -1,4 +1,4 @@
-// Gnome Rush - the one place to tweak timings, volumes and effect intensities (owner, 2026-11-24 final pass:
+// Gnome Gold - the one place to tweak timings, volumes and effect intensities (owner, 2026-11-24 final pass:
 // "keep all timings, volumes and effect intensities in one config file"). Loaded before everything else; the game,
 // specialfx.js and scenefx.js read these at startup. Colours are 0xRRGGBB, times are milliseconds unless noted,
 // "turbo" means the Rapid button (or a skipped round): effects then run at turboFactor of their length or are skipped.

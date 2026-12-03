@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Gnome Rush</title>
+<title>Gnome Gold</title>
 <link rel="icon" href="data:,">
 <!-- (2026-12-02, owner: "these pictures took awhile to load in") the loading screen's three cards and their titles are asked for
      first of all, before any script runs: they are what the player looks at while everything else loads -->
@@ -149,7 +149,7 @@
      on every repaint of the scene) */
   #bgwall::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    /* Gnome Rush: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
+    /* Gnome Gold: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
        background just slightly") - an even 8% shade over every plate and its overlays, hues kept */
     /* (2026-11-24, owner: "a subtle darken/vignette behind the reels so the grid is the focus") a soft shade pooled
        behind the board and the screen's edges let down a little - the art itself untouched */
@@ -269,6 +269,9 @@
   #skyfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
     -webkit-mask: url("assets/scene/sky_alpha.webp") var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat;
     mask: url("assets/scene/sky_alpha.webp") var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat; }
+  /* (owner, 2026-12-03) the gold's own life over the scene - goldLife(): twinkles, flares and jumping coins on the gold
+     lying about; all of it Blender's clips (symfx.js), set down on the plate */
+  #goldfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
   .bonusintro .wall {
     position: absolute; inset: 0; background: #2b2b2b var(--wall-img) center / cover no-repeat;
     opacity: 0; transition: opacity .65s ease;
@@ -2641,7 +2644,7 @@
      sides instead. Wider than 16:9 keeps the whole picture in view, pavement at the foot. */
   @media (max-aspect-ratio: 16/9) { :root { --wall-scale: cover; } }
   @media (max-width: 1100px) and (orientation: portrait) {
-    :root { --wall-x: 50%; }   /* Gnome Rush: the barn, centred over the board */
+    :root { --wall-x: 50%; }   /* Gnome Gold: the barn, centred over the board */
     /* (2026-11-24 polish) centred in the room over the bar, not dropped onto it: on a phone the board and its logo sat
        low under a huge hayloft; now the logo stands in the loft's hay and the board over the barn doors (a bonus's
        counter or egg gauge is part of the same centred column) */
@@ -3250,7 +3253,7 @@
   html.railside .rail:has(#fsCard.on:not(.fill)) { transform: translateY(-100%) scale(min(1.5, calc(var(--side, 400) / 190))); }
   html.railside #fsCard.fill .fuelrow { flex-direction: column; align-items: flex-start; gap: 4px; }
   html.railside .ftotal { height: 84px; padding-left: 12px; }
-  /* ---------- Gnome Rush theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
+  /* ---------- Gnome Gold theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
      colours - "make the back hud dark see through", "the bonus buy symbol cartoon farm themed", "when you click that
      button don't let it be able to scroll have it all one page ... very clean and aesthetic", "when you hover over the
      bonuses to buy make the border of the bonuses glow" ---------- */
@@ -3401,15 +3404,25 @@
   #fsCard { --ru: 1; }
   #fsCard.fill .fuelrow, html.railside #fsCard.fill .fuelrow { flex-direction: column; align-items: center; gap: 0; width: calc(318px * var(--ru)); padding: 0; border: 0; background: none; box-shadow: none; }
   /* (owner, 2026-12-02: "fix the free spins to look like the free spins in the other bonus like the 7/10 make it say 1/3
-     and remove the lanterns") MUSHROOM VILLAGE counts its spins on the free spins plate, like the other bonuses: the spin
-     being played out of its run (1/3, 2/3, 3/3; landing something starts the run again; a Lucky Clover makes it longer).
+     and remove the lanterns") MUSHROOM VILLAGE counts its spins on the free spins plate, like the other bonuses. (Later the
+     same day: it counts the spins REMAINING - 3 / 3, 2 / 3, 1 / 3, back to 3 / 3 when something lands - see gaugeShow.)
      The three lanterns on their vine are gone. The plate sits over the coin total's plaque, both sized in --ru. */
   #fsCard.on.fill { display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--ru)); }
   /* (the fill rail is drawn at about half size on a desktop - everything on it is sized in --ru - so the plate's own
      sizes are doubled here to come out the size the other bonuses' plate is on screen) */
-  #fsCard.fill .fsplate, html.sprayfx #fsCard.fill .fsplate { display: inline-flex; height: calc(176px * var(--ru)); padding: 0 calc(26px * var(--ru)); border-width: calc(6px * var(--ru)); border-radius: calc(36px * var(--ru)); }
-  #fsCard.fill .fscount { gap: calc(8px * var(--ru)); padding: 0 calc(30px * var(--ru)); }
-  #fsCard.fill .fscount .fslbl { font-size: calc(25px * var(--ru)); -webkit-text-stroke-width: calc(6px * var(--ru)); }
+  #fsCard.fill .fsplate, html.sprayfx #fsCard.fill .fsplate { display: inline-flex; height: calc(192px * var(--ru)); padding: 0 calc(26px * var(--ru)); border-width: calc(6px * var(--ru)); border-radius: calc(36px * var(--ru)); }
+  #fsCard.fill .fscount { flex-direction: column-reverse; gap: calc(9px * var(--ru)); padding: 0 calc(26px * var(--ru)); }
+  /* (owner, 2026-12-02: "this looks messed up") Two things on this plate: it was see-through, so the white spots of the
+     mushroom house behind it showed as a smudge behind the number - it is a solid panel now; and the number's pop on a
+     change (fsTick, x1.75) ran over the "/ 3" and the label under it - here it pops less and from its own centre. */
+  #fsCard.fill .fsplate, html.sprayfx #fsCard.fill .fsplate { background: linear-gradient(180deg, #4A2B17 0%, #2E190D 55%, #24130A 100%); box-shadow: 0 calc(8px * var(--ru)) calc(22px * var(--ru)) rgba(0, 0, 0, .45), inset 0 calc(3px * var(--ru)) 0 rgba(255, 220, 150, .12); }
+  #fsCard.fill #fsNow .cur { transform-origin: 50% 55%; }
+  #fsCard.fill #fsNow .cur.tick { animation: fsTickFill .42s cubic-bezier(.2, 1.3, .3, 1); }
+  @keyframes fsTickFill { 0% { scale: 1.22; color: var(--acc); } 100% { scale: 1; color: #fff; } }
+  #fsCard.fill.low #fsNow .cur.tick { animation-name: fsTickFillLow; }
+  @keyframes fsTickFillLow { 0% { scale: 1.22; color: #fff; } 100% { scale: 1; color: #FFD23C; } }
+  /* (2026-12-02) "3 / 3" over SPINS REMAINING, on two lines so the plate stays the width it was */
+  #fsCard.fill .fscount .fslbl { font-size: calc(21px * var(--ru)); line-height: 1.12; text-align: center; -webkit-text-stroke-width: calc(5px * var(--ru)); }
   #fsCard.fill #fsNow { gap: calc(9px * var(--ru)); -webkit-text-stroke-width: calc(9px * var(--ru)); }
   #fsCard.fill #fsNow .cur { font-size: calc(72px * var(--ru)); } #fsCard.fill #fsNow .of { font-size: calc(46px * var(--ru)); -webkit-text-stroke-width: calc(8px * var(--ru)); } #fsCard.fill #fsNow .tot { font-size: calc(50px * var(--ru)); }
   #fsCard.fill.low #fsNow .cur { color: #FFD23C; }   /* the last spin of the run */
@@ -3432,7 +3445,7 @@
     .ftotal, html.railside .ftotal { margin-top: 0; }
     #fsCard.fill .fsplate, html.sprayfx #fsCard.fill .fsplate { height: calc(126px * var(--ru)); padding: 0 calc(14px * var(--ru)); border-width: calc(4px * var(--ru)); border-radius: calc(26px * var(--ru)); }
     #fsCard.fill .fscount { gap: calc(5px * var(--ru)); padding: 0 calc(18px * var(--ru)); }
-    #fsCard.fill .fscount .fslbl { font-size: calc(17px * var(--ru)); -webkit-text-stroke-width: calc(4px * var(--ru)); }
+    #fsCard.fill .fscount .fslbl { font-size: calc(14.5px * var(--ru)); -webkit-text-stroke-width: calc(3.5px * var(--ru)); }
     #fsCard.fill #fsNow { -webkit-text-stroke-width: calc(7px * var(--ru)); }
     #fsCard.fill #fsNow .cur { font-size: calc(52px * var(--ru)); } #fsCard.fill #fsNow .of { font-size: calc(33px * var(--ru)); -webkit-text-stroke-width: calc(6px * var(--ru)); } #fsCard.fill #fsNow .tot { font-size: calc(36px * var(--ru)); }
   }
@@ -3668,7 +3681,7 @@
 </style>
 </head>
 <body>
-<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Gnome Rush: a mushroom house in a moonlit garden"></div></div>
+<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Gnome Gold: a mushroom house in a moonlit garden"></div></div>
 <div id="camnear" class="camlayer"></div>
 
 <div id="app">
@@ -6306,7 +6319,7 @@ function setRoundWin(v, final = false) {
 
 /* ---------- sound ---------- */
 const SFX = {
-  // (2026-11-25 follow-up pass) Gnome Rush's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
+  // (2026-11-25 follow-up pass) Gnome Gold's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
   // moo_<key>_1 - the version picked on the audition page (tools/audition); 2026-11-26 the owner's picks for the music, spin and
   // reels, Claude's for the rest at the owner's request
   // (tools/haydayhaul/sfx/judge_takes.py, scores in art/haydayhaul/sfx_audition/judge.json). Nothing from Falcos.
@@ -6386,7 +6399,7 @@ const SFX_SETS = {
   anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
-  // (2026-12-02) Gnome Rush's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
+  // (2026-12-02) Gnome Gold's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
   mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Mean Mower: two coughs on the cord, it catches, revs and tears off
   mowerCut: ["gsg_mower_cut", 1, .34, .08],      // each cell it mows
   shovelDig: ["gsg_shovel_dig", 1, .55, .05],    // the Magic Shovel biting into the ground
@@ -6470,7 +6483,7 @@ function applyVolumes() {
   if (musicBus) musicBus.gain.value = on * vol.music / 100;
 }
 /* ---------- music ---------- */
-// Five cues (Gnome Rush, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
+// Five cues (Gnome Gold, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
 // Lyria take or built by tools/music (finish.py prints these entries): the
 // base game, the bonus buy menu, the YOU WON n FREE SPINS screen, the free spins and the bonus's
 // TOTAL WIN. Every loop was cut on a beat where its end runs on like its start - lined up to the
@@ -6485,16 +6498,16 @@ function applyVolumes() {
 // game where the old loop sat, the menu under it and the bonus and its screens a little over it,
 // all well under the effects. bpm and bars give the cue's beat, so the free spins can start on one.
 const MUSIC = {
-  // (2026-12-02) Gnome Rush: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
+  // (2026-12-02) Gnome Gold: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
   // free spins loop (Lyria takes cut by tools/music; each file carries 4800 frames of its own start after its end, never played)
   base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 3252705, aacStart: 5824, aacFrames: 3263488, bpm: 85.0, bars: 24, level: 0.178 },
   menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 2272421, aacStart: 5824, aacFrames: 2283520, bpm: 81.112, bars: 16, level: 0.224 },
-  // (2026-12-02) Gnome Rush: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
+  // (2026-12-02) Gnome Gold: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
   // music3/intro_build.py): bars 1-3 play once, bars 4-11 go round. Its head ends exactly where the loop starts, so head = headLen.
   // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
   intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
   bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1676391, aacStart: 5824, aacFrames: 1687552, bpm: 109.95, bars: 16, level: 0.3 },
-  // (2026-12-02) Gnome Rush: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
+  // (2026-12-02) Gnome Gold: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
   total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 819192, aacStart: 5824, aacFrames: 830464, bpm: 112.501, bars: 8, level: 0.33 },     // .398 until 2026-11-24
 };
 const MUSIC_RATE = 48000;
@@ -7151,21 +7164,28 @@ function fitRail() {
   if (left < edge && right > left) rail.style.setProperty("--rk", Math.max(.4, (right - edge) / (right - left)).toFixed(3));
   fitGnome();   // the gnome keeps clear of it
 }
-// MUSHROOM VILLAGE's spins, on the free spins plate (owner, 2026-12-02: "like the 7/10 make it say 1/3"): the spin being played
-// out of the run it belongs to. The run is the 3 the bonus opens with; a spin that lands something starts it again (1/3);
-// a Lucky Clover's 5 spins make it longer (1/8). Display only: the spins themselves are the book's (the gauge events).
+// (owner, 2026-12-02: "i want it to say 3 / 3 spins remaining, 2 / 3 spins remaining, 1 / 3 spin remaining, then it will go
+// back up to 3 / 3 spins remaining every time a token comes out") MUSHROOM VILLAGE's plate counts the spins that REMAIN,
+// the one in play included, out of the 3 a landing sets them back to: the number drops as a spin comes up empty
+// (fillUpLand settles it), returns to 3 / 3 when something lands, and a Lucky Clover's 5 spins make both sides bigger
+// (8 / 8) until the next reset. Display only: the spins themselves are the book's (the gauge events).
+// Returns true when the number shown went down.
 function gaugeShow(fuel, reason) {
-  const run = state.fillRun || (state.fillRun = { used: 0, tot: fuel });
-  if (reason === "start" || reason === "refill") { run.used = 0; run.tot = fuel; }
-  else if (reason === "use") { run.used++; run.tot = run.used + fuel; }
-  else run.tot = Math.max(run.tot, run.used + fuel);
-  const cur = Math.max(1, run.used), was = state.fsShown;
-  paintFsCount(cur, Math.max(cur, run.tot), reason !== "retrigger");   // quiet: the gauge's own sounds play (the gauge event)
-  const c = $("fsNow").querySelector(".cur");
-  if (c && !REDUCED_MOTION && (!was || was.cur !== cur || reason === "refill")) { c.classList.remove("tick"); restyle(c); c.classList.add("tick"); }
-  $("fsCard").classList.toggle("low", fuel <= 0);
-  $("fsNow").setAttribute("aria-label", `${fuel} spin${fuel === 1 ? "" : "s"} left`);
+  const run = state.fillRun || (state.fillRun = { left: fuel, of: Math.max(3, fuel) });
+  const before = run.left;
+  run.left = reason === "use" ? fuel + 1 : fuel;   // a spin being played still counts until it has come up empty ("settle")
+  if (reason === "start" || (reason === "refill" && fuel <= 3)) run.of = Math.max(3, fuel);
+  run.of = Math.max(run.of, run.left);
+  const was = state.fsShown, dropped = run.left < before;
+  paintFsCount(run.left, run.of, reason !== "retrigger");   // quiet: the gauge's own sounds play (the gauge event)
+  const card = $("fsCard"), c = $("fsNow").querySelector(".cur");
+  if (c && !REDUCED_MOTION && (!was || was.cur !== run.left || reason === "refill")) { c.classList.remove("tick"); restyle(c); c.classList.add("tick"); }
+  const lbl = card.querySelector(".fscount .fslbl");
+  if (lbl) { lbl.textContent = ""; lbl.append(T(run.left === 1 ? "Spin" : "Spins"), document.createElement("br"), T("remaining")); }
+  card.classList.toggle("low", run.left <= 1);
+  $("fsNow").setAttribute("aria-label", `${run.left} of ${run.of} ${run.left === 1 ? "spin" : "spins"} remaining`);
   fitRail();
+  return dropped;
 }
 // the plate flashes as the run starts again or grows
 function gaugeFlash() {
@@ -7915,12 +7935,13 @@ const handlers = {
   // CHANCE: the board leans in, the rolling columns light up and stop slower, the last one held longest.
   async gauge(ev) {
     state.fuelLeft = ev.fuel;
-    gaugeShow(ev.fuel, ev.reason);
+    const dropped = gaugeShow(ev.fuel, ev.reason);
     // (owner, 2026-12-02: "doesnt take to long to start after the spins reset") each of these waits is about half what it was
     if (ev.reason === "use") {
-      sfx("gaugeTick");
-      tick(`<b>MUSHROOM VILLAGE</b> — ${ev.fuel} spin${ev.fuel === 1 ? "" : "s"} left`);
-      await hold(ev.fuel >= 2 ? 170 : ev.fuel === 1 ? 240 : 200);
+      const left = ev.fuel + 1;   // the count on the plate: this spin included
+      if (dropped) sfx("gaugeTick");
+      tick(`<b>MUSHROOM VILLAGE</b> — ${left} spin${left === 1 ? "" : "s"} remaining`);
+      await hold(dropped ? 170 : 70);   // (the number only moves here after a spin that landed something with more than 3 left)
     } else if (ev.reason === "retrigger") {   // a Lucky Clover's 5 spins (fillUpRetrigger) added to the run
       sfx("gaugeRefill"); gaugeFlash();
       await hold(300);
@@ -7962,7 +7983,7 @@ const handlers = {
     const fuel = state.fuelLeft ?? 2, tense = fuel <= 0 ? 2 : fuel === 1 ? 1 : 0;
     if (tense) state.fuelWasLow = true;
     if (tense === 2) {
-      tick(`<b>LAST CHANCE</b> — land anything to fill the gauge again`);
+      tick(`<b>LAST CHANCE</b> — land anything to get 3 spins again`);
       banner("LAST CHANCE", "land anything to refill", 900, "lastchance");
       sfx("glowPulse");
       await hold(900);
@@ -8004,6 +8025,8 @@ const handlers = {
     eachCell(el => el.classList.remove("fspin", "tense"));
     if (slow === 2) boardZoom(false);
     fillTotal(ev.boardTotal);
+    // nothing landed: that spin is spent - the plate counts down now, where the player is looking for it
+    if (!landed.length && gaugeShow(state.fuelLeft ?? 0, "settle")) { sfx("gaugeTick"); await hold(110); }
     await hold(landed.length ? 300 : 160);   // (2026-12-02: 640 / 300)
   },
 
@@ -9732,6 +9755,85 @@ const STAR_SHOTS = [   // where it starts on the night plate (fractions of the p
   };
   setTimeout(next, 3000);
 })();   // re-fit once his pictures set his shape
+// ---------- Gnome Gold: the gold is alive (owner, 2026-12-03) ----------
+// "make the gold look better animated on all of them" / (the cards) "make the gold look more animated". Every move here is
+// Blender's (blender/symfx_build.py -> symfx.json: "gold_glint", "gold_shine", "gold_flip"); this only chooses where and
+// when. Over the scene behind the board: a twinkle on some gold every moment or two, now and then a flare or a coin
+// jumping off a heap. Over the loading cards and the buy-bonus cards: twinkles on their gold.
+// (A treasure chest that opened and shut stood by the house for half an hour; the owner dropped it the same night.)
+const GOLD_SPOTS = {   // where gold lies on each plate: the middle of each patch and its half-width, half-height (fractions of the picture)
+  normal:   [[.16, .645, .04, .022], [.25, .865, .075, .05]],   // the gold in the soil of the two mole holes (owner: "only do the two holes")
+  midnight: [[.16, .645, .04, .022], [.25, .865, .075, .05]],
+  fillup:   [[.13, .826, .075, .1], [.43, .747, .04, .04], [.566, .757, .04, .04], [.895, .79, .06, .07]],
+  zombie:   [[.165, .778, .07, .075], [.439, .732, .035, .04], [.573, .751, .035, .04], [.866, .803, .07, .1]],
+  nitro:    [[.158, .817, .085, .1], [.42, .843, .045, .045], [.581, .851, .04, .045], [.847, .788, .1, .11]],
+};
+const CARD_GOLD = {    // the gold on the cards' pictures (fractions of each picture)
+  "load/bonus": [[.136, .755, .09, .033], [.814, .881, .12, .06]], "load/features": [[.613, .81, .035, .037]], "load/max": [[.319, .908, .1, .04], [.676, .613, .12, .05]],
+  "menu/chance": [[.808, .846, .11, .1]], "menu/fillup": [[.204, .726, .12, .05]], "menu/premium": [[.752, .645, .11, .044]], "menu/midnight": [[.799, .629, .1, .07]], "menu/nitro": [[.634, .755, .095, .09]],
+};
+(function goldLife() {
+  const wall = $("bgwall");
+  if (REDUCED_MOTION || !window.SymFX || !wall) return;
+  const host = document.createElement("div");
+  host.id = "goldfx"; host.setAttribute("aria-hidden", "true");
+  wall.appendChild(host);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // where the plate is on the wall: fitted like its CSS background (cover, centred - see #bgwall)
+  const fit = () => {
+    const W = host.clientWidth, H = host.clientHeight, cs = getComputedStyle(wall);
+    const k = cs.backgroundSize.split(",").pop().trim() === "contain" ? Math.min(W / 2560, H / 1440) : Math.max(W / 2560, H / 1440), iw = 2560 * k, ih = 1440 * k;
+    const pos = cs.backgroundPosition.split(",").pop().trim().split(/\s+/).map(v => /%/.test(v) ? parseFloat(v) / 100 : .5);
+    return { iw, ih, x0: (W - iw) * (pos[0] ?? .5), y0: (H - ih) * (pos[1] ?? .5) };
+  };
+  const sceneNow = () => (typeof Scene !== "undefined" && Scene.now) || "normal";
+  const spotPoint = (f, s) => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()); return [f.x0 + (s[0] + Math.cos(a) * r * s[2] * .85) * f.iw, f.y0 + (s[1] + Math.sin(a) * r * s[3] * .7) * f.ih]; };
+  // a random point on the gold of a card's picture, in px inside its card - or nothing when that part is cropped away
+  const cardPoint = img => {
+    const m = /assets\/((?:load|menu)\/\w+)\.webp/.exec(img.getAttribute("src") || ""), spots = m && CARD_GOLD[m[1]], card = img.closest(".lcard, .bc");
+    const bw = img.offsetWidth, bh = img.offsetHeight;
+    if (!spots || !card || !img.naturalWidth || !bw || !bh) return null;
+    const k = Math.max(bw / img.naturalWidth, bh / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+    const op = getComputedStyle(img).objectPosition.split(/\s+/).map(v => /%/.test(v) ? parseFloat(v) / 100 : .5);
+    const s = spots[Math.floor(Math.random() * spots.length)], a = Math.random() * 6.283, r = Math.sqrt(Math.random());
+    const px = (bw - iw) * (op[0] ?? .5) + (s[0] + Math.cos(a) * r * s[2] * .8) * iw, py = (bh - ih) * (op[1] ?? .5) + (s[1] + Math.sin(a) * r * s[3] * .7) * ih;
+    if (px < 6 || py < 6 || px > bw - 6 || py > bh - 6) return null;
+    return { host: card, x: img.offsetLeft + px, y: img.offsetTop + py, size: Math.max(44, bw * .34) };
+  };
+  const slow = FX_LITE ? 1.8 : 1;
+  let tGlint = 1500, tShine = 5000, tFlip = 7000, tCard = 1200, last = performance.now();
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(1500, now - last);
+    last = now;
+    if (document.hidden || !SymFX.ready()) return;
+    // the cards: the loading screen's three, and the buy-bonus cards while that panel is open
+    if ((tCard -= dt) <= 0) {
+      tCard = rnd(380, 820) * slow;
+      const pics = [...document.querySelectorAll(".features .lpic, #bonusWrap .bcart")].filter(i => i.offsetWidth > 0 && i.getClientRects().length);
+      const c = pics.length && cardPoint(pics[Math.floor(Math.random() * pics.length)]);
+      if (c) SymFX.play("gold_glint", { host: c.host, x: c.x, y: c.y, ux: c.size, uy: c.size, size: c.size, flip: Math.random() < .5 });
+    }
+    if (screensUp()) return;   // the opening screens cover the garden
+    const f = fit(), spots = GOLD_SPOTS[sceneNow()] || [];
+    if (!spots.length) return;
+    const pick = () => spots[Math.floor(Math.random() * spots.length)];
+    if ((tGlint -= dt) <= 0) {
+      tGlint = rnd(260, 680) * slow;
+      const [x, y] = spotPoint(f, pick()), size = f.iw * rnd(.042, .07);
+      SymFX.play("gold_glint", { host, x, y, ux: size, uy: size, size, flip: Math.random() < .5 });
+    }
+    if ((tShine -= dt) <= 0) {
+      tShine = rnd(3000, 6200) * slow;
+      const [x, y] = spotPoint(f, pick()), size = f.iw * .04;
+      SymFX.play("gold_shine", { host, x, y, ux: size, uy: size, size });
+    }
+    if ((tFlip -= dt) <= 0) {
+      tFlip = rnd(4500, 9000) * slow;
+      const s = pick(), hop = f.iw * .02;
+      SymFX.play("gold_flip", { host, x: f.x0 + s[0] * f.iw, y: f.y0 + (s[1] - s[3] * .3) * f.ih, ux: hop, uy: hop, size: f.iw * .05, flip: Math.random() < .5 });
+    }
+  }, 180);
+})();
 // the bonus's counter plate wanders gently, more gently, on a path of its own (its jumps are on scale)
 hoverWin(document.querySelector("#fsCard .fsplate"), { x: .35, y: .45, r: .4, s: 0, unit: "vh", pace: 2.6 }, 0,
   v => ({ transform: `translate(${v.x.toFixed(3)}vh, ${v.y.toFixed(3)}vh) rotate(${v.r.toFixed(3)}deg)` }));
@@ -10182,7 +10284,7 @@ function runFeatures() {
   const wrap = document.createElement("div");
   wrap.className = "features";
   wrap.setAttribute("role", "dialog");
-  wrap.setAttribute("aria-label", T("Gnome Rush"));
+  wrap.setAttribute("aria-label", T("Gnome Gold"));
   const card = (pic, title, alt, extra = "") =>
     `<div class="lcard"><img class="lpic" src="assets/load/${pic}.webp" alt="" draggable="false">` +
     `<i class="lplate" aria-hidden="true"></i>${extra}` +

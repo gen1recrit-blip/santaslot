@@ -1,4 +1,4 @@
-# Gnome Rush music and sound tools
+# Gnome Gold music and sound tools
 
 - `../sfx/make_v2.py` - the 71 garden sound effects (and the bonus intro's tune), synthesised from scratch. `python3 make_v2.py <out dir>`
 - `intro_build.py` - lays the bonus intro out as the game plays it (an opening once, then the loop).

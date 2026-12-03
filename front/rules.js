@@ -1,6 +1,6 @@
 /* Game rules, paytable and UI guide — the content behind the (i) button.
  *
- * Gnome Rush (DESIGN.md; the Falcos engine and math). Every number here must mirror the math's game_config.py in
+ * Gnome Gold (DESIGN.md; the Falcos engine and math). Every number here must mirror the math's game_config.py in
  * math-sdk/games/falcos once it is published; the reviewer checks wins against this page, so it must
  * never drift from the paytable the books were generated with. The paytable is ONE table (PAYS,
  * with its cluster sizes in TIERS) - update it there and the page follows. The numbers below are the
@@ -25,7 +25,7 @@ const RULES = (() => {
     L5: [0.2, 0.2, 0.3, 0.4, 0.5, 0.9, 1.4, 2.2, 4.5, 9, 18],
   };
   const NAMES = {
-    H1: "Garden Gnome", H2: "Riding Snail", H3: "Lantern", H4: "Mushroom House",
+    H1: "Garden Gnome", H2: "Riding Snail", H3: "Gold Bar", H4: "Mushroom House",
     L1: "A", L2: "K", L3: "Q", L4: "J", L5: "10",
     ZP: "Magic Shovel", ST: "Hungry Mole", GT: "Golden Mole", GP: "Mean Mower",
     FDG: "Copper Coin", FDA: "Silver Coin", FDR: "Gold Coin",
@@ -123,7 +123,7 @@ const RULES = (() => {
     const html = `
 <section>
   <h4>${t("About the game")}</h4>
-  <p>${t(`Gnome Rush is a 7-reel, 5-row video slot with cluster pays and tumbling reels. A cluster is 5 or more matching symbols touching horizontally or vertically (diagonals do not count), anywhere on the board. Every cluster pays by its symbol and size (15 or more pays the top rate), times its multiplier; then the winning symbols clear, the symbols above fall, new ones drop in, and the new board is paid again. The values below are multiples of the total bet, shown at your current bet of ${fmt(bet)}.`)}</p>
+  <p>${t(`Gnome Gold is a 7-reel, 5-row video slot with cluster pays and tumbling reels. A cluster is 5 or more matching symbols touching horizontally or vertically (diagonals do not count), anywhere on the board. Every cluster pays by its symbol and size (15 or more pays the top rate), times its multiplier; then the winning symbols clear, the symbols above fall, new ones drop in, and the new board is paid again. The values below are multiples of the total bet, shown at your current bet of ${fmt(bet)}.`)}</p>
   <div class="kvgrid">
     <div><span>RTP</span><b>${RTP}</b><small>${t("every mode")}</small></div>
     <div><span>${t("Max win")}</span><b>${x(MAX_WIN)}</b><small>${t("of the base bet, in every mode")} · ${money(MAX_WIN)}</small></div>
@@ -166,16 +166,16 @@ const RULES = (() => {
 
 <section>
   <h4>${t("Scatters")}</h4>
-  ${special("BS", "Lucky Clover", "Appears anywhere. Tokens are counted on the board a base spin ends on, and decide the bonus in this order: 3 or more Moonlight Houses start MOONLIGHT GARDEN; otherwise 4 or more Lucky Clovers start GARDEN PARTY; otherwise 3 or more tokens with at least one Moonlight House among them start MOONLIGHT GARDEN; otherwise exactly 3 Lucky Clovers start MUSHROOM VILLAGE. During GARDEN PARTY and MOONLIGHT GARDEN, a free spin that ends with 3 or more of them on the board adds 5 free spins; in MUSHROOM VILLAGE, each one that lands adds 5 spins to the gauge. It does not form clusters and has no value of its own.", social, t)}
+  ${special("BS", "Lucky Clover", "Appears anywhere. Tokens are counted on the board a base spin ends on, and decide the bonus in this order: 3 or more Moonlight Houses start MOONLIGHT GARDEN; otherwise 4 or more Lucky Clovers start GARDEN PARTY; otherwise 3 or more tokens with at least one Moonlight House among them start MOONLIGHT GARDEN; otherwise exactly 3 Lucky Clovers start MUSHROOM VILLAGE. During GARDEN PARTY and MOONLIGHT GARDEN, a free spin that ends with 3 or more of them on the board adds 5 free spins; in MUSHROOM VILLAGE, each one that lands adds 5 spins to the counter. It does not form clusters and has no value of its own.", social, t)}
   ${special("DS", "Moonlight House", "Darker and rare. 3 or more in the base game (or in a LUCKY CLOVER spin) start MOONLIGHT GARDEN, whatever else is on the board. With 1 or 2 of them, 3 or more tokens of both kinds together start MOONLIGHT GARDEN - unless 4 or more of them are Lucky Clovers: that starts GARDEN PARTY. It does not form clusters and has no value of its own.", social, t)}
 </section>
 
 <section>
   <h4>${t("Bonuses")}</h4>
-  <p><b>MUSHROOM VILLAGE</b> — ${t("Exactly 3 Lucky Clovers and no Moonlight House, or bought. A Coin collection game with its own spin counter; no cell multipliers. It opens with 3 Coins already on the board and 3 spins, and the counter shows the spin being played out of that run: 1/3, 2/3, 3/3. Every spin uses one, and any spin that lands something new (a coin or a feature) sets the spins back to 3 if fewer were left - the counter starts again at 1/3. A Lucky Clover can land in an empty cell: it adds 5 spins on top, then leaves. The bonus ends when no spins are left, or when every cell is filled. Hungry Moles stay once they land and collect the Coins next to them on every spin; a Golden Mole collects every Coin on the board on the spin it lands, then stays with its total. A Coin collected by several moles counts for each of them. Mean Mowers multiply Coins and moles in their column. At the end you win the total of every Coin left plus every mole's total, times the bet, capped at the max win.")}</p>
+  <p><b>MUSHROOM VILLAGE</b> — ${t("Exactly 3 Lucky Clovers and no Moonlight House, or bought. A Coin collection game with its own spin counter; no cell multipliers. It opens with 3 Coins already on the board and 3 spins, and the counter shows the spins remaining, the one being played included: 3/3, then 2/3, then 1/3. Every spin uses one, and any spin that lands something new (a coin or a feature) sets the spins back to 3 if fewer were left - the counter returns to 3/3. A Lucky Clover can land in an empty cell: it adds 5 spins on top, then leaves. The bonus ends when no spins are left, or when every cell is filled. Hungry Moles stay once they land and collect the Coins next to them on every spin; a Golden Mole collects every Coin on the board on the spin it lands, then stays with its total. A Coin collected by several moles counts for each of them. Mean Mowers multiply Coins and moles in their column. At the end you win the total of every Coin left plus every mole's total, times the bet, capped at the max win.")}</p>
   <p><b>GARDEN PARTY</b> — ${t("4 or more Lucky Clovers (with fewer than 3 Moonlight Houses), or bought. 10 free spins with sticky cell multipliers: a cell that reached x8 keeps x8 into the next spin and keeps growing.")}</p>
   <p><b>MOONLIGHT GARDEN</b> — ${t("3 or more Moonlight Houses; or 3 or more tokens of both kinds together with fewer than 4 Lucky Clovers (such as 2 Lucky Clovers and 1 Moonlight House); or bought. 10 free spins with sticky cell multipliers, every cell starting at x4, and Mean Mowers landing far more often. The biggest bonus in the game.")}</p>
-  <p>${t("Re-triggers: in GARDEN PARTY and MOONLIGHT GARDEN, a free spin that ends with 3 or more Lucky Clovers on the board adds 5 free spins (up to 60 free spins in all). In MUSHROOM VILLAGE, every Lucky Clover that lands adds 5 spins (the counter's run grows by 5). No bonus can start inside another.")}</p>
+  <p>${t("Re-triggers: in GARDEN PARTY and MOONLIGHT GARDEN, a free spin that ends with 3 or more Lucky Clovers on the board adds 5 free spins (up to 60 free spins in all). In MUSHROOM VILLAGE, every Lucky Clover that lands adds 5 spins to the counter. No bonus can start inside another.")}</p>
   <p class="fine">${t("Bonuses are played at the bet of the triggering spin. Every round is decided in full the moment it is placed. If the connection drops, reload the game: you can then Continue the round from its start or Skip straight to its result, and it is settled and paid either way.")}</p>
 </section>
 

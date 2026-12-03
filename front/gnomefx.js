@@ -1,4 +1,4 @@
-// Gnome Rush: the big blue gnome - the main character standing beside the board.
+// Gnome Gold: the big blue gnome - the main character standing beside the board.
 // He is rigged and animated in Blender (blender/rig2_build.py: a Rigify rig with IK legs, his pictures cut into meshes
 // with automatic weights; blender/rig2_anim.py: keyed body + spring physics on hat, beard, moustache, coat and arms).
 // The bake (assets/gnome/gnome_anim2.json) holds one small matrix per bone per frame; this file skins the same meshes
@@ -44,9 +44,12 @@
   const lin = v => { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055)); };
 
   function layout() {
-    if (!app || !host) return;
+    if (!app || !host || !g) return;
     const h = host.clientHeight || 300, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const s = h / 2060;                                  // he fills most of his box (hat tip to boots is ~1830 units; owner, 2026-12-02: "make the gnome taller")
+    // he stands a little taller than his box, feet on the same spot (hat tip to boots is ~1830 units). Owner, 2026-12-02:
+    // "make the gnome taller" (h / 2060); 2026-12-03: "make th gnome taller" (h / 1790, 15 % more), then "to tall remove 8% og
+    // his hight" (h / 1946) and, shown the two side by side, "i like the left one better": the 15 % one stays
+    const s = h / 1790;
     const cw = Math.round(UNITS_W * s), ch = Math.round(UNITS_H * s);
     app.renderer.resolution = dpr; app.renderer.resize(cw, ch);
     Object.assign(app.canvas.style, { width: cw + "px", height: ch + "px", left: ((host.clientWidth - cw) / 2).toFixed(1) + "px", top: (h - ch + FEET * s).toFixed(1) + "px" });
