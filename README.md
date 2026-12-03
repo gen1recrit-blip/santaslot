@@ -9,5 +9,7 @@ This branch (`gnome-rush`) is separate from the Mr. and Mrs. Claus files on `mai
   signed-in Files page (set `CFG.commit` first). It never publishes.
 - `tools/blender/symfx_build.py` - the Blender scene that animates the special symbols (shovel, mower, moles: gold flies out
   of the dirt) and the gold's twinkles; it bakes `front/assets/symfx/symfx.json`, which `front/symfx.js` only plays back.
+- `tools/blender/rig2_*.py` - the gnome: his rig (`rig2_build.py`), every move he makes (`rig2_anim.py`: keyed poses, then
+  damped springs on hat, beard and arms) and the bake to `front/assets/gnome/gnome_anim2.json` (`rig2_bake.py`).
 - `tools/art/` - how the gold was set into the backgrounds, the cards and the two mole holes of the night garden
   (only the changed parts are blended into the original paintings, so everything else stays pixel-identical).

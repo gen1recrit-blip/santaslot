@@ -45,12 +45,21 @@
 
   function layout() {
     if (!app || !host || !g) return;
-    const h = host.clientHeight || 300, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const h = host.clientHeight || 300; let dpr = Math.min(window.devicePixelRatio || 1, 2);
     // he stands a little taller than his box, feet on the same spot (hat tip to boots is ~1830 units). Owner, 2026-12-02:
     // "make the gnome taller" (h / 2060); 2026-12-03: "make th gnome taller" (h / 1790, 15 % more), then "to tall remove 8% og
     // his hight" (h / 1946) and, shown the two side by side, "i like the left one better": the 15 % one stays
     const s = h / 1790;
     const cw = Math.round(UNITS_W * s), ch = Math.round(UNITS_H * s);
+    // (owner, 2026-12-03: "the game feels a bit laggy") he is drawn afresh on every frame, and 15 % taller is a third more
+    // pixels. His canvas now holds exactly the pixels the screen shows of him (the page is usually drawn smaller than its
+    // own units - k0 - and he was being painted at full size and then shrunk), and never more than 2 million: what he was
+    // before he grew, at most. Nothing anyone can see; less for the graphics card to fill, sixty times a second.
+    const k0 = host.getBoundingClientRect().height / h || 1;
+    dpr *= Math.min(1, k0);
+    const px = cw * ch * dpr * dpr;
+    if (px > 2e6) dpr *= Math.sqrt(2e6 / px);
+    dpr = Math.max(.75, dpr);
     app.renderer.resolution = dpr; app.renderer.resize(cw, ch);
     Object.assign(app.canvas.style, { width: cw + "px", height: ch + "px", left: ((host.clientWidth - cw) / 2).toFixed(1) + "px", top: (h - ch + FEET * s).toFixed(1) + "px" });
     g.scale.set(s); g.position.set(cw / 2, ch - FEET * s);
@@ -146,6 +155,7 @@
       cur = "idle"; curT = 0; blend = 1; show();
       layout(); nextIdle = performance.now() + 3000;
       new ResizeObserver(layout).observe(host);
+      let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 150); });   // (the page's own scale changes with the window: his canvas keeps to the screen's pixels)
       if (window.IntersectionObserver) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(host);
       requestAnimationFrame(frame);
     } catch (e) { console.warn("the gnome is unavailable:", e.message); window.GNOME_ERROR = e.message; }
