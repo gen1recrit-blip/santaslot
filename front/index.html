@@ -6480,7 +6480,10 @@ const MUSIC = {
   // (2026-11-26) audition take base_v3_B, the owner's pick on the audition page
   base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 1843185, aacStart: 5824, aacFrames: 1849344, bpm: 99.999, bars: 16, level: 0.178 },
   menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 1771283, aacStart: 5824, aacFrames: 1777664, bpm: 104.012, bars: 16, level: 0.224 },
-  intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 749280, head: 262474, headLen: 291274, aacStart: 5824, aacFrames: 1046528, bpm: 123.005, bars: 8, level: 0.316 },
+  // (2026-12-02) Gnome Rush: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
+  // music3/intro_build.py): bars 1-3 play once, bars 4-11 go round. Its head ends exactly where the loop starts, so head = headLen.
+  // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
+  intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
   // (2026-11-26) audition take bonus_v3_B, the owner's pick on the audition page
   bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 2633142, aacStart: 5824, aacFrames: 2639872, bpm: 140.002, bars: 32, level: 0.3 },     // .355 until 2026-11-24: about 4 dB over the base game
   total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 684237, head: 419903, headLen: 477503, aacStart: 5824, aacFrames: 1168384, bpm: 134.686, bars: 8, level: 0.33 },     // .398 until 2026-11-24
@@ -6507,8 +6510,10 @@ function loadTrack(name) {
   if (musicTrack[name]) return musicTrack[name];
   const m = MUSIC[name];
   const ctx = actx || offlineDecoder();   // (2026-11-24) the base loop and the intro decode during the loading screen
-  const fromOgg = () => fetchMusic(name).then(b => decodeAudio(ctx, b)).then(buf => ({ buf, at: 0 }));
-  const fromAac = () => (OPUS_OK ? fetch(m.aac).then(r => r.arrayBuffer()) : fetchMusic(name)).then(b => decodeAudio(ctx, b))
+  // (2026-12-02) a copy of the bytes goes to the decoder: decoding empties the buffer it is handed, so a cue that had been let go
+  // (every one but the base loop) failed its second decode - a second download as AAC where Opus plays, silence where it does not
+  const fromOgg = () => fetchMusic(name).then(b => decodeAudio(ctx, b.slice(0))).then(buf => ({ buf, at: 0 }));
+  const fromAac = () => (OPUS_OK ? fetch(m.aac).then(r => r.arrayBuffer()) : fetchMusic(name).then(b => b.slice(0))).then(b => decodeAudio(ctx, b))
     .then(buf => ({ buf, at: Math.max(0, (m.aacStart - Math.max(0, m.aacFrames - buf.duration * MUSIC_RATE)) / MUSIC_RATE) }));
   musicTrack[name] = (OPUS_OK ? fromOgg().catch(fromAac) : fromAac()).catch(() => null);   // silence, never a broken round
   return musicTrack[name];

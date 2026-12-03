@@ -1,0 +1,89 @@
+{
+ "base_A": {
+  "ogg": "assets/music_base_A.ogg",
+  "aac": "assets/music_base_A.aac",
+  "frames": 3578981,
+  "aacStart": 5824,
+  "aacFrames": 3590144,
+  "bpm": 103.001,
+  "bars": 32
+ },
+ "base_B": {
+  "ogg": "assets/music_base_B.ogg",
+  "aac": "assets/music_base_B.aac",
+  "frames": 3252705,
+  "aacStart": 5824,
+  "aacFrames": 3263488,
+  "bpm": 85.0,
+  "bars": 24
+ },
+ "menu_A": {
+  "ogg": "assets/music_menu_A.ogg",
+  "aac": "assets/music_menu_A.aac",
+  "frames": 2003478,
+  "aacStart": 5824,
+  "aacFrames": 2014208,
+  "bpm": 92.0,
+  "bars": 16
+ },
+ "menu_B": {
+  "ogg": "assets/music_menu_B.ogg",
+  "aac": "assets/music_menu_B.aac",
+  "frames": 2272421,
+  "aacStart": 5824,
+  "aacFrames": 2283520,
+  "bpm": 81.112,
+  "bars": 16
+ },
+ "intro": {
+  "ogg": "assets/music_intro.ogg",
+  "aac": "assets/music_intro.aac",
+  "frames": 756759,
+  "head": 283785,
+  "headLen": 283785,
+  "aacStart": 5824,
+  "aacFrames": 1051648,
+  "bpm": 121.782,
+  "bars": 8
+ },
+ "bonus_A": {
+  "ogg": "assets/music_bonus_A.ogg",
+  "aac": "assets/music_bonus_A.aac",
+  "frames": 3072001,
+  "aacStart": 5824,
+  "aacFrames": 3083264,
+  "bpm": 120.0,
+  "bars": 32
+ },
+ "bonus_B": {
+  "ogg": "assets/music_bonus_B.ogg",
+  "aac": "assets/music_bonus_B.aac",
+  "frames": 1676391,
+  "aacStart": 5824,
+  "aacFrames": 1687552,
+  "bpm": 109.95,
+  "bars": 16
+ },
+ "total_A": {
+  "ogg": "assets/music_total_A.ogg",
+  "aac": "assets/music_total_A.aac",
+  "frames": 767998,
+  "head": 193135,
+  "headLen": 193135,
+  "aacStart": 5824,
+  "aacFrames": 971776,
+  "bpm": 120.0,
+  "bars": 8
+ },
+ "total_B": {
+  "ogg": "assets/music_total_B.ogg",
+  "aac": "assets/music_total_B.aac",
+  "frames": 822858,
+  "head": 209829,
+  "headLen": 209829,
+  "aacStart": 5824,
+  "aacFrames": 1043456,
+  "bpm": 112.0,
+  "bars": 8
+ }
+}
