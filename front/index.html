@@ -6461,15 +6461,13 @@ function applyVolumes() {
   if (musicBus) musicBus.gain.value = on * vol.music / 100;
 }
 /* ---------- music ---------- */
-// Five cues (Gnome Rush, 2026-12-02: the base, menu and free spins loops and the intro are the owner's picks from the sound
-// review - see the table; the total is still Falcos's 2026-11-10 synth cue until its replacement is picked), each cut from a
+// Five cues (Gnome Rush, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
 // Lyria take or built by tools/music (finish.py prints these entries): the
 // base game, the bonus buy menu, the YOU WON n FREE SPINS screen, the free spins and the bonus's
 // TOTAL WIN. Every loop was cut on a beat where its end runs on like its start - lined up to the
 // sample, its first 1/16 note crossfaded in from what followed its end in the take - so it goes
-// round with no seam. The intro and the total open with a head that plays once (the impact and
-// build, the celebration hit): the loop starts `head` frames in, while the head's last
-// `headLen - head` frames ring out under it. Opus in Ogg first - small, and trimmed to the sample by
+// round with no seam. A cue can open with a head that plays once (the intro does; the total did until 2026-12-02):
+// the loop starts `head` frames in, while the head's last `headLen - head` frames (if any) ring out under it. Opus in Ogg first - small, and trimmed to the sample by
 // any decoder that reads it - and AAC for a browser that can't: that file carries 4800 frames in
 // front of the cue (the loop's end, or silence before a head) after the encoder's own 1024
 // (aacStart), less whatever a decoder trims off the front by itself, which shows as the file coming
@@ -6487,7 +6485,8 @@ const MUSIC = {
   // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
   intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
   bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1676391, aacStart: 5824, aacFrames: 1687552, bpm: 109.95, bars: 16, level: 0.3 },
-  total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 684237, head: 419903, headLen: 477503, aacStart: 5824, aacFrames: 1168384, bpm: 134.686, bars: 8, level: 0.33 },     // .398 until 2026-11-24
+  // (2026-12-02) Gnome Rush: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
+  total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 819192, aacStart: 5824, aacFrames: 830464, bpm: 112.501, bars: 8, level: 0.33 },     // .398 until 2026-11-24
 };
 const MUSIC_RATE = 48000;
 const OPUS_OK = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs="opus"'); } catch (e) { return false; } })();

@@ -6,6 +6,5 @@
 - `mlib.py`, `seams.py`, `cands.py`, `cut.py` - find where a take repeats and cut a loop whose end runs into its start.
 - `finish.py` - encodes a cue as the game reads it (Opus in Ogg, AAC) and prints its `MUSIC` table entry.
 - `listen.py` - asks a model that can hear to describe a clip (used to check for voices, harsh spots and audible joins).
-- `candidates/` - round 4 of the owner's sound review (2026-12-02): two takes of the total win music (smooth disco-funk, lo-fi with piano), with
-  their table entries in `table.json`. They are NOT in the game (`front/`) until the owner picks. The base, menu and free spins
-  music he picked in round 3 are in `front/assets`.
+- `picked_table.json` - the table entries of every cut made for the owner's sound review (2026-12-02). His picks, now in `front/assets`:
+  base = base_B (lo-fi), menu = menu_B (lo-fi), bonus = bonus_B (disco-funk), total = total_A (smooth disco-funk), intro = intro.
