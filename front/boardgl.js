@@ -77,14 +77,21 @@
       if (typeof ResizeObserver === "function") new ResizeObserver(() => { geoDirty = true; }).observe(board);
       // Its own frame loop, not Pixi's ticker (bug, 2026-11-17): with maxFPS set, the ticker could stall from the
       // start and never call tick - no layout, no cells, a board of empty tiles ("the symbols dont load correctly",
-      // "the symbols can be invisable sometimes"). One requestAnimationFrame callback a frame, at most ~63 a second
-      // (perf, 2026-11-10: a 120 Hz phone redrew twice as often for no visible gain), and an error in one frame
-      // never stops the next.
-      let lastRun = 0;
+      // "the symbols can be invisable sometimes"). An error in one frame never stops the next.
+      // (owner, 2026-12-02, on a computer: "the symbols ... stutter or jerk", "on turbo it lags") The loop used to skip any
+      // frame that came under 15 ms after the last one drawn. That is every other frame on a 120 Hz screen, as meant - but
+      // on a 75, 90, 100 or 144 Hz monitor it drew every second or third frame (37-50 a second), and on a screen whose
+      // frames are not evenly spaced it dropped one now and then: fast moves (a turbo spin above all) looked choppy.
+      // Now every frame the screen gives is drawn; only a phone / tablet or the light tier on a fast screen (over ~100 Hz)
+      // draws every other one, counted, so its pace is even too.
+      const coarse = (() => { try { return matchMedia("(pointer: coarse)").matches; } catch (e) { return false; } })();
+      let lastT = 0, frameMs = 16.7, odd = false;
       const loop = now => {
         requestAnimationFrame(loop);
-        if (now - lastRun < 15) return;
-        lastRun = now;
+        const d = now - lastT; lastT = now;
+        if (d > 2 && d < 60) frameMs += (d - frameMs) * .08;   // the screen's own frame time, smoothed
+        const half = frameMs < 10.5 && (coarse || !!(window.GAME_QUALITY && GAME_QUALITY.low));
+        if (half) { odd = !odd; if (odd) return; }
         try { tick(); } catch (e) { console.warn("board canvas frame:", e); }
       };
       requestAnimationFrame(loop);
