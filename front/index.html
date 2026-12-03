@@ -2650,16 +2650,21 @@
        the band starts above the home bar, and the button sits in from the corner far enough that
        its glow stays on screen. In screen px over --fit, like the bar's lift above; 37px * --hs is
        half the button's own height. */
+    /* (owner, 2026-12-02: "on the iphone ... make sure everything is centered and same with older models") the Bonus
+       button stands in the middle of that band, under the bar, not in its left corner. And centred in the band's height
+       by its real size (117px with its mushroom; the old 37px was half the earlier, flatter button), so its top never
+       climbs onto the bar. */
     .hud .bonusbtn {
-      bottom: calc((7vh + env(safe-area-inset-bottom, 0px) * .4) / max(var(--fit, 1), .2) - 37px * var(--hs, 1));
-      left: calc((14px + env(safe-area-inset-left, 0px)) / max(var(--fit, 1), .2));
+      bottom: calc((6vh + env(safe-area-inset-bottom, 0px) * .4) / max(var(--fit, 1), .2) - 58.5px * var(--hs, 1));
+      left: 50%; translate: -50% 0;
     }
   }
   /* an upright tablet (or a tall narrow window): its board is big, so the band under the bar is
      halved to give the pair more room over the board, the Bonus button riding in it the same way */
   @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-    .bottom { padding-bottom: calc(6vh / max(var(--fit, 1), .2)); }
-    .hud .bonusbtn { bottom: calc(3.5vh / max(var(--fit, 1), .2) - 37px * var(--hs, 1)); }
+    /* (2026-12-02 bug hunt) 6vh was less than the Bonus button is tall there: it sat on the bar's sound button */
+    .bottom { padding-bottom: calc(11vh / max(var(--fit, 1), .2)); }
+    .hud .bonusbtn { bottom: calc(5.5vh / max(var(--fit, 1), .2) - 58.5px * var(--hs, 1)); }
   }
   /* ---------- from Tipsy Harvest (owner, 2026-11-05) ----------
      WIN in the bar: between BALANCE and BET, between thin dividers. A cluster's figure, done
@@ -3095,6 +3100,13 @@
   #bonusWrap .bshoptitle { text-align: center; font-size: 20px; letter-spacing: .26em; margin: 0 0 2px; }
   #bonusWrap .bshopx { top: 12px; right: 12px; z-index: 3; }
   #bonusWrap .bsrow { display: grid; gap: 14px; }
+  /* (2026-12-02 bug hunt, older phones) the two rows of cards share one box, so on a short phone they can scroll inside
+     the panel (fitBonus adds .scrolls) while its title and its balance / bet bar stay put. Until then it is invisible:
+     the same column, the same gaps. */
+  #bonusWrap .bsscroll { display: flex; flex-direction: column; align-items: stretch; gap: inherit; min-height: 0; }
+  #bonusWrap .bshop.scrolls .bsscroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; flex: 1 1 auto;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 26px), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 26px), transparent 100%); padding-bottom: 14px; }
+  #bonusWrap .bshop.scrolls .bsscroll::-webkit-scrollbar { display: none; }
   #bonusWrap .bsrow.wide { grid-template-columns: 1fr 1fr; }
   #bonusWrap .bsrow.tall { grid-template-columns: 1fr 1fr 1fr; }
   #bonusWrap .bc { --acc: #FF7A1A; position: relative; overflow: hidden; border-radius: 18px; background: #120d18; isolation: isolate;
@@ -3337,7 +3349,7 @@
   @media (max-width: 760px), (max-height: 520px) {
     #bonusWrap .bc.wide, #bonusWrap .bc.tall { flex-direction: row; align-items: stretch; min-height: 0; }
     #bonusWrap .bc.wide .bcart, #bonusWrap .bc.tall .bcart { position: relative; z-index: 0; order: -1; width: 31%; height: 0; min-height: 100%; aspect-ratio: auto;
-      object-fit: cover; object-position: 60% 40%; right: auto; top: auto; left: auto;
+      object-fit: cover; object-position: 50% 40%;   /* (owner, 2026-12-02: "make these photos centered") each picture's subject is in its middle now */ right: auto; top: auto; left: auto;
       -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent 100%); mask-image: linear-gradient(90deg, #000 76%, transparent 100%); }
     #bonusWrap .bc.wide .bcbody, #bonusWrap .bc.tall .bcbody { width: auto; flex: 1; margin: 0 0 0 -8px; padding: 9px 11px 9px 2px; gap: 4px;
       align-items: flex-start; text-align: left; justify-content: center; background: none; }
@@ -3353,6 +3365,16 @@
     #bonusWrap .bshoptitle { font-size: 20px; }
   }
   @media (max-width: 760px) { #bonusWrap .bsrow.wide, #bonusWrap .bsrow.tall { grid-template-columns: 1fr; } }
+  /* (2026-12-02 bug hunt) a card's words and its button never run out of the card: on a 320px phone and on a phone on
+     its side the price + button row was wider than the card, so the last letters and the button's edge were cut off */
+  @media (max-width: 760px), (max-height: 520px) {
+    #bonusWrap .bc.wide .bcbody, #bonusWrap .bc.tall .bcbody, #bonusWrap .bc .bcfoot, #bonusWrap .bc .bcprice { min-width: 0; }
+    #bonusWrap .bc.wide .bcbtn, #bonusWrap .bc.tall .bcbtn { min-width: 0; flex: 0 1 auto; white-space: nowrap; }
+    #bonusWrap .bc .bcdesc { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 380px), (max-height: 520px) and (max-width: 900px) {
+    #bonusWrap .bc.wide .bcbtn, #bonusWrap .bc.tall .bcbtn { padding: 9px 10px; font-size: 13px; letter-spacing: .03em; }
+  }
   @media (min-width: 761px) and (max-height: 520px) {
     #bonusWrap .bshop { width: min(1080px, calc(100vw - 24px)); }
     #bonusWrap .bc.wide .bcdesc, #bonusWrap .bc.tall .bcdesc { font-size: 13px; }
@@ -3464,7 +3486,12 @@
   /* on a tall phone there is room above the board: the title is drawn much bigger, left of the gnome on the board's corner */
   /* (owner, 2026-12-02: "why is it off centered remove the gnome from the mobile game") an upright phone has no gnome:
      the title sits in the middle over the board again, and bigger */
-  @media (max-aspect-ratio: 3/4) { .boardlogo { width: 72%; left: 50%; } #gnome { display: none !important; } }
+  @media (max-aspect-ratio: 3/4) { .boardlogo { width: 72%; left: 50%; } #gnome { display: none !important; }
+    /* (2026-12-02 bug hunt) the big title stands taller than the strip the page keeps over the board, so on an upright
+       screen with no spare height (a 3:4 tablet, 600x800, 540x720) its top ran off the screen. The board now keeps the
+       title's own height clear above it: 72% of the frame wide x 600/1600, less the frame's top band it stands in and
+       the page's 64px, plus room for its bob. The fit-to-screen scale counts it, so the title is always whole. */
+    .board { margin-top: calc(var(--frw) * .27 - var(--frh) * var(--fo-t) - 20px); } }
   html.nognome #gnome { display: none !important; }
   .boardlogo i { position: absolute; inset: 0; overflow: hidden;
     -webkit-mask: url(assets/logo.webp) center / 100% 100% no-repeat; mask: url(assets/logo.webp) center / 100% 100% no-repeat; }
@@ -3721,8 +3748,8 @@
     <div class="bshop" role="dialog" aria-modal="true" aria-label="Bonus buy">
       <button type="button" class="bshopx" id="bonusClose" aria-label="Close"></button>
       <h3 class="bshoptitle" id="bonusTitle">Bonus Buy</h3>
-      <div class="bsrow wide" id="bshopWide"></div>
-      <div class="bsrow tall" id="bshopTall"></div>
+      <div class="bsscroll"><div class="bsrow wide" id="bshopWide"></div>
+      <div class="bsrow tall" id="bshopTall"></div></div>
       <div class="bshopbar">
         <div class="bsstat"><span class="lbl">Balance</span><span class="val" id="bshopBal">0.00</span></div>
         <i class="bssep" aria-hidden="true"></i>
@@ -5007,17 +5034,26 @@ function burstKit(name, img, upTo = 3) {
 // every symbol's pieces cut ahead of time, one way of tearing it per idle moment once the game has
 // loaded, so the first time a symbol bursts the frame is not held up cutting 30-odd pieces
 function warmBursts() {
-  if (REDUCED_MOTION) return;
-  const jobs = Object.keys(FLAT).flatMap(name => [1, 2, 3].map(upTo => [name, upTo]));
+  if (REDUCED_MOTION) return Promise.resolve();
+  if (warmBursts.p) return warmBursts.p;
+  const jobs = Object.keys(FLAT).flatMap(name => [1, 2, 3].map(upTo => [name, upTo, 0]));
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 3000 }) : f => setTimeout(f, 250);
-  const next = () => {
-    const job = jobs.shift();
-    if (!job) return;
-    const img = FLAT[job[0]];
-    if (img.complete && img.naturalWidth) burstKit(job[0], img, job[1]);
-    idle(next);
-  };
-  idle(next);
+  // (owner, 2026-12-02: "make sure the game doesnt lag at the start") this used to start when the loading screen
+  // finished and cut one piece-set every idle moment (or every 3 s) - through the player's first couple of minutes of
+  // spins. It starts with the loading now (preloadAll waits for it): behind the loading screen nobody is playing, so
+  // the sets are cut back to back there; whatever is left once the game is on is only ever cut between rounds.
+  return warmBursts.p = new Promise(done => {
+    const next = () => {
+      const job = jobs.shift();
+      if (!job) return done();
+      if (state.playing) { jobs.unshift(job); return setTimeout(next, 400); }
+      const img = FLAT[job[0]];
+      if (img.complete && img.naturalWidth) burstKit(job[0], img, job[1]);
+      else if (++job[2] < 60) { jobs.push(job); return setTimeout(next, 120); }   // its picture is still on its way
+      (screensUp() ? f => setTimeout(f, 0) : idle)(next);
+    };
+    next();
+  });
 }
 /* ---------- motion blur ---------- */
 // What a falling tile leaves behind it: its icon smeared up the way it came, made here from its flat
@@ -5071,7 +5107,10 @@ function makeSmears() {
   const names = Object.keys(FLAT), tries = {};
   // one symbol a turn - a few ms of pixel work - close behind one another: the first spin wants them
   // all, and a page drawing every frame has little idle time to wait for
-  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 200 }) : f => setTimeout(f, 40);
+  // (2026-12-02) back to back while the loading screen is still up (it is when this starts): all of them are made
+  // before the player is through it, not during the first spin
+  const idle0 = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 200 }) : f => setTimeout(f, 40);
+  const idle = f => (screensUp() ? setTimeout(f, 0) : idle0(f));
   const next = () => {
     const name = names.shift();
     if (!name) return;
@@ -6311,7 +6350,6 @@ const SFX_SETS = {
   glowPulse: ["moo_glow_pulse", 1, .26],        // a winning symbol lighting up: a soft swell
   sparkle: ["moo_sparkle", 1, .28],             // a run of glitter twinkles
   glint: ["moo_glint", 1, .24],                 // one bright ting (one per lit symbol; rate it for a scale)
-  countTick: ["moo_count_tick", 1, .26],        // the win figure counting: one tick
   countEnd: ["moo_count_end", 1, .5],           // the figure lands: register ka-chunk and bell
   multSlam: ["moo_mult_slam", 1, .62],          // the x<N> slamming onto the figure
   countWhoosh: ["moo_count_whoosh", 1, .4],     // the figure counting up again after the slam: a rising whoosh
@@ -6336,12 +6374,9 @@ const SFX_SETS = {
   winSpaceCow: ["moo_win_space_cow", 1, .55, .1], winAlien: ["moo_win_alien", 1, .55, .1], winRayGun: ["moo_win_ray_gun", 1, .55, .1],
   winAlienCow: ["moo_win_alien_cow", 1, .55, .1], winRooster: ["moo_win_rooster", 1, .5, .1], winSheep: ["moo_win_sheep", 1, .5, .1],
   winBarrow: ["moo_win_barrow", 1, .5, .1], winHayBale: ["moo_win_hay_bale", 1, .5, .1], winPumpkin: ["moo_win_pumpkin", 1, .5, .1],
-  ufoSwoop: ["moo_ufo_swoop", 1, .5, .06],       // the UFO lifting off its column (was the Falcos pump's counter roll)
   anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
-  zippoFlick: ["moo_zippo_flick", 1, .5, FALCOS_WOBBLE],       // a Zippo lands / opens
-  zippoBurn: ["moo_zippo_burn", 1, .5, FALCOS_WOBBLE],         // its 3x3 burn
   // (2026-12-02) Gnome Rush's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
   mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Mean Mower: two coughs on the cord, it catches, revs and tears off
   mowerCut: ["gsg_mower_cut", 1, .34, .08],      // each cell it mows
@@ -6353,8 +6388,6 @@ const SFX_SETS = {
   // (owner, 2026-11-23) sounds for the new animations: a spared Pitchfork taking its own turn, and the
   // background hens and cow (scenefx.js calls these through window.gameSfx; masters at -31 LUFS, so they sit far back)
   zapLight: ["moo_zap_light", 1, .45, FALCOS_WOBBLE],          // a second Pitchfork, spared by the first, takes its turn
-  henCluck: ["moo_hen_cluck", 1, .3, .08],   // (2026-11-24: quieter, and far rarer - scenefx.js)                     // a background hen pecks / flaps
-  cowMoo: ["moo_cow_moo", 1, .32, .04],      // (2026-11-24: quieter, and rarer)                        // the background cow, now and then
   scratch: ["moo_scratch", 1, .45, FALCOS_WOBBLE],             // a Scratch Ticket scratching
   goldScratch: ["moo_gold_scratch", 1, .5, FALCOS_WOBBLE],     // a Gold Scratch Ticket
   pumpRegular: ["moo_pump_regular", 1, .5, FALCOS_WOBBLE], pumpPlus: ["moo_pump_plus", 1, .5, FALCOS_WOBBLE],
@@ -8677,7 +8710,30 @@ function fitBonus() {
   // both ends) - only where the panel's foot would reach the chip's corner: a narrow (phone) screen
   const chipStrip = 12 + 36 + 6;
   const room = panel.offsetWidth + pad > innerWidth - 2 * 220 && innerHeight > 520 ? innerHeight - 2 * chipStrip : innerHeight - 8;
-  const k = Math.min(room / (panel.offsetHeight + pad), (innerWidth - 4) / (panel.offsetWidth + pad));
+  panel.classList.remove("scrolls"); panel.style.maxHeight = "";
+  // (2026-12-02 bug hunt) a long balance (a big one, or a currency with many digits) pushed the bar under the cards wider
+  // than the panel on a narrow phone - the figure's first characters and the bet arrow were cut off. The figure gives
+  // way: it is set smaller, just enough for the row to fit.
+  const bar = panel.querySelector(".bshopbar"), balEl = $("bshopBal");
+  if (bar && balEl) {
+    balEl.style.fontSize = "";
+    const cs = getComputedStyle(bar), kids = [...bar.children].filter(e => e.offsetWidth > 0);
+    const need = kids.reduce((w, e) => w + e.offsetWidth, 0) + (parseFloat(cs.columnGap) || 0) * Math.max(0, kids.length - 1);
+    const roomW = bar.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    if (need > roomW && balEl.offsetWidth > 0) {
+      const fs = parseFloat(getComputedStyle(balEl).fontSize) || 20;
+      balEl.style.fontSize = Math.max(10, fs * Math.max(.3, (balEl.offsetWidth - (need - roomW) - 2) / balEl.offsetWidth)).toFixed(1) + "px";
+    }
+  }
+  let k = Math.min(room / (panel.offsetHeight + pad), (innerWidth - 4) / (panel.offsetWidth + pad));
+  // (owner, 2026-12-02: "go through the game on the phone and older models") on a short upright phone (an iPhone SE or 8)
+  // the five cards in a column only fitted at about half size - too small to read. There the panel keeps the size its
+  // width allows and the cards scroll inside it instead; the title and the balance / bet bar stay where they are.
+  if (k < .8 && innerWidth <= 760 && innerHeight > innerWidth) {
+    const kw = Math.min(1, (innerWidth - 4) / (panel.offsetWidth + pad));
+    panel.classList.add("scrolls"); panel.style.maxHeight = Math.max(260, Math.floor(room / kw - pad)) + "px";
+    k = kw;
+  }
   pop.style.scale = k < 1 ? k.toFixed(3) : "";
 }
 addEventListener("resize", fitBonus);
@@ -9375,7 +9431,15 @@ const Worlds = (() => {
   }
   return {
     // one world at a time in the background, the commonest bonus first
-    start() { if (!queue) queue = ["premium", "fillup", "midnight", "nitro"].reduce((p, k) => p.then(() => load(k)), Promise.resolve()); return queue; },
+    // (2026-12-02, "make sure the game doesnt lag at the start") each world's pictures, music and symbols start loading
+    // between rounds, not in the middle of one (at most 8 s of waiting, so autoplay cannot starve them): their decoding
+    // and GPU uploads used to land on the player's first spins. A bonus that triggers first still loads its own world
+    // at once (ready).
+    start() {
+      const calm = () => new Promise(r => { const t0 = performance.now(), f = () => (state.playing && performance.now() - t0 < 8000 ? setTimeout(f, 250) : r()); f(); });
+      if (!queue) queue = ["premium", "fillup", "midnight", "nitro"].reduce((p, k) => p.then(calm).then(() => load(k)), Promise.resolve());
+      return queue;
+    },
     ready: kind => load(kind),
     isReady: kind => !!(made[kind] && made[kind].done) || !WORLD[kind],
   };
@@ -9441,6 +9505,8 @@ function preloadAll(onProgress) {
   })));
   waits.push(...sounds.map(one));
   waits.push(one(prepareSpray()));   // the spray can, tinted for every Multi value
+  // every symbol's break pieces, cut behind the loading screen (warmBursts) - never held up by it for long
+  waits.push(one(Promise.race([warmBursts(), new Promise(r => setTimeout(r, 8000))])));
   if (window.SymFX) waits.push(one(SymFX.load()));   // the special symbols' effects, baked from Blender (symfx.js)
   // the animated symbols: Blender's frames, every clip of every symbol (SYMF.allReady) - the biggest download, so
   // its share of the bar follows its clips as each one is built rather than jumping at the end
