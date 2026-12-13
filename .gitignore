@@ -1,0 +1,6 @@
+# kept on disk, not in the repo
+art/sfx_raw/
+math_pilot/
+math_v18/
+__pycache__/
+*.pyc

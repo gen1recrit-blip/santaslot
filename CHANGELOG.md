@@ -1,5 +1,32 @@
 # Changelog
 
+## v2.1 - Mr. & Mrs. Claus (2026-12-13)
+
+More to play for, a board with a back to it, and every sound and symbol move redone.
+
+- Santa's Toss is gone, and Together with it: Santa sleeps at the bar and no longer throws presents. Present Avalanche stays.
+- New: the Star Wild. It counts as any paying symbol, so it joins clusters together, and one Star Wild can be part of two
+  different clusters at once. A group of Star Wilds alone wins nothing.
+- New: Light Up. Every board in a row that wins in the same spin makes the Cluster Drops bigger (x1.25 to x2 on the first
+  win, then x2 to x4, x3 to x8, and x5 to x20 from the fourth win on), and a garland over the board switches on one more
+  bulb each time. Every spin and every free spin starts again at the first step. Not in The Blizzard.
+- Mrs. Claus's Touch now always makes a winning cluster (about 1 base spin in 60; it used to come twice as often and win
+  a third of the time).
+- The board has a background again: a drawn evergreen panel behind the squares in the base game, a cranberry quilt in
+  Christmas Morning and dark night glass in The Blizzard. The squares are new carved wells.
+- The five card symbols (A, K, Q, J, 10) are redrawn, and the picture symbols now stand a little larger than the letters.
+- Every sound effect is remade: 63 effects in 132 takes, so the same landing, pop or win sound no longer repeats, and
+  the cluster note climbs through a run of wins. Still wood, snow, paper and warm marimba; no bells, jingles or voices.
+  The music loop is unchanged.
+- Symbol animation is smoother: a tile lands, lights, strains and bursts from the pose it is in instead of cutting from
+  one move to the next, its neighbours give a little when it lands or bursts, a cluster lights from its middle out, and
+  the symbols' own clips blend into each other. Nothing grows or shrinks by more than 8% between two frames.
+- Fixed: the BONUS sign was half hidden behind the bar at the two small pop-out sizes (400x225 and 800x450).
+- Rules page: Christmas Morning's 15 free spins for 5 or more Jolly Scatters are now stated (the math already gave
+  them), The Blizzard's buy says 10, 12, 15 or 17 free spins, and the Star Wild and Light Up are described.
+- Math v18: every mode 96.70% RTP, max win 10,000x, a base spin wins about 1 time in 2.5 (as before). 300,000 base
+  rounds and 100,000 rounds for each buy. The source is in `mathsrc/`.
+
 ## v2.0 - Mr. & Mrs. Claus (2026-12-01)
 
 A full rework after the first review.

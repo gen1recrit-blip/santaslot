@@ -1,0 +1,61 @@
+[
+ {
+  "name": "card_L6",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/old_L6.png",
+   "X:/art/v18/raw/wild_text_a.png"
+  ],
+  "prompt": "Redraw the capital letter A shown in the first reference image as a premium slot game symbol. Keep exactly the same character, upright, with the same chunky rounded shape and proportions, and the same main colour (rich golden yellow). Draw it in the style of the 'WILD' lettering in the second reference image: a thick clean black ink outline, then a crisp even white outline around the outside of the whole character, a glossy candy-like surface with a lighter upper half and a darker lower half in flat cel shading, bright white specular highlights on the upper left, and a little cap of white snow sitting on its top with soft blue shading. One character only (capital letter A), centred, filling the canvas with a small even margin, fully transparent background. No shadow, no glow, no sparkles, no other objects, no other letters."
+ },
+ {
+  "name": "card_L7",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/old_L7.png",
+   "X:/art/v18/raw/wild_text_a.png"
+  ],
+  "prompt": "Redraw the capital letter K shown in the first reference image as a premium slot game symbol. Keep exactly the same character, upright, with the same chunky rounded shape and proportions, and the same main colour (cherry red). Draw it in the style of the 'WILD' lettering in the second reference image: a thick clean black ink outline, then a crisp even white outline around the outside of the whole character, a glossy candy-like surface with a lighter upper half and a darker lower half in flat cel shading, bright white specular highlights on the upper left, and a little cap of white snow sitting on its top with soft blue shading. One character only (capital letter K), centred, filling the canvas with a small even margin, fully transparent background. No shadow, no glow, no sparkles, no other objects, no other letters."
+ },
+ {
+  "name": "card_L8",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/old_L8.png",
+   "X:/art/v18/raw/wild_text_a.png"
+  ],
+  "prompt": "Redraw the capital letter Q shown in the first reference image as a premium slot game symbol. Keep exactly the same character, upright, with the same chunky rounded shape and proportions, and the same main colour (royal purple). Draw it in the style of the 'WILD' lettering in the second reference image: a thick clean black ink outline, then a crisp even white outline around the outside of the whole character, a glossy candy-like surface with a lighter upper half and a darker lower half in flat cel shading, bright white specular highlights on the upper left, and a little cap of white snow sitting on its top with soft blue shading. One character only (capital letter Q), centred, filling the canvas with a small even margin, fully transparent background. No shadow, no glow, no sparkles, no other objects, no other letters."
+ },
+ {
+  "name": "card_L9",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/old_L9.png",
+   "X:/art/v18/raw/wild_text_a.png"
+  ],
+  "prompt": "Redraw the capital letter J shown in the first reference image as a premium slot game symbol. Keep exactly the same character, upright, with the same chunky rounded shape and proportions, and the same main colour (bright blue). Draw it in the style of the 'WILD' lettering in the second reference image: a thick clean black ink outline, then a crisp even white outline around the outside of the whole character, a glossy candy-like surface with a lighter upper half and a darker lower half in flat cel shading, bright white specular highlights on the upper left, and a little cap of white snow sitting on its top with soft blue shading. One character only (capital letter J), centred, filling the canvas with a small even margin, fully transparent background. No shadow, no glow, no sparkles, no other objects, no other letters."
+ },
+ {
+  "name": "card_L10",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/old_L10.png",
+   "X:/art/v18/raw/wild_text_a.png"
+  ],
+  "prompt": "Redraw the number 10 (the digits 1 and 0) shown in the first reference image as a premium slot game symbol. Keep exactly the same character, upright, with the same chunky rounded shape and proportions, and the same main colour (rich green). Draw it in the style of the 'WILD' lettering in the second reference image: a thick clean black ink outline, then a crisp even white outline around the outside of the whole character, a glossy candy-like surface with a lighter upper half and a darker lower half in flat cel shading, bright white specular highlights on the upper left, and a little cap of white snow sitting on its top with soft blue shading. One character only (number 10 (the digits 1 and 0)), centred, filling the canvas with a small even margin, fully transparent background. No shadow, no glow, no sparkles, no other objects, no other letters."
+ },
+ {
+  "name": "well",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v18/ref/board_now.png"
+  ],
+  "prompt": "A game board cell for the slot game in the reference image, in the same hand-drawn 2D cartoon style (clean dark ink outline, flat cel shading). One empty square pocket carved into dark walnut wood, seen exactly straight on: a rounded-corner square recess, its floor a very dark warm brown with a faint wood grain, a soft darker shadow under its top edge and left edge as if the floor sits a little lower than the rim, a thin warm highlight on its bottom and right inner lip, and a narrow rounded rim of mid-brown wood all round with a dark ink outline outside. Completely empty inside: no symbol, no letter, no snow, no gold, no decoration. The square fills the canvas edge to edge with a tiny margin, fully transparent background outside the rounded corners. No shadow outside it."
+ }
+]

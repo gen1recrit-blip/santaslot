@@ -1,0 +1,918 @@
+{
+ "_note": "The table for the remade set (tables.py). sfx: key -> [file under front/assets, level]. sets: takes per set. set_stems: key -> [stem, takes, level, ext]. jitter: one-take keys to detune +-3%. no_jitter: keys (sets and singles) that must not be detuned. pitched: keys to rate with the music if it is transposed. loops: frames at 48 kHz.",
+ "sfx": {
+  "land_1": [
+   "xmas/sfx_c_land_1.mp3",
+   0.45
+  ],
+  "land_2": [
+   "xmas/sfx_c_land_2.mp3",
+   0.45
+  ],
+  "land_3": [
+   "xmas/sfx_c_land_3.mp3",
+   0.45
+  ],
+  "land_4": [
+   "xmas/sfx_c_land_4.mp3",
+   0.45
+  ],
+  "land_5": [
+   "xmas/sfx_c_land_5.mp3",
+   0.45
+  ],
+  "land_6": [
+   "xmas/sfx_c_land_6.mp3",
+   0.45
+  ],
+  "land_7": [
+   "xmas/sfx_c_land_7.mp3",
+   0.45
+  ],
+  "land_8": [
+   "xmas/sfx_c_land_8.mp3",
+   0.45
+  ],
+  "pop_1": [
+   "xmas/sfx_c_pop_1.mp3",
+   0.67
+  ],
+  "pop_2": [
+   "xmas/sfx_c_pop_2.mp3",
+   0.67
+  ],
+  "pop_3": [
+   "xmas/sfx_c_pop_3.mp3",
+   0.67
+  ],
+  "pop_4": [
+   "xmas/sfx_c_pop_4.mp3",
+   0.67
+  ],
+  "pop_5": [
+   "xmas/sfx_c_pop_5.mp3",
+   0.67
+  ],
+  "reelThud_1": [
+   "xmas/sfx_y_thud_1.mp3",
+   0.7
+  ],
+  "reelThud_2": [
+   "xmas/sfx_y_thud_2.mp3",
+   0.7
+  ],
+  "reelThud_3": [
+   "xmas/sfx_y_thud_3.mp3",
+   0.7
+  ],
+  "reelThud_4": [
+   "xmas/sfx_y_thud_4.mp3",
+   0.7
+  ],
+  "reelThud_5": [
+   "xmas/sfx_y_thud_5.mp3",
+   0.7
+  ],
+  "line_1": [
+   "xmas/sfx_y_line_1.mp3",
+   0.3
+  ],
+  "line_2": [
+   "xmas/sfx_y_line_2.mp3",
+   0.3
+  ],
+  "line_3": [
+   "xmas/sfx_y_line_3.mp3",
+   0.3
+  ],
+  "line_4": [
+   "xmas/sfx_y_line_4.mp3",
+   0.3
+  ],
+  "line_5": [
+   "xmas/sfx_y_line_5.mp3",
+   0.3
+  ],
+  "giftpop_1": [
+   "xmas/sfx_w_giftpop_1.mp3",
+   0.82
+  ],
+  "giftpop_2": [
+   "xmas/sfx_w_giftpop_2.mp3",
+   0.82
+  ],
+  "giftpop_3": [
+   "xmas/sfx_w_giftpop_3.mp3",
+   0.82
+  ],
+  "giftpop_4": [
+   "xmas/sfx_w_giftpop_4.mp3",
+   0.82
+  ],
+  "jinglepop_1": [
+   "xmas/sfx_w_jinglepop_1.mp3",
+   0.38
+  ],
+  "jinglepop_2": [
+   "xmas/sfx_w_jinglepop_2.mp3",
+   0.38
+  ],
+  "jinglepop_3": [
+   "xmas/sfx_w_jinglepop_3.mp3",
+   0.38
+  ],
+  "jinglepop_4": [
+   "xmas/sfx_w_jinglepop_4.mp3",
+   0.38
+  ],
+  "chill_1": [
+   "xmas/sfx_w_chill_1.mp3",
+   0.5
+  ],
+  "chill_2": [
+   "xmas/sfx_w_chill_2.mp3",
+   0.5
+  ],
+  "chill_3": [
+   "xmas/sfx_w_chill_3.mp3",
+   0.5
+  ],
+  "frostland": [
+   "xmas/sfx_w_frostland.wav",
+   0.45
+  ],
+  "icecrack": [
+   "xmas/sfx_n_icecrack.wav",
+   0.34
+  ],
+  "fsland": [
+   "xmas/sfx_w_fsland.wav",
+   0.5
+  ],
+  "fsbell": [
+   "xmas/sfx_w_bell.wav",
+   0.4
+  ],
+  "bell": [
+   "xmas/sfx_w_bell.wav",
+   0.34
+  ],
+  "fsfanfare": [
+   "xmas/sfx_w_fsfanfare.wav",
+   0.5
+  ],
+  "fsjingle": [
+   "xmas/sfx_x_jingle.wav",
+   0.2
+  ],
+  "heartbeat": [
+   "xmas/sfx_w_heartbeat.wav",
+   0.7
+  ],
+  "spin_1": [
+   "xmas/sfx_c_spin_1.mp3",
+   0.34
+  ],
+  "spin_2": [
+   "xmas/sfx_c_spin_2.mp3",
+   0.34
+  ],
+  "spin_3": [
+   "xmas/sfx_c_spin_3.mp3",
+   0.34
+  ],
+  "skip_1": [
+   "xmas/sfx_y_skip_1.mp3",
+   0.24
+  ],
+  "skip_2": [
+   "xmas/sfx_y_skip_2.mp3",
+   0.24
+  ],
+  "uiClick_1": [
+   "sfx_ui_click_1.wav",
+   0.33
+  ],
+  "uiClick_2": [
+   "sfx_ui_click_2.wav",
+   0.33
+  ],
+  "uiClick_3": [
+   "sfx_ui_click_3.wav",
+   0.33
+  ],
+  "uiClick_4": [
+   "sfx_ui_click_4.wav",
+   0.33
+  ],
+  "uiHover_1": [
+   "sfx_ui_hover_1.wav",
+   0.14
+  ],
+  "uiHover_2": [
+   "sfx_ui_hover_2.wav",
+   0.14
+  ],
+  "sliderTick_1": [
+   "sfx_slider_tick_1.wav",
+   0.22
+  ],
+  "sliderTick_2": [
+   "sfx_slider_tick_2.wav",
+   0.22
+  ],
+  "bet_1": [
+   "xmas/sfx_y_tink_1.mp3",
+   0.27
+  ],
+  "bet_2": [
+   "xmas/sfx_y_tink_2.mp3",
+   0.27
+  ],
+  "bet_3": [
+   "xmas/sfx_y_tink_3.mp3",
+   0.27
+  ],
+  "bet_4": [
+   "xmas/sfx_y_tink_4.mp3",
+   0.27
+  ],
+  "toggle_1": [
+   "xmas/sfx_y_toggle_1.mp3",
+   0.26
+  ],
+  "toggle_2": [
+   "xmas/sfx_y_toggle_2.mp3",
+   0.26
+  ],
+  "menuOpen_1": [
+   "xmas/sfx_y_open_1.mp3",
+   0.27
+  ],
+  "menuOpen_2": [
+   "xmas/sfx_y_open_2.mp3",
+   0.27
+  ],
+  "menuClose_1": [
+   "xmas/sfx_y_close_1.mp3",
+   0.25
+  ],
+  "menuClose_2": [
+   "xmas/sfx_y_close_2.mp3",
+   0.25
+  ],
+  "swishIn_1": [
+   "sfx_swish_in_1.wav",
+   0.3
+  ],
+  "swishIn_2": [
+   "sfx_swish_in_2.wav",
+   0.3
+  ],
+  "swishOut_1": [
+   "sfx_swish_out_1.wav",
+   0.28
+  ],
+  "swishOut_2": [
+   "sfx_swish_out_2.wav",
+   0.28
+  ],
+  "autoStart": [
+   "xmas/sfx_y_auto_on.mp3",
+   0.26
+  ],
+  "autoStop": [
+   "xmas/sfx_y_auto_off.mp3",
+   0.26
+  ],
+  "winText_1": [
+   "xmas/sfx_y_winpop_1.mp3",
+   0.46
+  ],
+  "winText_2": [
+   "xmas/sfx_y_winpop_2.mp3",
+   0.46
+  ],
+  "winText_3": [
+   "xmas/sfx_y_winpop_3.mp3",
+   0.46
+  ],
+  "countTick_1": [
+   "sfx_count_tick_1.wav",
+   0.37
+  ],
+  "countTick_2": [
+   "sfx_count_tick_2.wav",
+   0.37
+  ],
+  "countTick_3": [
+   "sfx_count_tick_3.wav",
+   0.37
+  ],
+  "countTick_4": [
+   "sfx_count_tick_4.wav",
+   0.37
+  ],
+  "countEnd_1": [
+   "sfx_count_end_1.wav",
+   0.4
+  ],
+  "multSlam_1": [
+   "sfx_mult_slam_1.wav",
+   0.78
+  ],
+  "multSlam_2": [
+   "sfx_mult_slam_2.wav",
+   0.78
+  ],
+  "multSlam_3": [
+   "sfx_mult_slam_3.wav",
+   0.78
+  ],
+  "countWhoosh_1": [
+   "sfx_count_whoosh_1.wav",
+   0.4
+  ],
+  "countWhoosh_2": [
+   "sfx_count_whoosh_2.wav",
+   0.4
+  ],
+  "floatAway_1": [
+   "sfx_float_away_1.wav",
+   0.36
+  ],
+  "floatAway_2": [
+   "sfx_float_away_2.wav",
+   0.36
+  ],
+  "bust_1": [
+   "xmas/sfx_y_bust_1.mp3",
+   0.22
+  ],
+  "bust_2": [
+   "xmas/sfx_y_bust_2.mp3",
+   0.22
+  ],
+  "bust_3": [
+   "xmas/sfx_y_bust_3.mp3",
+   0.22
+  ],
+  "alertA": [
+   "xmas/sfx_y_alert_1.mp3",
+   0.35
+  ],
+  "alertB": [
+   "xmas/sfx_y_alert_2.mp3",
+   0.3
+  ],
+  "mediumWin": [
+   "xmas/sfx_y_mark.mp3",
+   0.37
+  ],
+  "trophy": [
+   "xmas/sfx_y_total.mp3",
+   0.5
+  ],
+  "coinsRain": [
+   "xmas/sfx_y_shower.mp3",
+   0.48
+  ],
+  "count": [
+   "xmas/sfx_c_count.wav",
+   0.55
+  ],
+  "touch_1": [
+   "xmas/sfx_n_touch_1.mp3",
+   0.4
+  ],
+  "touch_2": [
+   "xmas/sfx_n_touch_2.mp3",
+   0.4
+  ],
+  "wildLand_1": [
+   "xmas/sfx_wild_land_1.mp3",
+   0.5
+  ],
+  "wildLand_2": [
+   "xmas/sfx_wild_land_2.mp3",
+   0.5
+  ],
+  "wildLand_3": [
+   "xmas/sfx_wild_land_3.mp3",
+   0.5
+  ],
+  "wildWin_1": [
+   "xmas/sfx_wild_win_1.mp3",
+   0.5
+  ],
+  "wildWin_2": [
+   "xmas/sfx_wild_win_2.mp3",
+   0.5
+  ],
+  "lightUp_1": [
+   "xmas/sfx_light_up_1.mp3",
+   0.42
+  ],
+  "lightUp_2": [
+   "xmas/sfx_light_up_2.mp3",
+   0.44
+  ],
+  "lightUp_3": [
+   "xmas/sfx_light_up_3.mp3",
+   0.46
+  ],
+  "lightUp_4": [
+   "xmas/sfx_light_up_4.mp3",
+   0.5
+  ],
+  "lightsOut_1": [
+   "xmas/sfx_lights_out_1.mp3",
+   0.36
+  ],
+  "lightsOut_2": [
+   "xmas/sfx_lights_out_2.mp3",
+   0.36
+  ],
+  "hohoho": [
+   "xmas/sfx_w_hohoho.wav",
+   0.6
+  ],
+  "merry": [
+   "xmas/sfx_w_merry.wav",
+   0.45
+  ],
+  "reels": [
+   "sfx_reels.wav",
+   0.3
+  ],
+  "moneyTick": [
+   "sfx_money_tick.wav",
+   0.67
+  ],
+  "coins": [
+   "xmas/sfx_y_coins.wav",
+   0.2
+  ],
+  "sym_H2_1": [
+   "xmas/sfx_sym_h2_1.mp3",
+   0.4
+  ],
+  "sym_H2_2": [
+   "xmas/sfx_sym_h2_2.mp3",
+   0.4
+  ],
+  "sym_H3_1": [
+   "xmas/sfx_sym_h3_1.mp3",
+   0.38
+  ],
+  "sym_H3_2": [
+   "xmas/sfx_sym_h3_2.mp3",
+   0.38
+  ],
+  "sym_H4_1": [
+   "xmas/sfx_sym_h4_1.mp3",
+   0.36
+  ],
+  "sym_H4_2": [
+   "xmas/sfx_sym_h4_2.mp3",
+   0.36
+  ],
+  "sym_H6_1": [
+   "xmas/sfx_sym_h6_1.mp3",
+   0.64
+  ],
+  "sym_H6_2": [
+   "xmas/sfx_sym_h6_2.mp3",
+   0.64
+  ],
+  "sym_H7_1": [
+   "xmas/sfx_sym_h7_1.mp3",
+   0.46
+  ],
+  "sym_H7_2": [
+   "xmas/sfx_sym_h7_2.mp3",
+   0.46
+  ],
+  "sym_L6_1": [
+   "xmas/sfx_sym_l6_1.mp3",
+   0.35
+  ],
+  "sym_L6_2": [
+   "xmas/sfx_sym_l6_2.mp3",
+   0.35
+  ],
+  "sym_L7_1": [
+   "xmas/sfx_sym_l7_1.mp3",
+   0.37
+  ],
+  "sym_L7_2": [
+   "xmas/sfx_sym_l7_2.mp3",
+   0.37
+  ],
+  "sym_L8_1": [
+   "xmas/sfx_sym_l8_1.mp3",
+   0.46
+  ],
+  "sym_L8_2": [
+   "xmas/sfx_sym_l8_2.mp3",
+   0.46
+  ],
+  "sym_L9_1": [
+   "xmas/sfx_sym_l9_1.mp3",
+   0.58
+  ],
+  "sym_L9_2": [
+   "xmas/sfx_sym_l9_2.mp3",
+   0.58
+  ],
+  "sym_L10_1": [
+   "xmas/sfx_sym_l10_1.mp3",
+   0.34
+  ],
+  "sym_L10_2": [
+   "xmas/sfx_sym_l10_2.mp3",
+   0.34
+  ]
+ },
+ "sets": {
+  "land": 8,
+  "pop": 5,
+  "reelThud": 5,
+  "line": 5,
+  "giftpop": 4,
+  "jinglepop": 4,
+  "chill": 3,
+  "spin": 3,
+  "skip": 2,
+  "uiClick": 4,
+  "uiHover": 2,
+  "sliderTick": 2,
+  "bet": 4,
+  "toggle": 2,
+  "menuOpen": 2,
+  "menuClose": 2,
+  "swishIn": 2,
+  "swishOut": 2,
+  "winText": 3,
+  "countTick": 4,
+  "countEnd": 1,
+  "multSlam": 3,
+  "countWhoosh": 2,
+  "floatAway": 2,
+  "bust": 3,
+  "touch": 2,
+  "wildLand": 3,
+  "wildWin": 2,
+  "lightsOut": 2,
+  "sym_H2": 2,
+  "sym_H3": 2,
+  "sym_H4": 2,
+  "sym_H6": 2,
+  "sym_H7": 2,
+  "sym_L6": 2,
+  "sym_L7": 2,
+  "sym_L8": 2,
+  "sym_L9": 2,
+  "sym_L10": 2
+ },
+ "set_stems": {
+  "land": [
+   "xmas/sfx_c_land",
+   8,
+   0.45,
+   "mp3"
+  ],
+  "pop": [
+   "xmas/sfx_c_pop",
+   5,
+   0.67,
+   "mp3"
+  ],
+  "reelThud": [
+   "xmas/sfx_y_thud",
+   5,
+   0.7,
+   "mp3"
+  ],
+  "line": [
+   "xmas/sfx_y_line",
+   5,
+   0.3,
+   "mp3"
+  ],
+  "giftpop": [
+   "xmas/sfx_w_giftpop",
+   4,
+   0.82,
+   "mp3"
+  ],
+  "jinglepop": [
+   "xmas/sfx_w_jinglepop",
+   4,
+   0.38,
+   "mp3"
+  ],
+  "chill": [
+   "xmas/sfx_w_chill",
+   3,
+   0.5,
+   "mp3"
+  ],
+  "spin": [
+   "xmas/sfx_c_spin",
+   3,
+   0.34,
+   "mp3"
+  ],
+  "skip": [
+   "xmas/sfx_y_skip",
+   2,
+   0.24,
+   "mp3"
+  ],
+  "uiClick": [
+   "sfx_ui_click",
+   4,
+   0.33,
+   "wav"
+  ],
+  "uiHover": [
+   "sfx_ui_hover",
+   2,
+   0.14,
+   "wav"
+  ],
+  "sliderTick": [
+   "sfx_slider_tick",
+   2,
+   0.22,
+   "wav"
+  ],
+  "bet": [
+   "xmas/sfx_y_tink",
+   4,
+   0.27,
+   "mp3"
+  ],
+  "toggle": [
+   "xmas/sfx_y_toggle",
+   2,
+   0.26,
+   "mp3"
+  ],
+  "menuOpen": [
+   "xmas/sfx_y_open",
+   2,
+   0.27,
+   "mp3"
+  ],
+  "menuClose": [
+   "xmas/sfx_y_close",
+   2,
+   0.25,
+   "mp3"
+  ],
+  "swishIn": [
+   "sfx_swish_in",
+   2,
+   0.3,
+   "wav"
+  ],
+  "swishOut": [
+   "sfx_swish_out",
+   2,
+   0.28,
+   "wav"
+  ],
+  "winText": [
+   "xmas/sfx_y_winpop",
+   3,
+   0.46,
+   "mp3"
+  ],
+  "countTick": [
+   "sfx_count_tick",
+   4,
+   0.37,
+   "wav"
+  ],
+  "countEnd": [
+   "sfx_count_end",
+   1,
+   0.4,
+   "wav"
+  ],
+  "multSlam": [
+   "sfx_mult_slam",
+   3,
+   0.78,
+   "wav"
+  ],
+  "countWhoosh": [
+   "sfx_count_whoosh",
+   2,
+   0.4,
+   "wav"
+  ],
+  "floatAway": [
+   "sfx_float_away",
+   2,
+   0.36,
+   "wav"
+  ],
+  "bust": [
+   "xmas/sfx_y_bust",
+   3,
+   0.22,
+   "mp3"
+  ],
+  "touch": [
+   "xmas/sfx_n_touch",
+   2,
+   0.4,
+   "mp3"
+  ],
+  "wildLand": [
+   "xmas/sfx_wild_land",
+   3,
+   0.5,
+   "mp3"
+  ],
+  "wildWin": [
+   "xmas/sfx_wild_win",
+   2,
+   0.5,
+   "mp3"
+  ],
+  "lightsOut": [
+   "xmas/sfx_lights_out",
+   2,
+   0.36,
+   "mp3"
+  ],
+  "sym_H2": [
+   "xmas/sfx_sym_h2",
+   2,
+   0.4,
+   "mp3"
+  ],
+  "sym_H3": [
+   "xmas/sfx_sym_h3",
+   2,
+   0.38,
+   "mp3"
+  ],
+  "sym_H4": [
+   "xmas/sfx_sym_h4",
+   2,
+   0.36,
+   "mp3"
+  ],
+  "sym_H6": [
+   "xmas/sfx_sym_h6",
+   2,
+   0.64,
+   "mp3"
+  ],
+  "sym_H7": [
+   "xmas/sfx_sym_h7",
+   2,
+   0.46,
+   "mp3"
+  ],
+  "sym_L6": [
+   "xmas/sfx_sym_l6",
+   2,
+   0.35,
+   "mp3"
+  ],
+  "sym_L7": [
+   "xmas/sfx_sym_l7",
+   2,
+   0.37,
+   "mp3"
+  ],
+  "sym_L8": [
+   "xmas/sfx_sym_l8",
+   2,
+   0.46,
+   "mp3"
+  ],
+  "sym_L9": [
+   "xmas/sfx_sym_l9",
+   2,
+   0.58,
+   "mp3"
+  ],
+  "sym_L10": [
+   "xmas/sfx_sym_l10",
+   2,
+   0.34,
+   "mp3"
+  ]
+ },
+ "with": {
+  "menuOpen": "swishIn",
+  "menuClose": "swishOut"
+ },
+ "jitter": [
+  "count",
+  "frostland",
+  "fsjingle",
+  "fsland",
+  "icecrack"
+ ],
+ "no_jitter": [
+  "alertA",
+  "alertB",
+  "autoStart",
+  "autoStop",
+  "bell",
+  "bet",
+  "bust",
+  "coinsRain",
+  "countEnd",
+  "floatAway",
+  "fsbell",
+  "fsfanfare",
+  "heartbeat",
+  "hohoho",
+  "jinglepop",
+  "lightUp_1",
+  "lightUp_2",
+  "lightUp_3",
+  "lightUp_4",
+  "lightsOut",
+  "line",
+  "mediumWin",
+  "menuClose",
+  "menuOpen",
+  "merry",
+  "spin",
+  "sym_H2",
+  "sym_H3",
+  "sym_H4",
+  "sym_H6",
+  "sym_H7",
+  "sym_L10",
+  "sym_L6",
+  "sym_L7",
+  "sym_L8",
+  "sym_L9",
+  "toggle",
+  "touch",
+  "trophy",
+  "wildLand",
+  "wildWin",
+  "winText"
+ ],
+ "pitched": [
+  "alertA",
+  "alertB",
+  "autoStart",
+  "autoStop",
+  "bell",
+  "bet",
+  "bust",
+  "coinsRain",
+  "countEnd",
+  "floatAway",
+  "fsbell",
+  "fsfanfare",
+  "heartbeat",
+  "hohoho",
+  "jinglepop",
+  "lightUp_1",
+  "lightUp_2",
+  "lightUp_3",
+  "lightUp_4",
+  "lightsOut",
+  "line",
+  "mediumWin",
+  "menuClose",
+  "menuOpen",
+  "merry",
+  "spin",
+  "sym_H2",
+  "sym_H3",
+  "sym_H4",
+  "sym_H6",
+  "sym_H7",
+  "sym_L10",
+  "sym_L6",
+  "sym_L7",
+  "sym_L8",
+  "sym_L9",
+  "toggle",
+  "touch",
+  "trophy",
+  "wildLand",
+  "wildWin",
+  "winText"
+ ],
+ "loops": {
+  "reels": 96000,
+  "moneyTick": 129600,
+  "coins": 76800
+ }
+}

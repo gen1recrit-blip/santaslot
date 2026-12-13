@@ -1,0 +1,16 @@
+{"name": "board_back_evergreen", "file": "art\\v18\\raw\\board_back_evergreen.png", "size": [1536, 1024], "mode": "RGBA", "cost": 0.048933, "model": "openai/gpt-image-2.6-sunburst", "secs": 23.8, "t": "2026-12-12 15:29:12"}
+{"name": "board_back_night", "file": "art\\v18\\raw\\board_back_night.png", "size": [1536, 1024], "mode": "RGBA", "cost": 0.048893, "model": "openai/gpt-image-2.6-sunburst", "secs": 27.2, "t": "2026-12-12 15:29:15"}
+{"name": "board_back_cranberry", "file": "art\\v18\\raw\\board_back_cranberry.png", "size": [1536, 1024], "mode": "RGBA", "cost": 0.049003, "model": "openai/gpt-image-2.6-sunburst", "secs": 28.3, "t": "2026-12-12 15:29:16"}
+{"name": "wild_text_b", "file": "art\\v18\\raw\\wild_text_b.png", "size": [1536, 1024], "mode": "RGBA", "cost": 0.050634, "model": "openai/gpt-image-2.6-sunburst", "secs": 24.8, "t": "2026-12-12 15:32:47"}
+{"name": "wild_glow", "file": "art\\v18\\raw\\wild_glow.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.062059, "model": "openai/gpt-image-2.6-sunburst", "secs": 25.8, "t": "2026-12-12 15:32:48"}
+{"name": "wild_text_a", "file": "art\\v18\\raw\\wild_text_a.png", "size": [1536, 1024], "mode": "RGBA", "cost": 0.050769, "model": "openai/gpt-image-2.6-sunburst", "secs": 28.9, "t": "2026-12-12 15:32:51"}
+{"name": "wild_star_a", "file": "art\\v18\\raw\\wild_star_a.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.062474, "model": "openai/gpt-image-2.6-sunburst", "secs": 32.3, "t": "2026-12-12 15:32:55"}
+{"name": "wild_star_b", "file": "art\\v18\\raw\\wild_star_b.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.062459, "model": "openai/gpt-image-2.6-sunburst", "secs": 33.0, "t": "2026-12-12 15:32:55"}
+{"name": "lightup_bulbs", "file": "art\\v18\\raw\\lightup_bulbs.png", "size": [1536, 864], "mode": "RGBA", "cost": 0.039838, "model": "openai/gpt-image-2.6-sunburst", "secs": 23.3, "t": "2026-12-12 15:33:57"}
+{"name": "lightup_garland", "file": "art\\v18\\raw\\lightup_garland.png", "size": [1536, 864], "mode": "RGBA", "cost": 0.039978, "model": "openai/gpt-image-2.6-sunburst", "secs": 30.5, "t": "2026-12-12 15:34:04"}
+{"name": "well", "file": "art\\v18\\raw\\well.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.058976, "model": "openai/gpt-image-2.6-sunburst", "secs": 30.7, "t": "2026-12-12 15:48:42"}
+{"name": "card_L9", "file": "art\\v18\\raw\\card_L9.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.074145, "model": "openai/gpt-image-2.6-sunburst", "secs": 30.6, "t": "2026-12-12 15:48:46"}
+{"name": "card_L10", "file": "art\\v18\\raw\\card_L10.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.07423, "model": "openai/gpt-image-2.6-sunburst", "secs": 32.7, "t": "2026-12-12 15:48:49"}
+{"name": "card_L6", "file": "art\\v18\\raw\\card_L6.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.07415, "model": "openai/gpt-image-2.6-sunburst", "secs": 35.2, "t": "2026-12-12 15:48:50"}
+{"name": "card_L7", "file": "art\\v18\\raw\\card_L7.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.07415, "model": "openai/gpt-image-2.6-sunburst", "secs": 36.7, "t": "2026-12-12 15:48:52"}
+{"name": "card_L8", "file": "art\\v18\\raw\\card_L8.png", "size": [1024, 1024], "mode": "RGBA", "cost": 0.07415, "model": "openai/gpt-image-2.6-sunburst", "secs": 36.7, "t": "2026-12-12 15:48:52"}

@@ -1473,7 +1473,7 @@
     transform: perspective(1500px) rotateY(var(--scene-yaw));
   }
 
-  /* no tinted panel behind the reels — the wall art shows straight through the board */
+  /* the panel behind the reels is .boardplate (a drawn backing since 2026-12-12) */
   .board {
     position: relative; display: flex; gap: var(--cell-gap); padding: 36px 41px;   /* the frame's bands never touch an icon */
     /* the lean-in for a third Jolly Scatter (boardZoom): a touch bigger, about a point part way
@@ -1498,8 +1498,14 @@
        carved into it (.reel's slot.webp) - an Advent-calendar cabinet the symbols drop into */
     /* see-through again (owner, 2026-11-30: "remove the wooden background around the cells and make it see
        through"): only the wells stay, so the bar shows between the squares */
-    background: transparent; opacity: 1;
+    /* a backing again (owner, 2026-12-12: "its missing a background for the board"): not the dark planks that were taken
+       out - a drawn panel of its own, evergreen-painted boards (art/v18, the OpenRouter workflow), so the board is one
+       closed cabinet in the red-and-white frame; each bonus has its own (below) */
+    background: #12301f url("assets/xmas/board_back.webp") center / 100% 100% no-repeat; opacity: 1;
+    box-shadow: inset 0 0 0 2px #0d0906, inset 0 7px 16px rgba(0, 0, 0, .5);   /* the frame's own shadow falling onto it */
   }
+  body.bfx-xmas .boardplate { background-color: #4a0f18; background-image: url("assets/xmas/board_back_xmas.webp"); }   /* Christmas Morning: the quilted lining of a gift box */
+  body.bfx-ext .boardplate { background-color: #0f1c40; background-image: url("assets/xmas/board_back_ext.webp"); }    /* The Blizzard: the night through the glass (no frost round it) */
   /* the wells, one per square, down every reel (a square plus the gap under it per tile): they stay put while the
      symbols fall in and out of them */
   /* (on a layer of their own under the multiplier slots, .welllayer, placed square by square with them in
@@ -1775,6 +1781,7 @@
   .cell .ico > img[data-sym="L6"] { animation-name: xBob; animation-duration: 2.8s; }
   .cell .ico > img[data-sym="L7"] { animation-name: xTwinkle; animation-duration: 2.4s; }
   .cell .ico > img[data-sym="L8"] { animation-name: xWave; transform-origin: 50% 95%; }
+  .cell .ico > img[data-sym="W"] { animation-name: xTwinkle; animation-duration: 2.6s; }
   .cell .ico > img[data-sym="L9"] { animation-name: xFlakeDrift; animation-duration: 5.2s; animation-timing-function: ease-in-out; }   /* drifting down slowly, side to side (owner, 2026-10-30) */
   @keyframes xFlakeDrift {   /* a flake floating down: a slow pendulum sway, tipping into each swing, hardly rising or falling */
     0%, 100% { transform: translate(-5%, 0) rotate(-10deg); }
@@ -2156,7 +2163,8 @@
      burst, the drops and the pops below, so any of those that follows takes over */
   .cell.unhit { animation: unhit calc(.16s * var(--tempo, 1)) cubic-bezier(.3, .7, .4, 1); }
   @keyframes unhit { from { transform: scale(1.2); } to { transform: none; } }
-  .cell.explode { animation: cellExplode calc(.5s * var(--tempo, 1)) linear forwards; z-index: 3; }
+  .cell.explode { z-index: 3; }
+  .cell.explode:where(:not(.mo-burst)) { animation: cellExplode calc(.5s * var(--tempo, 1)) linear forwards; }   /* (.mo-burst: the script strains and blows it, from the size it is - moBurst) */
   @keyframes cellExplode {
     0%   { transform: scale(1); animation-timing-function: cubic-bezier(.3,0,.4,1); }
     10%  { transform: scale(1.12, .88); animation-timing-function: cubic-bezier(.45,0,.35,1); }                /* gathers */
@@ -2177,7 +2185,8 @@
      fall takes less under the same gravity (setDrop()). --blur (0-1) is how fast it is going as it
      lands, which sets its stretch and the motion blur behind it (.smear); --bnc how hard it lands.
      Survivors that didn't move get no .tdrop at all, so a column never "resets" as a block. */
-  .cell.tdrop { animation: tumbleDrop calc(.5s * var(--tempo, 1) * var(--droptime, 1)) both; transform-origin: 50% 100%; z-index: 2; }
+  .cell.tdrop { z-index: 2; }
+  .cell.tdrop:where(:not(.mo-drop)) { animation: tumbleDrop calc(.5s * var(--tempo, 1) * var(--droptime, 1)) both; transform-origin: 50% 100%; }   /* (.mo-drop: the script drops and lands it, by its fall and its weight - moDrop) */
   .cell.tdrop > .smear { animation: smearDrop calc(.5s * var(--tempo, 1) * var(--droptime, 1)) linear both; }
   @keyframes tumbleDrop {
     0%   { transform: translateY(var(--fall, -120%)) scale(1); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
@@ -2242,8 +2251,8 @@
     /* above its neighbours so the pop is never clipped by the next tile, but below the
        win chip (z-index 4) so the cluster's amount still reads on top */
     transform: scale(1.2); z-index: 1;
-    animation: winpop calc(.52s * var(--tempo, 1)) cubic-bezier(.25,.85,.35,1);
   }
+  .cell.winhit:where(:not(.mo-win)) { animation: winpop calc(.52s * var(--tempo, 1)) cubic-bezier(.25,.85,.35,1); }   /* (.mo-win: the script's punch, from the pose it is in - moWin) */
   .cell.winhit img, .cell.winhit .rigin { filter: drop-shadow(0 0 12px rgba(255, 255, 255, .5)) drop-shadow(0 3px 5px rgba(0, 0, 0, .6)); }
   /* ...and the icon itself comes alive inside the punch: it lands squashed, springs up stretched
      and wobbles back to shape on its base, while its own win clip plays on its parts (rigPlay). */
@@ -2269,8 +2278,9 @@
   /* A Multi going off is spotlit like a cluster (booster()): the Multi itself punches up
      harder and longer than a cluster tile, and the four cells it lands on take the cluster pop
      drawn out a little; both come to rest at the lit 1.2 */
-  .cell.winhit.boom { animation: multiboomlit calc(.8s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.3); z-index: 2; }
-  .cell.winhit.hit  { animation: winpop calc(.7s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.25,.85,.35,1); }
+  .cell.winhit.boom { z-index: 2; }
+  .cell.winhit.boom:where(:not(.mo-win)) { animation: multiboomlit calc(.8s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.3); }
+  .cell.winhit.hit:where(:not(.mo-win))  { animation: winpop calc(.7s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.25,.85,.35,1); }
   @keyframes multiboomlit {
     0%   { transform: scale(1); }
     32%  { transform: scale(1.55) rotate(-4deg); filter: brightness(1.7); }
@@ -2281,6 +2291,19 @@
   @media (prefers-reduced-motion: reduce) {
     .cell.winhit, .cell.winhit.boom, .cell.winhit.hit, .cell.winhit .rigin, .cell.winhit .ico > img { animation: none; }
   }
+  /* The tile's own moves are worked out by the script now (2026-12-12, the animation polish: "how the symbols move"
+     there). A fall and its landing, a win's punch, the way back from it and the strain before a burst were the
+     keyframes above, each starting from where it was drawn rather than from where the tile was - a lit tile jumped
+     from 1.2 to 1 as it began to strain, and a punch or a landing took a fifth of the tile's size in one frame. A tile
+     the script is moving wears that move's mark beside the state (mo-drop with tdrop, mo-win with winhit, mo-burst
+     with explode) and the keyframes for that state stand down: their rules above say :where(:not(.mo-...)), which
+     leaves each rule's weight against every other rule as it was. The state classes still say what the tile is (its
+     size while lit, its layer, its glow). A state set without its move - or ?mo=0, or reduced motion - plays the
+     keyframes above as before. */
+  .cell.winhit.hit:where(.mo-win) { animation: none; }   /* (nor .cell.hit's flash: lit, it never had that) */
+  /* a Multi going off keeps its flash of light; its punch is the script's */
+  .cell.winhit.boom:where(.mo-win) { animation: multiglow calc(.8s * var(--tempo, 1) / var(--multi-rate, 1)) cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes multiglow { 32% { filter: brightness(1.7); } 55% { filter: brightness(1.2); } }
   /* the win chip - the cluster's amount (and its multiplier, when it has one) punched over
      the cluster's middle tile while the cluster is lit. placeWinChip() sets left/top from the
      cells' layout, the same offset walk placeMultLayer() does, never from a rect. */
@@ -3166,6 +3189,7 @@
     position: relative; flex: none;
     width: calc(var(--hud-fw, 790) * var(--hs, 1) * 1px);
     aspect-ratio: var(--hud-fw, 790) / var(--hud-fh, 136);
+    translate: var(--hud-dx, 0px) 0;   /* fitToScreen moves the bar clear of the Bonus sign where the raised bar would cover it */
   }
   .hudframe > * { position: absolute; }   /* every piece is placed by buildHud(), in % of the frame */
   .hudshape, .tabshape { inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -3736,8 +3760,6 @@
   .bscene .santaxm.throwing .sarm, .bscene .santaxm.throwing .sfig { animation: none; }
   .bscene .santaxm .sarm > img.handgift { position: absolute; left: 89.5%; top: 26.5%; width: 21%; height: auto; aspect-ratio: 1; translate: -50% -50%; opacity: 0;
     filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
-  .tossspark { position: fixed; left: 0; top: 0; z-index: 61; width: 10px; height: 10px; margin: -5px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, #fff 0 30%, #ffe27a 55%, rgba(255, 210, 90, 0) 72%); }
   @media (prefers-reduced-motion: reduce) { .bscene .rocker .rockwrap, .bscene .santaxm .sfig, .bscene .santaxm .sarm, .bscene .rocker .rockwrap > img.blink { animation: none; } }
   @media (orientation: portrait) and (max-width: 760px) { .bscene.xmas .bzchar.left.rocker { height: 27vh; left: 1%; bottom: auto; } }
   /* Santa's cocoa (owner, 2026-10-31: "make santas coffee have the steam effect on it moving"): three soft wisps rise from
@@ -4583,12 +4605,52 @@
     border-color: #e6f5ff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -6px 10px rgba(40,90,180,.35), 0 0 10px rgba(140,200,255,.55) !important; }
   .multlayer .gmult.crack { animation: iceCrack .42s cubic-bezier(.2, 1.4, .3, 1); }
   @keyframes iceCrack { 0% { transform: scale(1); filter: brightness(1); } 18% { transform: scale(.86) rotate(-3deg); filter: brightness(2.2); } 45% { transform: scale(1.22) rotate(2deg); filter: brightness(1.5); } 100% { transform: none; filter: none; } }
-  /* Mrs. Claus's Touch: a turned square pops with a warm light; Together: the board flashes gold once */
+  /* ---- Light Up (v18, owner 2026-12-12: "add more to the gameplay with math"): a pine garland over the board with four
+     bulbs. Every paid board in a row in one spin switches the next one on, and the Cluster Drops that win leaves are that
+     step's bigger values (LightUp in the script). Drawn art (art/v18): each bulb is two pictures, lit over unlit; the one
+     switched on swings on its socket and catches like an old bulb. Put away in The Blizzard, which has no Cluster Drops. */
+  .lightup {
+    position: absolute; left: 50%; top: 0; z-index: 4; pointer-events: none;
+    width: calc(var(--cell-w) * 4.3); height: calc(var(--cell-w) * 4.3 * .143);
+    transform: translate(-50%, -93%); transition: opacity .3s ease;   /* over the frame's top band: the bulbs hang down to it and stop short of the top row */
+  }
+  body.bfx-ext .lightup, body.menu-open .lightup { opacity: 0; }
+  .lightup > .lug { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lightup > .lub { position: absolute; top: 50%; width: 9.6%; aspect-ratio: 151 / 200; margin-left: -4.8%; transform-origin: 50% 5%; }
+  .lightup > .lub > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lightup > .lub > img.on { opacity: 0; }
+  .lightup > .lub > i {   /* its light on the air round it */
+    position: absolute; left: -75%; top: -38%; width: 250%; height: 190%; border-radius: 50%; opacity: 0; z-index: -1;
+    background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 45%, transparent) 38%, transparent 72%);
+  }
+  .lightup > .lub.lit { animation: luSway var(--p, 3.2s) ease-in-out var(--d, 0s) infinite; }
+  .lightup > .lub.lit > img.on { opacity: 1; }
+  .lightup > .lub.lit > i { opacity: .8; animation: luGlow 2.2s ease-in-out var(--d, 0s) infinite; }
+  .lightup > .lub.snap { animation: luSwing calc(.95s * var(--tempo, 1)) cubic-bezier(.3, .6, .4, 1), luSway var(--p, 3.2s) ease-in-out calc(.95s * var(--tempo, 1)) infinite; }
+  .lightup > .lub.snap > img.on { animation: luCatch calc(.55s * var(--tempo, 1)) linear; }
+  .lightup > .lub.snap > i { animation: luCatch calc(.55s * var(--tempo, 1)) linear, luGlow 2.2s ease-in-out calc(.55s * var(--tempo, 1)) infinite; }
+  .lightup > .lub.out > img.on { animation: luOut .5s ease-out both; }
+  .lightup > .lub.out > i { animation: luOut .5s ease-out both; }
+  .lightup.max > .lug { animation: luShake .5s cubic-bezier(.3, .6, .4, 1); transform-origin: 50% 40%; }
+  @keyframes luSway { 0%, 100% { rotate: -2.2deg; } 50% { rotate: 2.2deg; } }
+  @keyframes luSwing { 0% { transform: rotate(0) scale(1); } 14% { transform: rotate(11deg) scale(1.16); } 34% { transform: rotate(-7.5deg) scale(1.04); } 54% { transform: rotate(4.5deg) scale(1); } 74% { transform: rotate(-2.2deg); } 100% { transform: rotate(0); } }
+  @keyframes luCatch { 0% { opacity: 0; } 10% { opacity: 1; } 22% { opacity: .2; } 38% { opacity: 1; } 50% { opacity: .55; } 64%, 100% { opacity: 1; } }
+  @keyframes luGlow { 0%, 100% { opacity: .62; scale: .94; } 50% { opacity: .9; scale: 1.06; } }
+  @keyframes luOut { 0% { opacity: 1; } 30% { opacity: .35; } 48% { opacity: .7; } 100% { opacity: 0; } }
+  @keyframes luShake { 0% { transform: none; } 25% { transform: rotate(-1.6deg) translateY(-3%); } 55% { transform: rotate(1.1deg); } 80% { transform: rotate(-.5deg); } 100% { transform: none; } }
+  /* what the step is worth, named beside the garland for a moment as it lights */
+  .lightup > .lutag {
+    position: absolute; left: 101%; top: 50%; white-space: nowrap; font-family: var(--disp); font-weight: 400;
+    font-size: calc(var(--cell-h) * .23); line-height: 1; color: #ffe9a8; letter-spacing: .02em;
+    text-shadow: 0 2px 0 #1b0d07, 0 0 3px #1b0d07, 0 0 8px rgba(0, 0, 0, .7);
+    opacity: 0; transform: translateY(-50%) scale(.7); transform-origin: 0 50%; transition: opacity .25s ease, transform .3s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .lightup > .lutag.show { opacity: 1; transform: translateY(-50%) scale(1); }
+  @media (prefers-reduced-motion: reduce) { .lightup > .lub, .lightup > .lub > img, .lightup > .lub > i, .lightup > .lug { animation: none !important; } }
+  /* Mrs. Claus's Touch: a turned square pops with a warm light */
   .cell.touched { animation: touched .65s cubic-bezier(.2, 1.3, .3, 1); }
   @keyframes touched { 0% { transform: scale(.7) rotate(-8deg); filter: brightness(2.4) drop-shadow(0 0 14px #ffe9a0); } 60% { transform: scale(1.12); filter: brightness(1.3) drop-shadow(0 0 10px #ffe9a0); } 100% { transform: none; filter: none; } }
-  #board.togetherflash { animation: togetherFlash 1.1s ease-out; }
-  @keyframes togetherFlash { 0% { filter: brightness(1); } 20% { filter: brightness(1.7) drop-shadow(0 0 30px rgba(255,214,110,.9)); } 100% { filter: none; } }
-  @media (prefers-reduced-motion: reduce) { .multlayer .gmult.crack, .cell.touched, #board.togetherflash { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .multlayer .gmult.crack, .cell.touched { animation: none; } }
 </style>
 </head>
 <body>
@@ -5117,6 +5179,7 @@ const SYM = {
   L8: { label: "QUEEN", sub: "Q",          cls: "low",  img: "assets/flat/L8.webp" },
   L9: { label: "JACK",  sub: "J",          cls: "low",  img: "assets/flat/L9.webp" },
   L10:{ label: "TEN",   sub: "10",         cls: "low",  img: "assets/flat/L10.webp" },
+  W:  { label: "WILD",  sub: "STAR",       cls: "high wstar", img: "assets/flat/W.webp" },   // (v18, 2026-12-12) the Star Wild: stands in for any paying symbol in a cluster
 };
 const FLAT = {};   // the flat icon pictures, kept: the paytable, the shards of a blown-out tile and the fallback all draw them
 for (const [k, def] of Object.entries(SYM)) {   // pre-warm icon cache
@@ -5183,7 +5246,7 @@ const dropPitch = row => .85 + .09 * (ROWS - 1 - row);
 // Every falling icon keeps its own pace, a touch either side of the usual - a duration
 // multiplier from .9 (quicker) to 1.1 (slower), set on the tile as --droptime - and its landing
 // note goes with it: a quicker fall lands sooner and rings a shade higher and brisker.
-const dropPace = () => .9 + Math.random() * .2;
+const dropPace = () => .9 + (MO_ON ? moRand() : Math.random()) * .2;   // (its chance is the board's own - moSeedBoard - so a replay falls the same)
 const landRate = (row, pace) => dropPitch(row) / Math.sqrt(pace);
 function syncTempo() { document.documentElement.style.setProperty("--tempo", String(tempo())); }
 function delay(ms) {
@@ -5502,11 +5565,12 @@ async function middleBurst(b, gridMults) {
   const multi = cellEls[MID.r][MID.y];
   if (midBoxEl) { midBoxEl.classList.remove("armed"); midBoxEl.classList.add("fire"); }
   multi.classList.add("boom", "winhit");
+  if (MO_ON) moWin(multi, MOTION.multi.boom, MULTI_RATE);
   xmasPop(multi, 1.6);
   rigPlay(multi, "burst", { speed: MULTI_RATE, hold: true }) || rigPlay(multi, "win", { speed: MULTI_RATE });
   Cam.punch(multi, .8);
   state.multiCount++; state.multiTotal++;
-  sfx("giftpop", 1.1); sfx("fsfanfare", 1.12); sfx("fsjingle", 1.2);   // the Middle Present: the fanfare, brighter
+  sfx("giftpop", 1.1); sfx("fsfanfare", 1.122); sfx("fsjingle", 1.2);   // the Middle Present: the fanfare, brighter
   frameMood("fs", 2400);   // the cane's lights race through the rainbow
   charReact("big_win");
   if (window.WallFX && WallFX.surge) WallFX.surge(1, 1600);
@@ -5553,6 +5617,8 @@ function setCell(r, y, sym) {
   const el = cellEls[r][y];
   if (standIn.has(el)) sym = standIn.get(el).fake;
   el._spray = null;   // a new symbol: any spray this cell was waiting for was for the old one
+  el._sym = sym.name;
+  if (MO_ON) moReset(el);   // what the last tile here was holding (gone after its burst, lit, leaning) is let go
   el.className = cellClass(sym) + (heldCells.has(el) ? " santahide" : "");
   fillCell(el, sym);
   smearOn(el, sym.name);
@@ -5979,13 +6045,13 @@ function winClipMs(cells, names = ["win"]) {
 // many tiles' effects play at a time, the rest land on their parts alone (the GPU renderer will lift this)
 const BRIG_FX_CELLS = 10;
 let brigFxLive = 0;
-function rigPlay(cell, clip, { loop = false, speed = 1, hold = false, fx = true } = {}) {
+function rigPlay(cell, clip, { loop = false, speed = 1, hold = false, fx = true, ...more } = {}) {
   const el = rigOf(cell);
   if (!el || REDUCED_MOTION) return null;
   const c = el._rig.clips[clip];
   if (!c) return null;
+  if (el._cv) return brigPlay(el, cell, clip, c, { loop, speed, hold, fx, ...more });   // (it takes over from the clip playing itself: pose to pose, brigPlay)
   rigStop(el);
-  if (el._cv) return brigPlay(el, cell, clip, c, { loop, speed, hold, fx });
   const rate = speed / tempo();
   const anims = [];
   el._parts.forEach((p, i) => {
@@ -6206,20 +6272,69 @@ function brigPic(ctx, p) {   // a part's picture in its own box (0, 0, w, h)
 }
 let brigScratch = null;
 const brigMB = [1, 0, 0, 1, 0, 0];
+// A part's pose blended (the animation polish, 2026-12-12): from a (six numbers at j, opacity ao) toward the one in
+// brigM (opacity o) by q, into brigM; -> its opacity. The part turns, grows and travels about its own middle (its box
+// is w x h): blended number by number, a turning part would shrink on the way. A part mirrored between the two turns
+// over like a card instead; one that is wholly there in one pose and wholly gone in the other changes over at the
+// halfway mark (a flipbook and its crisp twin, an open eye and a shut one: blended, both would show through each other).
+function brigMix(a, j, ao, o, q, w, h) {
+  const b = brigM, a0 = a[j], a1 = a[j + 1], a2 = a[j + 2], a3 = a[j + 3], b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3], p = 1 - q;
+  if (a0 === b0 && a1 === b1 && a2 === b2 && a3 === b3) { b[4] = a[j + 4] * p + b[4] * q; b[5] = a[j + 5] * p + b[5] * q; }   // it only travels
+  else {
+    const hw = w / 2, hh = h / 2;
+    const cx = (a0 * hw + a2 * hh + a[j + 4]) * p + (b0 * hw + b2 * hh + b[4]) * q, cy = (a1 * hw + a3 * hh + a[j + 5]) * p + (b1 * hw + b3 * hh + b[5]) * q;
+    // how much of it is the turning blend (k): all of it between two whole pictures, none when one of them is edge-on or
+    // the two are mirror images (there the numbers blend straight: a card turning over), crossing over in between - so
+    // a part that flips while it is being blended (the Multi's burst) never jumps
+    const da = a0 * a3 - a1 * a2, db = b0 * b3 - b1 * b2;
+    let k = da * db <= 0 ? 0 : Math.min(1, 4 * Math.abs(da) / Math.max(a0 * a0 + a1 * a1, a2 * a2 + a3 * a3), 4 * Math.abs(db) / Math.max(b0 * b0 + b1 * b1, b2 * b2 + b3 * b3));
+    let m0 = a0 * p + b0 * q, m1 = a1 * p + b1 * q, m2 = a2 * p + b2 * q, m3 = a3 * p + b3 * q;
+    if (k > 0) {
+      const ra = Math.atan2(a1, a0), rb = Math.atan2(b1, b0);
+      let d = rb - ra;
+      if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI;
+      // (the short way round changes sides when the two face opposite ways - a part spinning in the clip it is blended
+      // into: from three quarters of the way there the turning blend gives way too, so that is no jump either)
+      k *= Math.min(1, (Math.PI - Math.abs(d)) * 4 / Math.PI);
+      const ca = Math.cos(ra), sa = Math.sin(ra), cb = Math.cos(rb), sb = Math.sin(rb), r = ra + d * q, cr = Math.cos(r), sr = Math.sin(r);
+      // each one's turn taken off it leaves its stretch and shear: those blend straight, and the turn the short way round
+      const s = Math.hypot(a0, a1) * p + Math.hypot(b0, b1) * q, u = (ca * a2 + sa * a3) * p + (cb * b2 + sb * b3) * q, v = (ca * a3 - sa * a2) * p + (cb * b3 - sb * b2) * q;
+      m0 += (cr * s - m0) * k; m1 += (sr * s - m1) * k; m2 += (cr * u - sr * v - m2) * k; m3 += (sr * u + cr * v - m3) * k;
+    }
+    b[0] = m0; b[1] = m1; b[2] = m2; b[3] = m3;
+    b[4] = cx - (m0 * hw + m2 * hh); b[5] = cy - (m1 * hw + m3 * hh);
+  }
+  // (wholly there in one and wholly gone in the other: it changes over at the halfway mark; a part nearly so, nearly so)
+  const lin = ao + (o - ao) * q, gap = Math.abs(o - ao);
+  if (gap <= .9) return lin;
+  const st = q < .5 ? ao : o;
+  return gap >= .99 ? st : lin + (st - lin) * (gap - .9) / .09;
+}
 // draw a rig at frame F of run (or at rest) onto ctx: unit -> canvas px is R, the canvas's corner at box
 function brigPaint(ctx, rig, R, box, run) {
-  const c = run && run.c, F = run ? run.F : 0, N = rig.parts.length;
+  const c = run && !run.rest && run.c, F = run ? run.F : 0, N = rig.parts.length;
+  // (the animation polish) a clip's pose can be played softer (gain: toward the rest pose), is blended in from the pose
+  // the symbol was in (q of the way, from run.from - null: from rest), and is noted (rec) for the next clip to blend from
+  const mixing = !!run && run.q < 1, from = mixing ? run.from : null, q = mixing ? run.q : 1, gain = c && run.gain < 1 ? run.gain : 1;
+  const rec = run ? run.rec : null, fxk = run && run.fxk < 1 ? run.fxk : 1, out = mixing ? run.out : null;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   const ox = -box[0] * R, oy = -box[1] * R;
   const put = m => ctx.setTransform(R * m[0], R * m[1], R * m[2], R * m[3], R * m[4] + ox, R * m[5] + oy);
-  const fxs = run && run.fx ? c.fx : null;
-  let fi = 0;
+  const fxs = run && run.fx && c ? c.fx : null, ofx = out ? out.c.fx : null;
+  let fi = 0, gi = 0;
   for (let i = 0; i <= N; i++) {
+    if (ofx) for (; gi < ofx.length && ofx[gi].at === i; gi++) {   // the effects of the clip it took over from: they fade out rather than vanish
+      const e = ofx[gi], o = brigAt(e.tr, out.F) * out.k * (1 - q);
+      if (!(o > .001)) continue;
+      const img = BRIG_IMG.fx[e.pg]; if (!img) continue;
+      ctx.globalAlpha = Math.min(1, o); put(brigM);
+      brigBlit(ctx, img, e.sx, e.sy, e.sw, e.sw, e.w, e.w);
+    }
     if (fxs) for (; fi < fxs.length && fxs[fi].at === i; fi++) {
-      const e = fxs[fi], o = brigAt(e.tr, F);
+      const e = fxs[fi], o = brigAt(e.tr, F) * fxk;
       if (!(o > .001)) continue;
       const img = BRIG_IMG.fx[e.pg]; if (!img) continue;
       ctx.globalAlpha = Math.min(1, o); put(brigM);
@@ -6229,6 +6344,9 @@ function brigPaint(ctx, rig, R, box, run) {
     const p = rig.parts[i], t = c && c.tr[i];
     let o;
     if (t) o = brigAt(t, F); else { o = p.a; for (let k = 0; k < 6; k++) brigM[k] = p.m[k]; }
+    if (t && gain < 1) o = brigMix(p.m, 0, p.a, o, gain, p.w, p.h);
+    if (mixing) o = from ? brigMix(from, i * 7, from[i * 7 + 6], o, q, p.w, p.h) : brigMix(p.m, 0, p.a, o, q, p.w, p.h);
+    if (rec) { const j = i * 7; for (let k = 0; k < 6; k++) rec[j + k] = brigM[k]; rec[j + 6] = o; }
     if (!(o > .001)) continue;
     ctx.globalAlpha = Math.min(1, o);
     if (p.kind === 2) {   // a flipbook: the frame showing (held until the next)
@@ -6271,9 +6389,11 @@ function brigPaint(ctx, rig, R, box, run) {
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
+  if (rec) run.el._posed = true;   // its canvas shows a pose of its own now (brigRest: the rest pose again)
 }
 // the rest pose, drawn once per symbol and density and copied into each cell that shows it
 function brigRest(el) {
+  el._posed = false;
   const rig = el._rig, R = el._R, box = el._box;
   let r = rig._rest;
   if (!r || r.R !== R || r.box !== box || r.pages !== BRIG_IMG.pages) {
@@ -6305,45 +6425,145 @@ class BrigRun extends EventTarget {
 }
 const brigRuns = new Set();
 let brigRaf = 0;
+// (the animation polish, 2026-12-12: "smoothed out not jumpy or glitchy") A clip no longer cuts in. The canvas notes
+// the pose it draws (el._pose); a clip that starts while the symbol is in some other pose - or that starts away from
+// the rest pose itself, as every landing does, on its squash - is blended in from that pose over a few frames (run.q
+// goes 0 to 1 from run.m0 over run.mixMs), and one that ends away from rest is blended back to it (run.rest) instead of
+// dropped on it. A clip can be booked ahead (at: a landing, for its contact), played softer (gain: a short fall's
+// landing) and picked up at the frame of a loop that is nearest rest (start: an idle). The numbers are MOTION.mix;
+// ?mo=0 (MO_ON) plays them cut to cut as before.
+const BRIG_NEAR = .4;   // rig units: two poses this near each other are the same pose
+// How far apart two poses of a symbol are: the one noted in `from` (null: the rest pose) and clip c's at frame F (c
+// null: the rest pose). -> the furthest any showing part's corner has to travel, in rig units (a symbol is about 100
+// across), a twentieth of a part's opacity counting as one.
+function brigFar(rig, from, c, F) {
+  let far = 0, fade = 0;
+  for (let i = 0; i < rig.parts.length; i++) {
+    const p = rig.parts[i], t = c && c.tr[i], j = i * 7, r = p.m;
+    if (!t && !from) continue;
+    let o = p.a, m = r;
+    if (t) { o = brigAt(t, F); m = brigM; }
+    const ao = from ? from[j + 6] : p.a;
+    const gap = Math.abs(o - ao);
+    if (gap < .99) fade = Math.max(fade, gap);   // (wholly there to wholly gone is a change-over, not a fade: it asks for no time - a crisp picture and its moving twin)
+    if (o < .02 && ao < .02) continue;
+    for (let k = 0; k < 4; k++) {
+      const x = k & 1 ? p.w : 0, y = k & 2 ? p.h : 0;
+      const ax = from ? from[j] * x + from[j + 2] * y + from[j + 4] : r[0] * x + r[2] * y + r[4], ay = from ? from[j + 1] * x + from[j + 3] * y + from[j + 5] : r[1] * x + r[3] * y + r[5];
+      far = Math.max(far, Math.hypot(m[0] * x + m[2] * y + m[4] - ax, m[1] * x + m[3] * y + m[5] - ay));
+    }
+  }
+  return Math.max(far, fade * 20);
+}
+// the frame of a loop that is nearest the rest pose, found the first time the loop plays: where an idle is picked up
+// and put down again (a clip that is not a loop: its first frame)
+function brigQuiet(rig, c) {
+  if (c.quiet == null) {
+    c.quiet = 0;
+    if (c.loop) for (let f = 0, best = Infinity; f < c.span; f += 3) { const d = brigFar(rig, null, c, f); if (d < best) { best = d; c.quiet = f; } }
+  }
+  return c.quiet;
+}
+// how long a blend between two poses takes: the time asked for, or what the furthest part needs to get there at no
+// more than MOTION.rigStep a frame (the blends ease: one and a half times their average at their quickest)
+const brigMixMs = (ms, dist) => Math.max(ms, dist * 1.5 / (MOTION.rigStep * MO_ROOM) * 1000 / 60);
+let brigDt = 16.7, brigPrev = 0, brigBeat = 0;
 function brigTick(now) {
   brigRaf = 0;
+  // the canvases are redrawn about MOTION.rigFps times a second, on an even beat of the screen's own frames: every
+  // frame at 60 or 75 Hz, every other one at 120 or 144 (the tiles' own moves are the compositor's, at the screen's rate)
+  const dt = now - brigPrev;
+  brigPrev = now;
+  if (dt > 0 && dt < 100) brigDt += (dt - brigDt) * .1;
+  const every = 1000 / MOTION.rigFps / brigDt;   // (a 90 Hz screen is between the two: every frame there, never now one and now two)
+  if (MO_ON && every > 1.67 && ++brigBeat < Math.round(every)) { brigRaf = requestAnimationFrame(brigTick); return; }
+  brigBeat = 0;
   for (const run of brigRuns) {
-    const c = run.c;
-    let F = (now - run.t0) * run.rate / c.ms * c.span, done = false;
-    if (F < 0) F = 0;
-    if (run.loop) F %= c.span;
-    else if (F >= c.span) { F = c.span; done = true; }
-    if (!run.el.isConnected) done = true;
-    else if (F !== run.F) { run.F = F; brigPaint(run.el._ctx, run.el._rig, run.el._R, run.el._box, run); }
+    const c = run.c, el = run.el;
+    if (run.rest) {   // its clip is over: the parts on their way back to rest
+      const x = el.isConnected ? (now - run.m0) / run.mixMs : 1;
+      if (x >= 1) { brigRuns.delete(run); if (el._run === run) { el._run = null; brigRest(el); } continue; }
+      run.q = x * x * (3 - 2 * x);
+      brigPaint(el._ctx, el._rig, el._R, el._box, run);
+      continue;
+    }
+    let q = 1, done = false;
+    if (run.q < 1) {   // blending in: a landing's squash quick then easing (lead), anything else eased at both ends
+      const x = (now - run.m0) / run.mixMs;
+      q = x <= 0 ? 0 : x >= 1 ? 1 : run.lead ? x * (1.5 - .5 * x) : x * x * (3 - 2 * x);
+    }
+    let E = (now - run.t0) * run.rate / c.ms * c.span;   // the frames played so far
+    if (E < 0) E = 0;
+    if (!run.loop && E >= c.span) { E = c.span; done = true; }
+    const F = run.loop || run.f0 ? (run.f0 + E) % c.span : E;
+    if (!el.isConnected) done = true;
+    else if (F !== run.F || q !== run.q) {
+      run.F = F; run.q = q;
+      if (q >= 1) { run.from = null; run.out = null; }
+      else if (run.out) run.out.F = Math.min(run.out.c.span, run.out.F0 + (now - run.out.t) * run.out.rate / run.out.c.ms * run.out.c.span);
+      brigPaint(el._ctx, el._rig, el._R, el._box, run);
+    }
     if (done) brigFinish(run);
   }
   if (brigRuns.size) brigRaf = requestAnimationFrame(brigTick);
 }
-function brigPlay(el, cell, clip, c, { loop, speed, hold, fx }) {
+function brigPlay(el, cell, clip, c, { loop, speed, hold, fx, at = 0, gain = 1, fxk = 1, mix, lead = false, start = false }) {
+  const now = performance.now(), T = tempo(), old = el._run, posed = MO_ON && !!el._posed, grown = !!el._grown;
+  const f0 = MO_ON && start ? brigQuiet(el._rig, c) : 0;
   const run = new BrigRun();
-  Object.assign(run, { el, cell, clip, c, loop, hold, rate: speed / tempo(), fx: !!(fx && c.fx.length), t0: performance.now(), F: 0 });
+  Object.assign(run, { el, cell, clip, c, loop, hold, rate: speed / T, fx: !!(fx && c.fx.length), t0: at > now ? at : now, F: f0, f0, q: 1, gain: MO_ON ? gain : 1, fxk: MO_ON ? fxk : 1 });
+  if (MO_ON) {
+    // it takes over from whatever the symbol was doing, pose to pose (two notes of the pose per symbol, turn about)
+    const n = el._rig.parts.length * 7, A = el._poseA || (el._poseA = new Float32Array(n));
+    run.rec = posed && el._pose === A ? el._poseB || (el._poseB = new Float32Array(n)) : A;
+    const base = (mix ?? (clip === "idle" ? MOTION.mix.idle : MOTION.mix.clip)) * T, was = posed ? el._pose : null;
+    const far = brigFar(el._rig, was, c, f0);
+    if (far > BRIG_NEAR) {   // (from rest into a clip that starts on it: nothing to blend)
+      const ms = Math.min(brigMixMs(base, far * (posed ? 1 : run.gain)), Math.max(base, c.ms / run.rate * MOTION.mix.most));
+      Object.assign(run, { q: 0, m0: run.t0, mixMs: ms, lead, from: was });
+      if (lead) run.t0 += ms;   // (its clock waits for the blend: a landing is whole on its squash before it springs)
+      if (old && old.fx && !old.rest && run.fx && old.c.fx.length) run.out = { c: old.c, F: old.F, F0: old.F, t: now, rate: old.rate, k: old.fxk };
+    }
+    el._pose = run.rec;
+  }
+  brigStop(el, true);   // (the clip that was playing stops as it stands: this one draws over it)
   if (run.fx) { brigSize(el, c.box); el._grown = true; }   // its effects spill over the neighbours
-  if (c.flash) { const a = el.animate(c.flash, { duration: c.ms, iterations: loop ? Infinity : 1, easing: "linear", fill: hold ? "forwards" : "none" }); a.playbackRate = run.rate; run.flash = a; }
+  else if (grown) { el._grown = false; brigSize(el, el._rig.base); }
+  if (c.flash) { const a = el.animate(c.flash, { duration: c.ms, delay: Math.max(0, run.t0 - now) * run.rate, iterations: loop ? Infinity : 1, easing: "linear", fill: hold ? "forwards" : "none" }); a.playbackRate = run.rate; run.flash = a; }
   el._run = run; el._anims = run; el._clip = clip;
-  if (run.fx && cell) cell.classList.add("rigfx");   // above them while they play
+  if (cell) cell.classList.toggle("rigfx", run.fx);   // above them while they play
   if (run.fx) { brigFxLive++; el._fxCounted = true; }
   brigPaint(el._ctx, el._rig, el._R, el._box, run);
+  // (a blend's clock starts once its first frame is drawn: a first paint that had to wait - a picture's first use, a canvas grown for its effects - does not eat it)
+  if (run.mixMs) { const late = performance.now() - run.m0; if (late > 4) { run.m0 += late; run.t0 += late; } }
   brigRuns.add(run);
   if (!brigRaf) brigRaf = requestAnimationFrame(brigTick);
   return run;
 }
 function brigFinish(run) {
-  brigRuns.delete(run);
-  if (run.over) return;
+  if (run.over) { brigRuns.delete(run); return; }
   run.over = true;
   const el = run.el;
+  let back = false;
   if (el._run === run) {
     if (run.hold) { el._anims = run; el._clip = run.clip; }   // it stays on its last frame (the Present's lid off)
-    else { el._run = null; el._anims = null; el._clip = null; rigClean(el, run.cell); brigRest(el); }
+    else {
+      el._anims = null; el._clip = null; rigClean(el, run.cell);
+      // a clip that ends away from the rest pose (the toy's landing, an idle put down mid-loop) is blended back to it
+      const far = MO_ON && el.isConnected && run.rec ? brigFar(el._rig, run.rec, null, 0) : 0;
+      back = far > BRIG_NEAR;
+      if (back) {
+        const spare = run.rec === el._poseA ? el._poseB || (el._poseB = new Float32Array(run.rec.length)) : el._poseA;
+        Object.assign(run, { rest: true, from: run.rec, rec: spare, q: 0, m0: performance.now(), mixMs: brigMixMs((run.clip === "idle" ? MOTION.mix.idle : MOTION.mix.rest) * tempo(), far), out: null });
+        el._pose = spare;
+        brigPaint(el._ctx, el._rig, el._R, el._box, run);   // (rigClean may have given the canvas its own size back: drawn again at once)
+      } else { el._run = null; brigRest(el); }
+    }
   }
+  if (!back) brigRuns.delete(run);
   run.dispatchEvent(new Event("finish"));
 }
-function brigStop(el) {
+function brigStop(el, keep) {
   const run = el._run;
   el._run = null; el._anims = null; el._clip = null;
   if (run) {
@@ -6351,6 +6571,7 @@ function brigStop(el) {
     if (run.flash) run.flash.cancel();
     if (!run.over) { run.over = true; run.dispatchEvent(new Event("cancel")); }
   }
+  if (keep) { if (el._fxCounted) { el._fxCounted = false; brigFxLive = Math.max(0, brigFxLive - 1); } return; }   // brigPlay: the next clip takes it from here
   rigClean(el);
   brigRest(el);
 }
@@ -6386,7 +6607,8 @@ function rigDrain() {
     rigQueue.delete(cell);
     const el = rigOf(cell);
     if (!el || ((el._clip === "drop" || el._clip === "idle" || el._clip === "land") && el._anims)) continue;
-    if (el._rig.brig) rigPlay(cell, "land", { fx: brigFxLive < BRIG_FX_CELLS }) || rigPlay(cell, "idle");
+    // (cell._land: the landing as moDrop booked it - for the contact, and softer after a short fall or for a light symbol)
+    if (el._rig.brig) { rigPlay(cell, "land", { fx: brigFxLive < BRIG_FX_CELLS, ...cell._land }) || rigPlay(cell, "idle"); cell._land = null; }
     else rigPlay(cell, "drop") || rigPlay(cell, "idle") || rigPlay(cell, "land");
   }
   if (rigQueue.size) rigQueueRaf = requestAnimationFrame(rigDrain);
@@ -6395,9 +6617,16 @@ function rigDrain() {
 // for a bare Multi - the can, sent for the moment the drop is done (`ms`, its length). The
 // landing's animationend sends it too, and spraysDone catches any the two both missed; sprayDue
 // only ever acts once.
+// (2026-12-12, the animation polish) The fall and the landing themselves are the script's now (moDrop: by how far it fell
+// and how heavy it is), and the symbol's own landing clip is booked a few frames ahead for the contact itself (it used to
+// start a frame or three after it, cut in on its squash); the contact, and so every sound timed to it, is where it was.
 function dropIn(cell, ms, hit = ms * DROP_CONTACT) {
-  if (hit > 0) setTimeout(() => { rigDrop(cell); landPuff(cell); }, hit); else { rigDrop(cell); landPuff(cell); }
   if (cell._spray === "due") setTimeout(() => sprayDue(cell), ms);
+  if (!MO_ON) { if (hit > 0) setTimeout(() => { rigDrop(cell); landPuff(cell); }, hit); else { rigDrop(cell); landPuff(cell); } return; }
+  if (!moDrop(cell, ms, hit)) return;   // (a skip's quick drop found it landed already: it stays as it is)
+  const book = hit - MOTION.mix.book * tempo(), landed = () => { landPuff(cell); moLanded(cell); };
+  if (book > 0) setTimeout(() => rigDrop(cell), book); else rigDrop(cell);
+  if (hit > 0) setTimeout(landed, hit); else landed();
 }
 // A landing kicks up snow (owner, 2026-11-06, the animation polish after engine.io's review): where a falling symbol hits
 // the floor of the board (the bottom row) a few puffs of snow burst out sideways along its bottom edge and settle - seven
@@ -6437,6 +6666,7 @@ function setDrop(cell, px, pace = 1) {
   cell.style.setProperty("--droptime", time.toFixed(3));
   cell.style.setProperty("--blur", blur.toFixed(2));
   cell.style.setProperty("--bnc", (.45 + .55 * blur).toFixed(2));
+  cell._drop = { px: Math.max(0, px), time, blur };   // (the same fall, for the script's landing: moDrop)
   return time;
 }
 // The rig's box: a share of the cell (SYM_BOX); measured once per layout. It was the flat icon's 88% until the symbols
@@ -6459,7 +6689,10 @@ function rigIdleTick() {
   const el = rigOf(cell);
   if (!el || el._anims || cell === rigIdleLast || cell.classList.contains("winhit")) return;
   rigIdleLast = cell;
-  const a = rigPlay(cell, "idle");
+  // (2026-12-12, the animation polish) an idle is a loop that neither starts nor ends on the rest pose: it is picked up
+  // at the frame of the loop nearest rest and blended in and out (brigPlay: start), and each one runs a shade slower or
+  // quicker than keyed, so no two tiles keep time (between rounds only: the tick's own chance, as above)
+  const a = rigPlay(cell, "idle", MO_ON ? { start: true, speed: MOTION.idle.rate[0] + Math.random() * (MOTION.idle.rate[1] - MOTION.idle.rate[0]) } : undefined);
   if (!a) return;
   rigIdleBusy++;
   const done = () => { rigIdleBusy = Math.max(0, rigIdleBusy - 1); };
@@ -7299,6 +7532,7 @@ function mirrorBadge(board, g) {
 }
 function eachCell(fn) { for (let r = 0; r < REELS; r++) for (let y = 0; y < ROWS; y++) fn(cellEls[r][y], r, y); }
 function clearFx() {
+  if (MO_ON) { moUnlook(); eachCell(el => { if (el._at) moUnlit(el); }); }   // a tile still lit goes back to its size, not in a jump
   eachCell(el => { el.classList.remove("winhit", "unhit", "flood", "pulse", "drop", "scatland"); if (el.well) el.well.classList.remove("lit"); });
   clearWinChip(true);   // any win figure still drifting off
   $("board").classList.remove("spotlight");
@@ -7318,6 +7552,333 @@ function measureCellStep() {
   if (h > 0 && g >= 0) CELL_STEP = h + g;
 }
 measureCellStep();
+
+/* ---------- how the symbols move (the animation polish, 2026-12-12) ---------- */
+// The owner: "the asset animations need polished and need to be more dynamically setup and smoothed out not jumpy or
+// glitchy". What was jumpy, measured frame by frame: the win pop took a tile to 1.45x inside a frame or two; a lit tile
+// snapped from 1.2 back to 1 as it began to strain; a landing went from stretched to squashed flat in 40 ms, with the
+// symbol's own Blender landing cutting in a few frames late on top of it; and a symbol cut from one clip to the next (or
+// back to rest) in a single frame. Now a tile's moves - its fall and landing, its win punch, its strain before it
+// bursts, what it does when a neighbour lands, wins or bursts - are worked out here (as symWinFx works out the win
+// performances) and handed to the compositor as a handful of keyframes, transform and opacity only. Three rules:
+//  - a move starts from the pose the tile is in: moAt() reads it off the move in flight (its own keyframes: no layout,
+//    no computed style), so a move can overrun into the next beat and nothing has to wait for it;
+//  - a tile never grows or shrinks by more than MOTION.maxStep between two 60 Hz frames: a stretch of a move that would
+//    is given the time it needs (moKeys), and on the fast clock the moves are smaller rather than sharper (moAmp);
+//  - a move answers what happened: how far the tile fell and how heavy it is, where it sits in its cluster, what its
+//    neighbour just did, and a little chance of its own - seeded from the board, so a replay moves alike.
+// Every number is in MOTION. The symbols' own clips (the rig player, brigPlay) blend from pose to pose by the same table.
+// The flow keeps its state classes (tdrop, winhit, unhit, explode: what a tile is - its size while lit, its layer, its
+// glow) and its timings (DROP_CONTACT, BURST_AT: the sounds' moments); a tile the script is moving wears the move's
+// mark beside the state (mo-drop with tdrop, mo-win with winhit, mo-burst with explode) and the stylesheet's keyframes
+// for that state stand down. A state set without its move here simply plays those keyframes, as before; so does
+// everything with ?mo=0 (to compare), and reduced motion never had any.
+const MOTION = {
+  maxStep: 1.08,   // the most a tile's width or height may change between two 60 Hz frames
+  maxMove: .2,     // the most it travels between two, as a share of a square (a fall to its contact and a strain to its blow keep their own time)
+  lit: 1.2,        // a lit tile's size (.cell.winhit in the stylesheet says the same)
+  fast: .45,       // on the fast clock (Rapid, Skip) the moves are this size
+  rigFps: 60,      // the symbols' canvases are redrawn about this often, on an even beat (a 165 Hz screen redrew every one 165 times a second)
+  rigStep: 8,      // the most any part of a symbol travels between two 60 Hz frames while it blends from one pose to another (a symbol is about 100 across)
+  // a symbol's parts, blending (ms at tempo 1; longer when rigStep asks): into a new clip, into its landing's squash
+  // (booked this long before the contact, so it starts on it), back to rest after a clip that ends away from it, in and
+  // out of an idle
+  mix: { clip: 110, land: 55, book: 40, rest: 170, idle: 240, most: .3 },   // (most: never longer than this share of the clip it leads into - a burst blended in over its whole length would not burst)
+  // how heavy a symbol is, 0 a feather to 1 a boulder: by its kind, a few by name; one not listed takes its kind's
+  weight: { low: .35, high: .7, booster: .95, scat: .75, escat: .75, any: .6, H1: .95, H2: 1, H3: .85, H5: .5, H6: .5, H7: .55, L1: .55 },
+  drop: {
+    stretch: .06,                   // how much taller a tile is as it lands at full speed
+    squash: [.05, .11],             // how flat it lands: this much, and this much more at full speed and full weight ...
+    rigShare: .5,                   // ... of which a Blender symbol takes this share: its own landing clip squashes it too
+    hop: [.085, .02],               // the rebound, as a share of the tile's height: a feather's, a boulder's
+    ms: [64, 26, 84, 66, 56, 50],   // into the squash (and this much longer for a boulder), up, down again, settling, still
+    gain: [.55, .45, .25],          // how much of its landing clip a symbol plays: this, more at full speed, more or less by its weight (1 = as keyed)
+    give: [.04, 70, 160, .45, 26],  // the tile under a landing gives: this share of its height at most, ms down, ms back; the one under that this much of it, this many ms later
+    vary: .12,                      // a tile's own chance, either way
+  },
+  win: {
+    dip: .05, peak: .11, back: .035, fwd: .015, tilt: 1.6,   // the punch, round the lit size: it gathers, overshoots, comes back under, over again; its lean (deg)
+    ms: [70, 140, 110, 100, 90],
+    step: 42, spread: 150,          // a cluster punches from its middle out: ms per square of distance, and no longer than this in all
+    fall: .14,                      // the furthest tile's punch is this much smaller than the middle one's
+    vary: .08,
+    look: [2.2, .016, 220, 260, 14],   // a neighbour leans toward the win: deg, a share of a square toward it, ms there, ms back; not round clusters bigger than this
+  },
+  multi: { boom: 1.7, hit: .85 },   // a Multi's punch and its neighbours', against a cluster tile's 1
+  unlit: { ms: [170, 80], under: .012 },
+  burst: {
+    dip: .045, gather: 70,          // the strain: first it gathers this much, over this long - when there is time to swell from there
+    breaths: 3, breath: 60,         // then it swells to BURST_SWELL in up to this many breaths, none shorter than this (ms),
+    wob: .03, pow: 1.5,             // breathing wider and taller by this (as far as maxStep lets it), the swelling coming late
+    fade: 34,                       // ms for the tile to be gone once it blows (the flash is over it)
+    push: [3, .03, 60, 170],        // a neighbour that stays flinches away: px, a squash, ms out, ms back
+  },
+  idle: { rate: [.86, 1.16] },      // an idle plays this much slower or quicker than keyed, each time
+};
+const MO_ON = !REDUCED_MOTION && typeof Element.prototype.animate === "function" && !/[?&]mo=0\b/.test(location.search);
+// a slow machine (html.lowfx) or a phone (the stylesheet's own test for its lighter lights): no neighbours' reactions
+const MO_LOW = document.documentElement.classList.contains("lowfx") || matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+// A pose: [x px, y px, y as % of its own height, width, height, lean deg, opacity]
+const moPose = (sx = 1, sy = sx, r = 0, x = 0, y = 0, p = 0, o = 1) => [x, y, p, sx, sy, r, o];
+const MO_REST = moPose(), MO_LIT = moPose(MOTION.lit), MO_SLOT = ["_mo", "_re"];
+const moCss = v => `translate(${v[0].toFixed(2)}px, ${v[1].toFixed(2)}px) translateY(${v[2].toFixed(3)}%) rotate(${v[5].toFixed(3)}deg) scale(${v[3].toFixed(4)}, ${v[4].toFixed(4)})`;
+// the easings a move is made of, and the steepest each gets against its average (what moKeys holds to maxStep)
+const MO_EASE = { io: [.37, 0, .63, 1], out: [.25, .5, .4, 1], fall: [.333, 0, .667, .333] };
+const MO_SLOPE = { io: 1.6, out: 2.1, fall: 2 };
+const MO_ROOM = .88;   // ... with this much of maxStep aimed at: frames are never quite even
+const moCB = e => MO_EASE[e] ? `cubic-bezier(${MO_EASE[e].join(",")})` : "linear";
+function moEase(e, x) {   // a cubic-bezier easing's value at x, as the browser plays it
+  const b = MO_EASE[e];
+  if (!b || x <= 0 || x >= 1) return Math.min(1, Math.max(0, x));
+  let t = x;
+  for (let i = 0; i < 8; i++) {
+    const u = 1 - t, fx = 3 * b[0] * t * u * u + 3 * b[2] * t * t * u + t * t * t - x;
+    if (Math.abs(fx) < 1e-4) break;
+    const dx = 3 * b[0] * u * (u - 2 * t) + 3 * b[2] * t * (2 * u - t) + 3 * t * t;
+    if (Math.abs(dx) < 1e-6) break;
+    t = Math.min(1, Math.max(0, t - fx / dx));
+  }
+  const u = 1 - t;
+  return 3 * b[1] * t * u * u + 3 * b[3] * t * t * u + t * t * t;
+}
+// the moves' size on a clock: whole at tempo 1, MOTION.fast on the fast one
+const moAmp = (clock = tempo()) => clock >= 1 ? 1 : MOTION.fast + (1 - MOTION.fast) * Math.max(0, (clock - TEMPO_FAST) / (1 - TEMPO_FAST));
+const moWeight = name => MOTION.weight[name] ?? ((SYM[name] || {}).cls || "").split(" ").map(c => MOTION.weight[c]).find(w => w != null) ?? MOTION.weight.any;   // (its kind: the first of its classes the table knows - the Star Wild is "high wstar")
+// where a cell is on the board: [reel, row]
+const moRC = cell => cell._rc || (cell._rc = (() => { for (let r = 0; r < cellEls.length; r++) { const y = cellEls[r].indexOf(cell); if (y >= 0) return [r, y]; } return [0, 0]; })());
+// The moves' chance comes from the board (renderReveal seeds it, a tumble stirs it): moVar is a tile's own for one
+// purpose - the same board gives the same - and moRand a run of them for what is drawn in order (the falls' paces).
+let moSeed = 0x9E3779B9, moRandS = 1;
+function moSeedBoard(board) {
+  let h = 2166136261;
+  for (const col of board || []) for (const s of col || []) { const n = (s && s.name) || ""; for (let i = 0; i < n.length; i++) h = Math.imul(h ^ n.charCodeAt(i), 16777619); h = Math.imul(h ^ 31, 16777619); }
+  moSeed = h >>> 0; moRandS = moSeed | 1;
+}
+const moStir = () => { moSeed = Math.imul(moSeed ^ 0x51ED, 16777619) >>> 0; };
+function moVar(cell, salt) {
+  const [r, y] = moRC(cell);
+  let h = moSeed ^ Math.imul(r * 8 + y + 1, 0x9E3779B1) ^ Math.imul(salt + 1, 0x85EBCA6B);
+  h = Math.imul(h ^ (h >>> 15), 0x2C1B3C6D); h = Math.imul(h ^ (h >>> 12), 0x297A2D39);
+  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+}
+function moRand() {
+  let t = (moRandS = (moRandS + 0x6D2B79F5) | 0);
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+// A move, from a pose through its stops: [ms to get there, the pose, the easing on the way, firm]. A stretch that would
+// change the tile's size by more than MOTION.maxStep a frame (or carry it further than MOTION.maxMove of a square) is given the time it needs, unless it is firm (a fall to
+// its contact, a strain to its blow: sounds are timed to those). -> the keys [{ t ms, v pose, e easing to the next }]
+function moKeys(from, stops) {
+  const keys = [{ t: 0, v: from, e: null }], lim = Math.log(MOTION.maxStep) * MO_ROOM, far = MOTION.maxMove * CELL_STEP * MO_ROOM;
+  let t = 0, v = from;
+  for (const [ms, to, e, firm] of stops) {
+    const grow = Math.max(Math.abs(Math.log(to[3] / v[3])), Math.abs(Math.log(to[4] / v[4])));
+    // (... nor travels more than MOTION.maxMove of a square a frame: a tile that wins while a late frame still has it in the air comes down into its punch)
+    const way = Math.hypot(to[0] - v[0], to[1] - v[1] + (to[2] - v[2]) * CELL_STEP / 100);
+    keys[keys.length - 1].e = e || null;
+    t += Math.max(1, ms, firm ? 0 : Math.max(grow / lim, way / far) * (MO_SLOPE[e] || 1) * 1000 / 60);
+    keys.push({ t, v: to, e: null });
+    v = to;
+  }
+  return keys;
+}
+// Plays a move on a tile (ch 0: the tile itself, under the move's mark) or on its icon box (ch 1: what it does because
+// of its neighbours, so that rides on whatever the tile itself is doing). One at a time on each; hold keeps the last
+// pose until the cell is given its next symbol (moReset).
+function moRun(cell, ch, keys, { hold = false, fade = false, mark = "" } = {}) {
+  const el = ch ? cell.ico : cell, slot = MO_SLOT[ch], old = cell[slot], total = keys[keys.length - 1].t;
+  const kf = keys.map(k => {
+    const f = { offset: k.t / total, transform: moCss(k.v) };
+    if (k.e) f.easing = moCB(k.e);
+    if (fade) f.opacity = k.v[6];
+    return f;
+  });
+  const a = el.animate(kf, { duration: total, fill: hold ? "forwards" : "none" });
+  if (old) old.a.cancel();
+  if (mark) cell.classList.add(mark);
+  return (cell[slot] = { a, keys, t0: performance.now(), hold });
+}
+// The pose a tile (or its icon box) is in right now, read off its move in flight; with none, the one it is holding
+// (lit: cell._at; leaning: cell._lean) or rest.
+function moAt(cell, ch = 0) {
+  const tr = cell[MO_SLOT[ch]], rest = (ch ? cell._lean : cell._at) || MO_REST;
+  if (!tr || tr.a.playState === "idle") return rest;
+  const k = tr.keys, end = k[k.length - 1];
+  let u = tr.a.currentTime;
+  if (u == null) u = performance.now() - tr.t0;
+  if (u >= end.t) return tr.hold ? end.v : rest;
+  let i = 0;
+  while (i < k.length - 2 && k[i + 1].t <= u) i++;
+  const a = k[i], b = k[i + 1], q = moEase(a.e, (u - a.t) / (b.t - a.t));
+  return a.v.map((x, j) => x + (b.v[j] - x) * q);
+}
+// A cell is given its next symbol (setCell): what its last tile was holding is let go. Gone after its burst, or still
+// in the air: there again, at rest (the tumble and the reveal send it falling at once). Lit: back to its size from the
+// size it is, not in a jump (Mrs. Claus's Touch swaps a tile where it stands). A move already on its way back to rest
+// just finishes. Leaning: it straightens.
+function moReset(cell) {
+  const tr = cell._mo;
+  if (cell._at) moUnlit(cell);
+  else if (tr && (tr.hold || (tr.drop && moAt(cell)[1] < -1))) { tr.a.cancel(); cell._mo = null; }
+  if (cell._mo) cell._mo.drop = false;   // (what is still finishing, or done, was the last tile's: not this one's fall - a skip's quick drop asks)
+  cell._land = null; cell._drop = null; cell._hitK = 0;
+  if (cell._lean) { const from = moAt(cell, 1); cell._lean = null; moRun(cell, 1, moKeys(from, [[MOTION.win.look[3] * tempo(), MO_REST, "io"]])); }
+}
+// a tile is about to fall out through the floor (dropReel; that fall is the stylesheet's): any move it was still
+// finishing - the tail of a landing, the way back from lit, a lean - lets go, or it would hold the tile up
+function moOut(cell) {
+  for (const s of MO_SLOT) { const tr = cell[s]; if (tr) { tr.a.cancel(); cell[s] = null; } }
+  cell._at = null; cell._lean = null;
+}
+// A tile falls in and lands (dropIn): its fall as setDrop timed it - `hit` ms to the contact, the sounds' moment, never
+// moved - then a landing of its own: how flat by how fast it came down and how heavy it is, how high it comes back up
+// by how light, a shade of chance. A Blender symbol squashes in its own landing clip, booked here for the contact and
+// played softer after a short fall (cell._land, for rigDrain), so the tile only adds its share. A skip's quick drop
+// carries a tile that is already in the air on from where it is, and leaves one that has landed alone (-> false).
+function moDrop(cell, ms, hit) {
+  const d = cell._drop || { px: 34, time: .4, blur: .15 }, D = MOTION.drop, clock = ms / (500 * d.time), amp = moAmp(clock);
+  const w = moWeight(cell._sym), v = Math.min(1, d.blur), rig = rigOf(cell), live = cell._mo && cell._mo.drop && d.quick ? moAt(cell) : null;
+  if (live && live[1] > -1) return false;
+  const st = D.stretch * v, vary = 1 + D.vary * (2 * moVar(cell, 1) - 1);
+  const A = (D.squash[0] + D.squash[1] * v * (.55 + .45 * w)) * (rig ? D.rigShare : 1) * amp * vary;
+  const hop = (D.hop[0] + (D.hop[1] - D.hop[0]) * w) * (.35 + .65 * v) * amp * vary * 100;
+  const k = clock * (.8 + .2 * Math.min(1, d.time));
+  const foot = (sx, sy, up = 0) => moPose(sx, sy, 0, 0, 0, (1 - sy) * 50 - up);   // on its foot: squashed or stretched from the floor up
+  cell._at = null;
+  const tr = moRun(cell, 0, moKeys(live || moPose(1, 1, 0, 0, -d.px), [
+    [hit, foot(1 - .65 * st, 1 + st), live ? null : "fall", true],
+    [(D.ms[0] + D.ms[1] * w) * k, foot(1 + .7 * A, 1 - A), "out"],
+    [D.ms[2] * k, foot(1 - .25 * A, 1 + .35 * A, hop), "io"],
+    [D.ms[3] * k, foot(1 + .22 * A, 1 - .3 * A), "io"],
+    [D.ms[4] * k, foot(1 - .05 * A, 1 + .08 * A), "io"],
+    [D.ms[5] * k, MO_REST, "io"],
+  ]), { mark: "mo-drop" });
+  tr.drop = true;
+  const gain = Math.min(1, Math.max(.5, D.gain[0] + D.gain[1] * v + D.gain[2] * (w - .5))) * (.6 + .4 * amp);
+  cell._land = { at: performance.now() + hit, gain, fxk: .4 + .6 * gain, mix: MOTION.mix.land, lead: true };
+  cell._hitK = w * v * amp;
+  return true;
+}
+// ... and as it lands, the tile at rest right under it gives a little, and the one under that a little less, a beat on
+function moLanded(cell) {
+  if (MO_LOW) return;
+  const [r, y] = moRC(cell), G = MOTION.drop.give, T = tempo(), k = G[0] * (cell._hitK || 0);
+  for (let i = 1; i <= 2; i++) {
+    const c = cellEls[r][y + i];
+    if (!c || c.style.visibility === "hidden" || (c._mo && c._mo.drop && moAt(c)[1] < -1)) return;   // nothing there yet, or still in the air
+    moGive(c, 0, 0, i === 1 ? k : k * G[3], G[1] * T, G[2] * T, i === 1 ? 0 : G[4] * T);
+  }
+}
+// A tile's icon box takes a knock: pushed (x, y px) and squashed, then back to where it was (leaning still, if it was)
+function moGive(cell, x, y, sq, msIn, msOut, wait = 0) {
+  if (!cell || !cell.ico || sq + (Math.abs(x) + Math.abs(y)) * .004 < .004) return;
+  const base = cell._lean || MO_REST, at = (k, s) => [base[0] + x * k, base[1] + y * k, 0, base[3] * (1 + .6 * sq * s), base[4] * (1 - sq * s), base[5], 1];
+  const from = moAt(cell, 1);
+  moRun(cell, 1, moKeys(from, [...(wait > 0 ? [[wait, from]] : []), [msIn, at(1, 1), "out"], [msOut * .6, at(-.22, -.2), "io"], [msOut * .4, base, "io"]]), { hold: !!cell._lean });
+}
+// A winning tile's punch (k its size against a cluster tile's, rate its clock's): from whatever it is doing it gathers,
+// goes past the lit size, comes back under and settles on it, leaning into it (dir) - after `wait` ms, in which it
+// comes to rest first. The caller sets .winhit.
+function moWin(cell, k = 1, rate = 1, dir = 1, wait = 0) {
+  const W = MOTION.win, T = tempo() / rate, a = moAmp(T) * k, L = MOTION.lit, from = moAt(cell), base = cell._at || MO_REST;
+  const s0 = wait > 0 ? base[3] : Math.sqrt(from[3] * from[4]), at = (s, lean = 0) => moPose(s, s, lean * W.tilt * a * dir);
+  cell._at = MO_LIT;
+  moRun(cell, 0, moKeys(from, [
+    ...(wait > 0 ? [[wait, base, "io"]] : []),
+    [W.ms[0] * T, at(s0 * (1 - W.dip * a)), "io"],
+    [W.ms[1] * T, at(L * (1 + W.peak * a), -1), "io"],
+    [W.ms[2] * T, at(L * (1 - W.back * a), .55), "io"],
+    [W.ms[3] * T, at(L * (1 + W.fwd * a), -.25), "io"],
+    [W.ms[4] * T, MO_LIT, "io"],
+  ]), { mark: "mo-win" });
+}
+// A cluster punches from its middle out (winInfo, which lit it): each tile's punch and its own win clip a beat after
+// the one nearer the middle, the outer ones a little smaller, each leaning away from the middle; and the tiles round
+// it lean toward it for as long as it is lit.
+let moLitGen = 0;
+const moLooking = new Set();
+function moWinCluster(cells) {
+  const W = MOTION.win, T = tempo(), gen = moLitGen, rc = cells.map(moRC), n = cells.length || 1;
+  const cx = rc.reduce((s, p) => s + p[0], 0) / n, cy = rc.reduce((s, p) => s + p[1], 0) / n;
+  const dist = rc.map(([r, y]) => Math.hypot(r - cx, y - cy)), far = Math.max(.001, ...dist), step = Math.min(W.step, W.spread / far) * T;
+  cells.forEach((cell, i) => {
+    const k = (1 - W.fall * dist[i] / far) * (1 + W.vary * (2 * moVar(cell, 3) - 1)), wait = dist[i] * step > 12 ? dist[i] * step : 0;
+    const dir = rc[i][0] < cx - .01 ? 1 : rc[i][0] > cx + .01 ? -1 : moVar(cell, 4) < .5 ? -1 : 1;
+    moWin(cell, k, 1, dir, wait);
+    if (wait) setTimeout(() => { if (gen === moLitGen) rigPlay(cell, "win"); }, wait); else rigPlay(cell, "win");
+  });
+  if (MO_LOW || n > W.look[4]) return;
+  const mine = new Set(cells), seen = new Set();
+  rc.forEach(([r, y], i) => {
+    for (const [dr, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const nb = cellEls[r + dr] && cellEls[r + dr][y + dy];
+      if (!nb || mine.has(nb) || seen.has(nb)) continue;
+      seen.add(nb);
+      setTimeout(() => { if (gen === moLitGen) moLook(nb, -dr, -dy); }, dist[i] * step + 90 * T);
+    }
+  });
+}
+// a tile leans toward a win beside it (tx, ty: which way it is), and holds it until moUnlook
+function moLook(cell, tx, ty) {
+  if (!cell.ico || cell._at || cell.classList.contains("winhit") || cell.classList.contains("explode")) return;
+  const L = MOTION.win.look, a = moAmp();
+  cell._lean = [tx * L[1] * CELL_STEP * a, ty * L[1] * CELL_STEP * a * .6, 0, 1, 1 - ty * .018 * a, tx * L[0] * a, 1];
+  moLooking.add(cell);
+  moRun(cell, 1, moKeys(moAt(cell, 1), [[L[2] * tempo(), cell._lean, "io"]]), { hold: true });
+}
+// the win's moment is over (clearFxWins, clearFx): the leaners straighten, and a lean or a win clip still to come stays away
+function moUnlook() {
+  const L = MOTION.win.look;
+  moLitGen++;
+  for (const cell of moLooking) {
+    if (!cell._lean) continue;
+    const from = moAt(cell, 1);
+    cell._lean = null;
+    moRun(cell, 1, moKeys(from, [[L[3] * tempo(), MO_REST, "io"]]));
+  }
+  moLooking.clear();
+}
+// a lit tile goes back to its size (clearFxWins, clearFx): from wherever its punch has got to
+function moUnlit(cell) {
+  const from = moAt(cell), U = MOTION.unlit, T = tempo();
+  cell._at = null;
+  cell.classList.remove("mo-win");   // (with .winhit, which the caller takes off)
+  if (Math.abs(from[3] - 1) + Math.abs(from[4] - 1) + Math.abs(from[5]) * .01 < .004) return;
+  moRun(cell, 0, moKeys(from, [[U.ms[0] * T, moPose(1 - U.under * moAmp()), "io"], [U.ms[1] * T, MO_REST, "io"]]));
+}
+// A tile strains and blows (tumbleBoard): from the size it is - lit, or on its way back - it gathers, then swells to
+// BURST_SWELL in a few breaths, wider then taller, later and later, and at BURST_AT (the pop's note, burstIcon's pieces:
+// never moved) it is gone under the flash. How much of that there is room for depends on how far it has to swell and on
+// the clock: on the fast one, from rest, it is one clean swell. It stays gone until its cell is filled (moReset).
+function moBurst(cell, flip) {
+  const B = MOTION.burst, T = tempo(), a = moAmp(T), from = moAt(cell), s0 = Math.sqrt(from[3] * from[4]), top = BURST_SWELL, all = BURST_AT * T;
+  const lim = Math.log(MOTION.maxStep) * MO_ROOM * 60 / 1000 / MO_SLOPE.io;   // how fast a size may change on an eased stretch, per ms
+  let tg = B.gather * T, sd = s0 * (1 - B.dip * a);
+  if (Math.abs(Math.log(top / sd)) > lim * (all - tg)) { tg = 0; sd = s0; }   // no time to gather first: it swells from the size it is
+  const t = all - tg, n = Math.max(1, Math.min(B.breaths, Math.floor(t / B.breath))), tb = t / n, G = Math.log(top / sd);
+  const ramp = pow => i => sd * Math.exp(G * Math.pow(i / n, pow));
+  let at = ramp(B.pow), worst = 0;
+  for (let i = 1; i <= n; i++) worst = Math.max(worst, Math.abs(Math.log(at(i) / at(i - 1))));
+  if (worst > lim * tb) { at = ramp(1); worst = Math.abs(G) / n; }
+  const w = Math.max(0, Math.min(B.wob * a, (lim * tb - worst) / 2)) * (flip ? -1 : 1);
+  const shape = (s, d) => moPose(s * (1 + d), s * (1 - d));
+  const stops = tg ? [[tg, shape(sd, Math.abs(w)), "io", true]] : [];
+  for (let i = 1; i <= n; i++) stops.push([tb, i === n ? moPose(top) : shape(at(i), i % 2 ? -w : w), "io", true]);
+  stops.push([Math.max(B.fade, 20 * T), [0, 0, 0, top * 1.07, top * 1.07, 0, 0], null, true]);
+  cell._at = null;
+  moRun(cell, 0, moKeys(from, stops), { hold: true, fade: true, mark: "mo-burst" });
+}
+// ... and as it blows, the tiles beside it that stay flinch away from it (gone: the rows bursting, per reel)
+function moBurstPush(r, y, gone) {
+  if (MO_LOW) return;
+  const P = MOTION.burst.push, T = tempo(), a = moAmp(T);
+  for (const [dr, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+    const nb = cellEls[r + dr] && cellEls[r + dr][y + dy];
+    if (!nb || (gone[r + dr] && gone[r + dr].has(y + dy)) || nb.classList.contains("explode") || nb.classList.contains("tdrop")) continue;
+    moGive(nb, dr * P[0] * a, dy * P[0] * a, P[1] * a, P[2] * T, P[3] * T);
+  }
+}
 let shownStop = null;   // paddingPositions of the reveal currently on the board
 // Reel strips ship with the client (strips.js) — the RGS serves no strips endpoint.
 // Extreme rounds run on their own strip set, which the old local server never served.
@@ -7646,6 +8207,7 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
         // a short drop, a fifth of the usual time, hardly a blur
         c.style.setProperty("--fall", "-34px"); c.style.setProperty("--droptime", ".4");
         c.style.setProperty("--blur", ".15"); c.style.setProperty("--bnc", ".6");
+        c._drop = { px: 34, time: .4, blur: .15, quick: true };   // (the same, for the script's drop: one already in the air carries on down from where it is - moDrop)
         if (was) restyle(c);   // only a tile still mid-animation needs its removal applied first
         c.classList.add("tdrop");
         dropIn(c, 500 * .4 * t);
@@ -7661,6 +8223,7 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
     const land = (y, pace, tt) => {
       const c = cells[y];
       sfx("dripLand", landRate(y, pace));
+      if (c.classList.contains("wstar")) sfxGap("wildLand", 90);   // (v18) a Star Wild lands with a note of its own
       const crew = c.classList.contains("scat");
       if (crew || c.classList.contains("escat")) {
         c.classList.add("scatland");
@@ -7700,7 +8263,7 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
         c.style.setProperty("--out", way(y) + "px");
         c.style.setProperty("--droptime", k.toFixed(3));
         c.style.setProperty("--blur", Math.min(1, way(y) / top / k).toFixed(2));
-        later(at, () => c.classList.add("fallout"));
+        later(at, () => { if (MO_ON) moOut(c); c.classList.add("fallout"); });   // (a move it was still finishing lets go: the fall out is the stylesheet's)
         outAt[y] = at + OUT_MS * k * t;
         allOut = Math.max(allOut, outAt[y]);
       }
@@ -7731,6 +8294,7 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
 
 async function renderReveal(ev) {
   fsLanded = 0; fsFanfared = false;
+  moSeedBoard(ev.board);   // the moves' chance (the falls' paces, each tile's shade of its own) comes from this board: a replay moves alike
   clearFx();
   bounceFx();   // background bounce + board pop on every reveal, free spins included
   for (let r = 0; r < REELS; r++) state.pad[r] = ev.board[r][0];   // the row above the board: first to fall in on a tumble
@@ -8087,7 +8651,7 @@ function paintFsCount(cur, total, quiet) {
     plate.append(plus);
     plus.addEventListener("animationend", () => plus.remove());
     sparkBurst(plate, { n: 18, reach: .7, colors: ["#ffffff", getComputedStyle($("fsCard")).getPropertyValue("--acc").trim() || "#E0283A", "#F5C518"] });
-    sfx("bell", 1.15);
+    sfx("bell", 1.122);
   }
 }
 function setRoundWin(v) {
@@ -8337,10 +8901,30 @@ for (const [id, url] of Object.entries(SYM_SFX)) if (url) { SFX["sym_" + id] = u
 SFX.touch = "assets/xmas/sfx_n_touch.wav"; SFX.together = "assets/xmas/sfx_n_together.wav"; SFX.icecrack = "assets/xmas/sfx_n_icecrack.wav";   // (v17)
 Object.assign(SFX_VOL, { touch: .4, together: .45, icecrack: .34 });
 Object.assign(SFX_VOL, {"spin": 0.34, "pop": 0.3, "line_1": 0.3, "line_2": 0.3, "line_3": 0.3, "winText_1": 0.3, "winText_2": 0.3, "countEnd_1": 0.4, "mediumWin": 0.28, "sym_H2": 0.4, "sym_H3": 0.38, "sym_H4": 0.36, "sym_H6": 0.4, "sym_H7": 0.4, "sym_L4": 0.34, "sym_L6": 0.34, "sym_L7": 0.34, "sym_L8": 0.34, "sym_L9": 0.34, "sym_L10": 0.34, "giftpop": 0.36, "jinglepop": 0.3, "giftdrop": 0.3, "toss": 0.3, "spawn": 0.34, "bust_1": 0.22, "bust_2": 0.22, "alertA": 0.3, "alertB": 0.3, "fsland": 0.5, "fsbell": 0.4, "fsfanfare": 0.5, "fsjingle": 0.2, "frostland": 0.45, "merry": 0.45, "bell": 0.34, "coins": 0.2, "trophy": 0.5, "coinsRain": 0.3, "bet_1": 0.26, "bet_2": 0.26, "bet_3": 0.26, "toggle_1": 0.26, "toggle_2": 0.26, "menuOpen_1": 0.26, "menuOpen_2": 0.26, "menuClose_1": 0.24, "menuClose_2": 0.24, "skip_1": 0.24, "skip_2": 0.24, "autoStart": 0.26, "autoStop": 0.26});
+// ===== The v18 sound set (owner, 2026-12-12: "sound effects are too repetitive and low quality") =====
+// Every effect was remade (tools/sfx, docs/sfx_redo.md): foley and tuned kalimba, marimba and celesta notes in the music's
+// own key (C major pentatonic), more takes of everything that repeats (8 landings, 5 pops, 5 reel thuds, 5 cluster notes,
+// two of every symbol's own sound ...), and no bell, jingle or voice anywhere. This table is the whole truth: whatever
+// the older tables above set up is cleared here, and only what is listed is fetched or played. Each level keeps its
+// sound as loud as its 2026-11-30 level made the old one: the new files are quieter recordings (peaks -6.3 dBFS), so a
+// few numbers read higher than .5 for the same loudness.   sfx: key -> [file under assets/, level]; sets: sfx(name)
+// plays one of name_1..n, never the same take twice running; pitched: notes, never detuned; jitter: one-take foley
+const SFX_V18 = {"sfx":{"land_1":["xmas/sfx_c_land_1.mp3",0.45],"land_2":["xmas/sfx_c_land_2.mp3",0.45],"land_3":["xmas/sfx_c_land_3.mp3",0.45],"land_4":["xmas/sfx_c_land_4.mp3",0.45],"land_5":["xmas/sfx_c_land_5.mp3",0.45],"land_6":["xmas/sfx_c_land_6.mp3",0.45],"land_7":["xmas/sfx_c_land_7.mp3",0.45],"land_8":["xmas/sfx_c_land_8.mp3",0.45],"pop_1":["xmas/sfx_c_pop_1.mp3",0.67],"pop_2":["xmas/sfx_c_pop_2.mp3",0.67],"pop_3":["xmas/sfx_c_pop_3.mp3",0.67],"pop_4":["xmas/sfx_c_pop_4.mp3",0.67],"pop_5":["xmas/sfx_c_pop_5.mp3",0.67],"reelThud_1":["xmas/sfx_y_thud_1.mp3",0.7],"reelThud_2":["xmas/sfx_y_thud_2.mp3",0.7],"reelThud_3":["xmas/sfx_y_thud_3.mp3",0.7],"reelThud_4":["xmas/sfx_y_thud_4.mp3",0.7],"reelThud_5":["xmas/sfx_y_thud_5.mp3",0.7],"line_1":["xmas/sfx_y_line_1.mp3",0.3],"line_2":["xmas/sfx_y_line_2.mp3",0.3],"line_3":["xmas/sfx_y_line_3.mp3",0.3],"line_4":["xmas/sfx_y_line_4.mp3",0.3],"line_5":["xmas/sfx_y_line_5.mp3",0.3],"giftpop_1":["xmas/sfx_w_giftpop_1.mp3",0.82],"giftpop_2":["xmas/sfx_w_giftpop_2.mp3",0.82],"giftpop_3":["xmas/sfx_w_giftpop_3.mp3",0.82],"giftpop_4":["xmas/sfx_w_giftpop_4.mp3",0.82],"jinglepop_1":["xmas/sfx_w_jinglepop_1.mp3",0.38],"jinglepop_2":["xmas/sfx_w_jinglepop_2.mp3",0.38],"jinglepop_3":["xmas/sfx_w_jinglepop_3.mp3",0.38],"jinglepop_4":["xmas/sfx_w_jinglepop_4.mp3",0.38],"chill_1":["xmas/sfx_w_chill_1.mp3",0.5],"chill_2":["xmas/sfx_w_chill_2.mp3",0.5],"chill_3":["xmas/sfx_w_chill_3.mp3",0.5],"frostland":["xmas/sfx_w_frostland.wav",0.45],"icecrack":["xmas/sfx_n_icecrack.wav",0.34],"fsland":["xmas/sfx_w_fsland.wav",0.5],"fsbell":["xmas/sfx_w_bell.wav",0.4],"bell":["xmas/sfx_w_bell.wav",0.34],"fsfanfare":["xmas/sfx_w_fsfanfare.wav",0.5],"fsjingle":["xmas/sfx_x_jingle.wav",0.2],"heartbeat":["xmas/sfx_w_heartbeat.wav",0.7],"spin_1":["xmas/sfx_c_spin_1.mp3",0.34],"spin_2":["xmas/sfx_c_spin_2.mp3",0.34],"spin_3":["xmas/sfx_c_spin_3.mp3",0.34],"skip_1":["xmas/sfx_y_skip_1.mp3",0.24],"skip_2":["xmas/sfx_y_skip_2.mp3",0.24],"uiClick_1":["sfx_ui_click_1.wav",0.33],"uiClick_2":["sfx_ui_click_2.wav",0.33],"uiClick_3":["sfx_ui_click_3.wav",0.33],"uiClick_4":["sfx_ui_click_4.wav",0.33],"uiHover_1":["sfx_ui_hover_1.wav",0.14],"uiHover_2":["sfx_ui_hover_2.wav",0.14],"sliderTick_1":["sfx_slider_tick_1.wav",0.22],"sliderTick_2":["sfx_slider_tick_2.wav",0.22],"bet_1":["xmas/sfx_y_tink_1.mp3",0.27],"bet_2":["xmas/sfx_y_tink_2.mp3",0.27],"bet_3":["xmas/sfx_y_tink_3.mp3",0.27],"bet_4":["xmas/sfx_y_tink_4.mp3",0.27],"toggle_1":["xmas/sfx_y_toggle_1.mp3",0.26],"toggle_2":["xmas/sfx_y_toggle_2.mp3",0.26],"menuOpen_1":["xmas/sfx_y_open_1.mp3",0.27],"menuOpen_2":["xmas/sfx_y_open_2.mp3",0.27],"menuClose_1":["xmas/sfx_y_close_1.mp3",0.25],"menuClose_2":["xmas/sfx_y_close_2.mp3",0.25],"swishIn_1":["sfx_swish_in_1.wav",0.3],"swishIn_2":["sfx_swish_in_2.wav",0.3],"swishOut_1":["sfx_swish_out_1.wav",0.28],"swishOut_2":["sfx_swish_out_2.wav",0.28],"autoStart":["xmas/sfx_y_auto_on.mp3",0.26],"autoStop":["xmas/sfx_y_auto_off.mp3",0.26],"winText_1":["xmas/sfx_y_winpop_1.mp3",0.46],"winText_2":["xmas/sfx_y_winpop_2.mp3",0.46],"winText_3":["xmas/sfx_y_winpop_3.mp3",0.46],"countTick_1":["sfx_count_tick_1.wav",0.37],"countTick_2":["sfx_count_tick_2.wav",0.37],"countTick_3":["sfx_count_tick_3.wav",0.37],"countTick_4":["sfx_count_tick_4.wav",0.37],"countEnd_1":["sfx_count_end_1.wav",0.4],"multSlam_1":["sfx_mult_slam_1.wav",0.78],"multSlam_2":["sfx_mult_slam_2.wav",0.78],"multSlam_3":["sfx_mult_slam_3.wav",0.78],"countWhoosh_1":["sfx_count_whoosh_1.wav",0.4],"countWhoosh_2":["sfx_count_whoosh_2.wav",0.4],"floatAway_1":["sfx_float_away_1.wav",0.36],"floatAway_2":["sfx_float_away_2.wav",0.36],"bust_1":["xmas/sfx_y_bust_1.mp3",0.22],"bust_2":["xmas/sfx_y_bust_2.mp3",0.22],"bust_3":["xmas/sfx_y_bust_3.mp3",0.22],"alertA":["xmas/sfx_y_alert_1.mp3",0.35],"alertB":["xmas/sfx_y_alert_2.mp3",0.3],"mediumWin":["xmas/sfx_y_mark.mp3",0.37],"trophy":["xmas/sfx_y_total.mp3",0.5],"coinsRain":["xmas/sfx_y_shower.mp3",0.48],"count":["xmas/sfx_c_count.wav",0.55],"touch_1":["xmas/sfx_n_touch_1.mp3",0.4],"touch_2":["xmas/sfx_n_touch_2.mp3",0.4],"wildLand_1":["xmas/sfx_wild_land_1.mp3",0.5],"wildLand_2":["xmas/sfx_wild_land_2.mp3",0.5],"wildLand_3":["xmas/sfx_wild_land_3.mp3",0.5],"wildWin_1":["xmas/sfx_wild_win_1.mp3",0.5],"wildWin_2":["xmas/sfx_wild_win_2.mp3",0.5],"lightUp_1":["xmas/sfx_light_up_1.mp3",0.42],"lightUp_2":["xmas/sfx_light_up_2.mp3",0.44],"lightUp_3":["xmas/sfx_light_up_3.mp3",0.46],"lightUp_4":["xmas/sfx_light_up_4.mp3",0.5],"lightsOut_1":["xmas/sfx_lights_out_1.mp3",0.36],"lightsOut_2":["xmas/sfx_lights_out_2.mp3",0.36],"hohoho":["xmas/sfx_w_hohoho.wav",0.6],"reels":["sfx_reels.wav",0.3],"moneyTick":["sfx_money_tick.wav",0.67],"coins":["xmas/sfx_y_coins.wav",0.2],"sym_H2_1":["xmas/sfx_sym_h2_1.mp3",0.4],"sym_H2_2":["xmas/sfx_sym_h2_2.mp3",0.4],"sym_H3_1":["xmas/sfx_sym_h3_1.mp3",0.38],"sym_H3_2":["xmas/sfx_sym_h3_2.mp3",0.38],"sym_H4_1":["xmas/sfx_sym_h4_1.mp3",0.36],"sym_H4_2":["xmas/sfx_sym_h4_2.mp3",0.36],"sym_H6_1":["xmas/sfx_sym_h6_1.mp3",0.64],"sym_H6_2":["xmas/sfx_sym_h6_2.mp3",0.64],"sym_H7_1":["xmas/sfx_sym_h7_1.mp3",0.46],"sym_H7_2":["xmas/sfx_sym_h7_2.mp3",0.46],"sym_L6_1":["xmas/sfx_sym_l6_1.mp3",0.35],"sym_L6_2":["xmas/sfx_sym_l6_2.mp3",0.35],"sym_L7_1":["xmas/sfx_sym_l7_1.mp3",0.37],"sym_L7_2":["xmas/sfx_sym_l7_2.mp3",0.37],"sym_L8_1":["xmas/sfx_sym_l8_1.mp3",0.46],"sym_L8_2":["xmas/sfx_sym_l8_2.mp3",0.46],"sym_L9_1":["xmas/sfx_sym_l9_1.mp3",0.58],"sym_L9_2":["xmas/sfx_sym_l9_2.mp3",0.58],"sym_L10_1":["xmas/sfx_sym_l10_1.mp3",0.34],"sym_L10_2":["xmas/sfx_sym_l10_2.mp3",0.34]},"sets":{"land":8,"pop":5,"reelThud":5,"line":5,"giftpop":4,"jinglepop":4,"chill":3,"spin":3,"skip":2,"uiClick":4,"uiHover":2,"sliderTick":2,"bet":4,"toggle":2,"menuOpen":2,"menuClose":2,"swishIn":2,"swishOut":2,"winText":3,"countTick":4,"countEnd":1,"multSlam":3,"countWhoosh":2,"floatAway":2,"bust":3,"touch":2,"wildLand":3,"wildWin":2,"lightsOut":2,"sym_H2":2,"sym_H3":2,"sym_H4":2,"sym_H6":2,"sym_H7":2,"sym_L6":2,"sym_L7":2,"sym_L8":2,"sym_L9":2,"sym_L10":2},"pitched":["alertA","alertB","autoStart","autoStop","bell","bet","bust","coinsRain","countEnd","floatAway","fsbell","fsfanfare","heartbeat","hohoho","jinglepop","lightUp_1","lightUp_2","lightUp_3","lightUp_4","lightsOut","line","mediumWin","menuClose","menuOpen","spin","sym_H2","sym_H3","sym_H4","sym_H6","sym_H7","sym_L10","sym_L6","sym_L7","sym_L8","sym_L9","toggle","touch","trophy","wildLand","wildWin","winText"],"jitter":["count","frostland","fsjingle","fsland","icecrack"]};
+for (const k of Object.keys(SFX)) delete SFX[k];
+for (const k of Object.keys(SFX_VARS)) delete SFX_VARS[k];
+for (const [k, [file, level]] of Object.entries(SFX_V18.sfx)) { SFX[k] = "assets/" + file; SFX_VOL[k] = level; }
+for (const [name, n] of Object.entries(SFX_V18.sets)) SFX_VARS[name] = Array.from({ length: n }, (_, i) => name + "_" + (i + 1));
+// the notes stay true - no random detune - and follow the music when a bonus plays its record faster (MUSIC.bonus.rate)
+const SFX_PITCHED = new Set(SFX_V18.pitched);
+const musicTune = () => { const m = MUSIC[music.want]; return (m && m.rate) || 1; };
+// the cluster note climbs the scale with every board of a tumble that pays (C D E G A C), so a run of wins is a little
+// tune going up rather than one note over and over
+const LINE_SCALE = [1, 1.1225, 1.2599, 1.4983, 1.6818, 2];
+let lineRun = 0;
 const bustMemo = { last: null };
 // the sounds a round asks for over and over that have one take (or six played by row): each one a hair off pitch every
 // time, so a run of them never sounds like the same clip repeated (the musical ones - the bells' steps, the fanfares - stay true)
-const JITTER = new Set(["pop", "giftpop", "giftland", "giftdrop", "toss", "chill", "frostland", "jinglepop", "spawn", ...LAND_SFX]);
+const JITTER = new Set(SFX_V18.jitter);   // (v18) the sets detune themselves (below); these are the one-take foley sounds
 // Mirrors the keyframe shape in spinReel() — offsets, easings and the fraction of the travel
 // covered at each. Differentiating it gives the reels' velocity, which drives the pitch, so
 // the sound rises and falls exactly with the symbols. Keep in step with spinReel().
@@ -8587,17 +9171,16 @@ addEventListener("keydown", firstTouch, { once: true });   // a player on the ke
 // opt (optional): pan -1..1 where it starts, panTo/panMs to move it across the stereo field as it plays (a thing
 // flying over the screen), cut: seconds after which it fades out and stops (a clip longer than a turbo flight)
 function sfx(name, rate = 1, opt = null) {
-  if (name === "dripLand") {   // a landing: one of the six snow thumps, never the same one twice running
-    let i = Math.floor(Math.random() * LAND_SFX.length); if (i === landLast) i = (i + 1) % LAND_SFX.length; landLast = i; name = LAND_SFX[i];
-  }
+  if (name === "dripLand") name = "land";   // a landing: one of the eight takes (v18), never the same one twice running
   if (vol.sfx <= 0) return;   // the bar is at the bottom: don't even open the context
   if (SFX_WITH[name]) sfx(SFX_WITH[name]);   // a second layer under this note (before a set of takes picks one)
   if (SFX_VARS[name]) {       // a set of takes: one of them, never the last one again, a hair off pitch
     const take = pickSfx(SFX_VARS[name], sfxVarMemo[name] || (sfxVarMemo[name] = { last: null }));
-    return sfx(take, rate * (1 + (Math.random() - .5) * .05));
+    return sfx(take, SFX_PITCHED.has(name) ? rate * musicTune() : rate * (1 + (Math.random() - .5) * .05));   // (v18) a note stays in key, with the music
   }
   if (!SFX[name]) return;     // a name with no sound behind it is nothing at all, never an error
   if (JITTER.has(name)) rate *= 1 + (Math.random() - .5) * .06;   // the busiest one-take sounds: never twice at quite the same pitch
+  else if (SFX_PITCHED.has(name)) rate *= musicTune();          // (v18) a one-take note: in key with the music as it is playing
   const ctx = audio();
   if (!ctx) return;
   if (!sfxBuf[name]) {
@@ -8738,9 +9321,6 @@ async function tallyUp(amount) {
 
 /* ---------- event sequencing ---------- */
 const handlers = {
-  // Christmas Morning's Present Toss (owner, 2026-10-30): as the free spin starts the board empties, and Santa - in
-  // the living room, by his pile of presents - stoops, picks one up and tosses it, three times; where each lands it
-  // bursts open, and the square it hit and the four around it take its value. Then the symbols come down.
   // The Blizzard's Present Meter (owner, 2026-10-30): every present that bursts in the bonus fills it; every 10 add 5 spins
   async presentMeter(ev) {
     // (v13/v14, owner 2026-11-06: "make the blizzard bonus not have the top of it where if you get presents you get more
@@ -8795,6 +9375,8 @@ const handlers = {
     let sleighGifts = null;
     flushStandIns();
     clearMiddleFx();
+    LightUp.reset();   // (v18) a new spin, or the next free spin: the garland's bulbs go out
+    lineRun = 0;       // ... and the cluster note starts from the bottom of its scale again
     if (pk && pk.type === "wallDrop" && pk.kind === "sleigh" && (pk.positions || []).length && ev.gameType !== "basegame") {
       sleighStandIns(ev, pk.positions);   // the Bonus: the symbols come down first, the sleigh drops its presents after (wallDrop)
     } else if (pk && pk.type === "wallDrop" && pk.kind === "sleigh" && (pk.positions || []).length) {
@@ -8802,15 +9384,6 @@ const handlers = {
       const cells = pk.positions.map(p => cellEls[p.reel][Math.min(Math.max(p.row - 1, 0), ROWS - 1)]);
       cells.forEach(c => heldCells.add(c));   // the dropped present is the only present on its square while the symbols fall
       sleighGifts = await sleighPreDrop(cells);
-    }
-    // Santa's Wake-Up (owner, 2026-10-30): he wakes and throws his presents onto the empty board before the spin, too
-    const tossEv = ev._toss || (pk && pk.type === "wallDrop" && pk.kind === "santa" ? pk : null);   // (v17) Santa's Toss is the old Wake-Up's throw
-    if (tossEv && (tossEv.positions || []).length && !REDUCED_MOTION && !state.skip) {
-      tossEv._shown = true;
-      $("board").classList.add("cleared");
-      const cells = tossEv.positions.map(p => cellEls[p.reel][Math.min(Math.max(p.row - 1, 0), ROWS - 1)]);
-      cells.forEach(c => heldCells.add(c));
-      sleighGifts = await santaThrow(cells, { keep: true });
     }
     $("board").classList.remove("cleared");   // the snowballs' empty board fills again
     eachCell(el => el.classList.remove("sacked", "sackopen"));
@@ -8824,7 +9397,6 @@ const handlers = {
       for (const p of ev._touch.positions || []) if (shown.board[p.reel] && shown.board[p.reel][p.row]) shown.board[p.reel][p.row].name = ev._touch.from; }
     await renderReveal(shown);
     if (ev._touch) await clausTouchFx(ev._touch);
-    if (ev._together) await togetherFx();
     if (sleighGifts) sleighGifts.forEach(g => g.remove());   // the dropped presents are the Multis now on their squares
     for (const c of heldCells) c.classList.remove("santahide");
     heldCells.clear();
@@ -8835,6 +9407,7 @@ const handlers = {
 
   async winInfo(ev) {
     if (!ev.wins.length) return;
+    const lineRate = LINE_SCALE[Math.min(lineRun++, LINE_SCALE.length - 1)];   // (v18) this board's step up the scale
     charReact("win");   // one reaction for the burst, not one per cluster
     // (each line pay flickers the cane's lights as it is drawn: in the loop below)
     tagPop();           // and the tag on the wall pops
@@ -8857,7 +9430,9 @@ const handlers = {
       clearFxWins();
       for (const p of w.positions) restyle(cellEls[p.reel][p.row - 1]);   // apply the removal so every cluster's tiles pop in fresh,
                                      // including cells carried over from the previous cluster
-      for (const p of w.positions) { const cell = cellEls[p.reel][p.row - 1]; cell.classList.add("winhit"); rigPlay(cell, "win"); if (cell.well) cell.well.classList.add("lit"); }
+      for (const p of w.positions) { const cell = cellEls[p.reel][p.row - 1]; cell.classList.add("winhit"); if (!MO_ON) rigPlay(cell, "win"); if (cell.well) cell.well.classList.add("lit"); }
+      // (2026-12-12, the animation polish) the cluster lights at once, and its punches and win clips go from its middle out
+      if (MO_ON) moWinCluster(w.positions.map(p => cellEls[p.reel][p.row - 1]));
       // every tile of it acts out its own win (symWinFx), and the cluster's board-wide part plays once
       const fxMs = Math.max(0, ...w.positions.map(p => symWinFx(cellEls[p.reel][p.row - 1], w.symbol)));
       clusterWinFx(w.symbol);
@@ -8865,7 +9440,8 @@ const handlers = {
       const drawMs = 0;   // (owner, 2026-11-30: "remove the candy cane that goes across the line pays") no line: the lit squares and the win figure show the cluster
       frameMood("win", 950);   // and the lights round the board flicker with every line pay (owner, 2026-11-03)
       const chipMs = placeWinChip(w.positions, cents(w.win), mult);   // its count, and a Multi's slam, play out in the cluster's moment
-      sfx("line");   // one call per cluster as it lights up - skipping does not skip clusters
+      sfx("line", lineRate);   // one call per cluster as it lights up - skipping does not skip clusters
+      if (w.positions.some(p => cellEls[p.reel][p.row - 1].classList.contains("wstar"))) sfxGap("wildWin", 120, lineRate);   // (v18) a Star Wild in it
       if (SYM_SFX[w.symbol]) sfx("sym_" + w.symbol);   // and the symbol's own sound, once it has one
       const parts = [`<b>${(SYM[w.symbol]||{label:w.symbol}).label} x${size}</b>`, "cluster"];
       if (mult > 1) parts.push(`<b>x${fmtMult(mult)}</b>`);
@@ -8901,6 +9477,7 @@ const handlers = {
     const order = [];
     for (let r = 0; r < REELS; r++) for (const y of [...goneByReel[r]].sort((a, b) => a - b)) order.push([r, y]);
     if (!order.length) return;
+    moStir();   // (the moves' chance: every tumble its own)
     // the value under a tile keeps out of sight while the tile strains and blows, and pops in only once the burst is
     // over (owner, 2026-11-05: "the multiplier ... pops up only after the explosion animation ends")
     const reveals = [];
@@ -8915,12 +9492,13 @@ const handlers = {
       const go = () => {
         if (cellEls[r][y].classList.contains("sacked")) { multEls[r][y].classList.add("bare"); return; }   // already in Santa's Sack
         burstIcon(geo[i]);   // the icon strains, then comes apart
+        if (MO_ON) moBurst(cellEls[r][y], i & 1);   // the tile strains from the size it is (lit, or on its way back) and blows at BURST_AT
         cellEls[r][y].classList.add("explode");
         if (REDUCED_MOTION || !geo[i]) multEls[r][y].classList.add("bare");   // nothing bursts over it: there at once
         else { multEls[r][y].classList.add("hush"); reveals.push(setTimeout(() => reveal(r, y), (BURST_AT + BURST_CLEAR) * tempo())); }
         // every pop its own pitch, drifting up through a run - on the blow, not as the strain starts
         const rate = .8 + Math.random() * .55 + i * .01;
-        setTimeout(() => sfx("pop", rate), BURST_AT * tempo());
+        setTimeout(() => { sfx("pop", rate); if (MO_ON) moBurstPush(r, y, goneByReel); }, BURST_AT * tempo());   // (and the tiles beside it that stay flinch)
       };
       timers.push(setTimeout(go, i * gap));
     });
@@ -8973,7 +9551,7 @@ const handlers = {
           const time = setDrop(cell, fall * CELL_STEP, pace);   // the rows it really fell, under the reveal's gravity
           cell.classList.add("tdrop");
           dropIn(cell, 500 * tempo() * time);
-          landers.push({ row: fy, pace, time });
+          landers.push({ row: fy, pace, time, wild: fy < H && finalSyms[fy].name === "W" });
         }
       }
     }
@@ -8988,7 +9566,7 @@ const handlers = {
       for (const l of landers) {
         const at = Math.max(500 * DROP_CONTACT * t * l.time, next);
         next = at + gap;
-        setTimeout(() => sfx("dripLand", landRate(l.row, l.pace)), at);
+        setTimeout(() => { sfx("dripLand", landRate(l.row, l.pace)); if (l.wild) sfxGap("wildLand", 90); }, at);
       }
     }
     await delay(500 * slowest);   // until the slowest tile has settled
@@ -9027,6 +9605,7 @@ const handlers = {
       const at = p => cellEls[p.reel][Math.min(Math.max(p.row - 1, 0), ROWS - 1)];
       const multi = at(b), hits = (b.cells || []).map(at).filter(c => c !== multi);
       multi.classList.add("boom", "winhit");
+      if (MO_ON) moWin(multi, MOTION.multi.boom, MULTI_RATE);   // (its punch, harder than a cluster tile's, from the pose it is in)
       xmasPop(multi, 1);
       rigPlay(multi, "burst", { speed: MULTI_RATE, hold: true }) || rigPlay(multi, "win", { speed: MULTI_RATE });   // the Present bursts open and stays open
       // the camera eases in on the biggest of them, once, and only on one worth it (CAM_PUNCH_MIN) -
@@ -9042,7 +9621,10 @@ const handlers = {
       meterFly(multi);   // The Blizzard: the burst present flies up into the Present Meter
       const lead = 360 / MULTI_RATE;   // the Multi's pop leads; its neighbours follow
       await hold(lead);
-      for (const c of hits) { c.classList.add("hit", "winhit"); rigPlay(c, "multi", { speed: MULTI_RATE }) || rigPlay(c, "win", { speed: MULTI_RATE }); xmasPop(c, .55); }
+      for (const c of hits) {
+        c.classList.add("hit", "winhit"); rigPlay(c, "multi", { speed: MULTI_RATE }) || rigPlay(c, "win", { speed: MULTI_RATE }); xmasPop(c, .55);
+        if (MO_ON) moWin(c, MOTION.multi.hit, MULTI_RATE, Math.sign(moRC(multi)[0] - moRC(c)[0]) || (moVar(c, 5) < .5 ? -1 : 1));   // (each leaning away from the Multi)
+      }
       // every performance - the Multi's and its neighbours' - plays through before anything moves on
       await hold((Math.max(480, Math.max(winClipMs(hits, ["multi", "win"]), winClipMs([multi], ["burst", "win"]) - 360) + 80)) / MULTI_RATE);
     };
@@ -9070,7 +9652,7 @@ const handlers = {
   // together, or the whole board covered in walls - named before the walls go off
   async wallDrop(ev) {
     const cells = (ev.positions || []).map(p => cellEls[p.reel][Math.min(Math.max(p.row - 1, 0), ROWS - 1)]);
-    if (ev.kind === "santa" || ev.kind === "toss") { if (!ev._shown) await santaThrow(cells); return; }   // normally played before the reveal   // Santa's Wake-Up (owner, 2026-10-30)
+    if (ev.kind === "santa" || ev.kind === "toss") return;   // (v18, owner 2026-12-12: Santa's Toss is gone) a round of older math still replays: its presents are on the board already
     if (ev.kind === "sleigh") { if (!ev._shown) await sleighDrop(cells); return; }   // the Bonus's Sleigh Drop (normally played before the reveal)
     if (ev.kind === "pile") { await presentPile(cells); return; }    // Christmas Morning's Present Pile
     if (ev.kind === "blizzard") { await blizzardLine(cells); return; }   // The Blizzard's line of presents
@@ -9110,6 +9692,7 @@ const handlers = {
   // in its cell's slot as the tiles leave, with a little drop, and adds to what was there
   async lineMults(ev) {
     if (isMiracle() && (ev.drops || []).length >= REELS * ROWS) return miracleBoard(ev);   // the Christmas Miracle's x500 board
+    if (ev.step) LightUp.set(ev.step);   // (v18) Light Up: this win's drops are step 1-4 of the streak - that many bulbs are on
     state.grid = (ev.gridMults || []).map(col => col.slice());
     paintGrid();
     for (const d of ev.drops || []) {
@@ -9135,7 +9718,7 @@ const handlers = {
     charReact("big_win");   // the characters blow up the moment the bonus lands
     if (window.WallFX && WallFX.surge) WallFX.surge(1, 1800);   // and the sign behind the board flares with them
     // the bonus is on: the fanfare again, a touch higher - unless it has only just rung for the scatters landing
-    if (performance.now() - fanfareAt > 2500 * tempo()) fsFanfare(1.06); else sfx("fsjingle", 1.2);
+    if (performance.now() - fanfareAt > 2500 * tempo()) fsFanfare(); else sfx("fsjingle", 1.2);
     if ((ev.positions || []).length >= 3) santaWake("hohoho");   // three Jolly Scatters wake Santa
     state.fsTotal = ev.totalFs;
     if (state.peek && state.peek.type === "extremeTrigger") return;   // an upgrade: the Extreme screen follows, one screen not two
@@ -9148,7 +9731,7 @@ const handlers = {
     Cam.trigger((ev.positions || []).map(p => cellEls[p.reel][p.row - 1]), true);   // harder, and rolled the other way
     charReact("big_win");   // extreme is a bonus too — 2 scatters straight in, or an upgrade
     if (window.WallFX && WallFX.surge) WallFX.surge(1.2, 2000);   // the sign flares, harder for Extreme
-    if (ev.reason !== "extreme_upgrade") { sfx("fsfanfare", .94); sfx("frostland", .9); }   // the Blizzard's fanfare, a touch lower and colder (an upgrade's played with its trigger)
+    if (ev.reason !== "extreme_upgrade") { sfx("fsfanfare", .841); sfx("frostland", .9); }   // the Blizzard's fanfare, a touch lower and colder (an upgrade's played with its trigger)
     const spins = ev.totalFs ?? (ev.reason === "extreme_upgrade" ? state.fsTotal : EXTREME_DIRECT_SPINS);
     state.fsTotal = spins;
     await bonusIntro(spins, true);
@@ -9687,7 +10270,7 @@ function sleighFly(ms = 3400, atY = null) {
 function bonusSpinFx() {
   const k = BONUS_FX.kind; if (!k || REDUCED_MOTION) return;
   if (k === "std") sfx("fsland", .8);
-  if (k === "xmas") { treeFlash(1000); sfx("jinglepop", 1.1); }
+  if (k === "xmas") { treeFlash(1000); sfx("jinglepop", 1.122); }
   if (k === "ext") {
     sfx("chill", .9);
     const f = BONUS_FX.el && BONUS_FX.el.querySelector(".flash");
@@ -9820,107 +10403,25 @@ async function blizzardLine(cells) {
   })));
   await hold(360);
 }
-// Christmas Morning's Present Toss (owner, 2026-10-31): Santa holds out his hand and a present appears in it in a
-// twinkle of gold; he winds up and throws it, and over the board it bursts into 3 presents that each fly to a square of
-// their own and land there with their value. One that lands on the middle square sets off the whole board (the Middle
-// Present: its value goes on every square). The book's throws are the 3 presents, the middle one (if any) flagged.
-function tossSparks(x, y, n = 12, r0 = 30, r1 = 70, ms = 650) {
-  if (REDUCED_MOTION) return;
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement("i"); s.className = "tossspark"; document.body.appendChild(s);
-    const a = Math.PI * 2 * i / n + Math.random() * .4, r = r0 + Math.random() * (r1 - r0);
-    s.animate([{ transform: `translate(${x}px, ${y}px) scale(.4)`, opacity: 1 },
-      { transform: `translate(${(x + Math.cos(a) * r).toFixed(1)}px, ${(y + Math.sin(a) * r).toFixed(1)}px) scale(1.1)`, opacity: 0 }],
-      { duration: ms * (.8 + Math.random() * .4), easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" }).finished.then(() => s.remove(), () => s.remove());
-  }
-}
+// (v18, owner 2026-12-12: "get rid of the santa tossing gifts") Santa throws nothing any more, anywhere. A round of much
+// older math that still carries a santaToss replays with its presents' values simply set on their squares (one on the
+// middle square still sets off the whole board: that is its value, not a throw).
 async function snowballThrows(ev) {
-  const board = $("board");
-  board.classList.add("cleared");   // the spin has started: the old symbols are gone, the squares wait
-  // the middle one lands last: its whole-board burst plays once the other two are down
+  $("board").classList.add("cleared");   // the spin has started: the old symbols are gone, the squares wait
   const throws = (ev.throws || []).slice().sort((a, b) => (a.middle ? 1 : 0) - (b.middle ? 1 : 0));
-  const grid = (state.grid && state.grid.length ? state.grid : Array.from({ length: REELS }, () => Array(ROWS).fill(0))).map(c => c.slice());
-  const at = th => cellEls[th.reel][Math.min(Math.max(th.row - 1, 0), ROWS - 1)];
-  const addTo = th => { for (const c of th.cells || []) { const r = c.reel, y = Math.min(Math.max(c.row - 1, 0), ROWS - 1);
-    if (grid[r]) grid[r][y] = Math.round(((grid[r][y] || 0) + (th.mult || 0)) * 100) / 100; } };
-  const dropIn = th => { for (const c of th.cells || []) {
-    const g = multEls[c.reel] && multEls[c.reel][Math.min(Math.max(c.row - 1, 0), ROWS - 1)];
-    if (g) { g.classList.remove("drop"); restyle(g); g.classList.add("drop"); } } };
-  const santa = document.querySelector("#bonusscene.xmas .santaxm");
-  const arm = santa && santa.querySelector(".sarm"), fig = santa && santa.querySelector(".sfig"), hand = santa && santa.querySelector(".handgift");
   if (!throws.length) return;
-  if (REDUCED_MOTION || state.skip || document.hidden || !hand || !hand.getBoundingClientRect().width) {
-    for (const th of throws) { addTo(th); if (th.middle) { state.grid = grid.map(c => c.slice()); await middleBurst(th, state.grid); } }
-    if (ev.gridMults) state.grid = ev.gridMults.map(c => c.slice()); else state.grid = grid.map(c => c.slice());
-    paintGrid(); throws.forEach(dropIn);
-    return;
+  const grid = (state.grid && state.grid.length ? state.grid : Array.from({ length: REELS }, () => Array(ROWS).fill(0))).map(c => c.slice());
+  for (const th of throws) {
+    for (const c of th.cells || []) { const r = c.reel, y = Math.min(Math.max(c.row - 1, 0), ROWS - 1);
+      if (grid[r]) grid[r][y] = Math.round(((grid[r][y] || 0) + (th.mult || 0)) * 100) / 100; }
+    if (th.middle) { state.grid = grid.map(c => c.slice()); await middleBurst(th, state.grid); }
   }
-  santa.classList.add("throwing");
-  const T0 = tempo();
-  // 1. he holds out his hand and a present appears in it
-  hand.getAnimations().forEach(a => a.cancel());
-  hand.animate([{ opacity: 0, scale: 0, rotate: "-40deg" }, { opacity: 1, scale: 1.3, rotate: "8deg", offset: .6 }, { opacity: 1, scale: 1, rotate: "0deg" }],
-    { duration: 380 * T0, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "forwards" });
-  { const r = hand.getBoundingClientRect(); tossSparks(r.left + r.width / 2, r.top + r.height / 2, 10, 18, 46, 600); }
-  sfx("spawn", 1.15);
-  await hold(520);
-  // 2. the wind-up: hand back, a lean back
-  const wind = 260 * T0, whip = 150 * T0;
-  arm.animate([{ rotate: "0deg" }, { rotate: "24deg" }], { duration: wind, easing: "ease-out", fill: "forwards" });
-  fig.animate([{ rotate: "0deg" }, { rotate: "2.2deg" }], { duration: wind, easing: "ease-out", fill: "forwards" });
-  await hold(280);
-  // 3. the throw: the hand whips forward toward the board and lets go
-  arm.animate([{ rotate: "24deg" }, { rotate: "-44deg" }], { duration: whip, easing: "cubic-bezier(.55,0,.9,.55)", fill: "forwards" });
-  fig.animate([{ rotate: "2.2deg" }, { rotate: "-3deg" }], { duration: whip, easing: "ease-in", fill: "forwards" });
-  await new Promise(r => setTimeout(r, whip * .72));
-  const hr = hand.getBoundingClientRect(), hx = hr.left + hr.width / 2, hy = hr.top + hr.height / 2, hs = hr.width;
-  hand.getAnimations().forEach(a => a.cancel()); hand.style.opacity = 0;
-  // the arm comes back down to rest, then he waves again
-  setTimeout(() => {
-    arm.animate([{ rotate: "-44deg" }, { rotate: "6deg", offset: .7 }, { rotate: "0deg" }], { duration: 520 * T0, easing: "ease-out", fill: "forwards" })
-      .finished.then(() => { arm.getAnimations().forEach(a => a.cancel()); fig.getAnimations().forEach(a => a.cancel()); santa.classList.remove("throwing"); }, () => {});
-    fig.animate([{ rotate: "-3deg" }, { rotate: "0deg" }], { duration: 520 * T0, easing: "ease-out", fill: "forwards" });
-  }, whip * .3);
-  // 4. the present flies up over the board to where it bursts: above the middle of its three squares
-  const br = board.getBoundingClientRect(), cs = throws.map(th => at(th).getBoundingClientRect());
-  const mx = cs.reduce((t, r) => t + r.left + r.width / 2, 0) / cs.length;
-  const bx = Math.max(br.left + br.width * .2, Math.min(br.right - br.width * .2, mx)), by = br.top + br.height * .22;
-  const size = Math.max(36, cs[0].width * .9);
-  const one = document.createElement("img"); one.className = "santagift"; one.src = "assets/flat/M.webp"; one.alt = "";
-  Object.assign(one.style, { width: size + "px", height: size + "px", left: -size / 2 + "px", top: -size / 2 + "px" });
-  document.body.appendChild(one);
-  const fly1 = 460 * T0, peak1 = Math.min(hy, by) - 110, f1 = [];
-  for (let k = 0; k <= 20; k++) { const t = k / 20, x = hx + (bx - hx) * t, y = (1 - t) * (1 - t) * hy + 2 * (1 - t) * t * peak1 + t * t * by;
-    f1.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(-400 * t).toFixed(0)}deg) scale(${(hs / size + (1 - hs / size) * t).toFixed(3)})`, offset: t }); }
-  sfx("toss", Math.min(1.6, 1 / T0), { pan: panX(hx), panTo: panX(bx), panMs: fly1 });
-  await one.animate(f1, { duration: fly1, easing: "cubic-bezier(.3,.2,.6,1)", fill: "forwards" }).finished.catch(() => {});
-  one.remove();
-  // 5. it bursts into three - each flies to its own square and lands there
-  tossSparks(bx, by, 16, 30, 90, 700);
-  sfx("jinglepop", 1.15, { pan: panX(bx) });
-  try { Cam.quake(.15); } catch (e) { /* no camera */ }
-  const flights = throws.map((th, i) => new Promise(done => {
-    const cell = at(th), r = cell.getBoundingClientRect(), ex = r.left + r.width / 2, ey = r.top + r.height / 2, s2 = Math.max(32, r.width * .82);
-    const g = document.createElement("img"); g.className = "santagift"; g.src = "assets/flat/M.webp"; g.alt = "";
-    Object.assign(g.style, { width: s2 + "px", height: s2 + "px", left: -s2 / 2 + "px", top: -s2 / 2 + "px" });
-    document.body.appendChild(g);
-    const fly = (430 + 50 * i) * T0, peak = Math.min(by, ey) - 50 - 30 * Math.random(), spin = (i % 2 ? 1 : -1) * 360, f = [];
-    for (let k = 0; k <= 20; k++) { const t = k / 20, x = bx + (ex - bx) * t, y = (1 - t) * (1 - t) * by + 2 * (1 - t) * t * peak + t * t * ey;
-      f.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(spin * t).toFixed(0)}deg) scale(${(.55 + .45 * t).toFixed(3)})`, offset: t }); }
-    g.animate(f, { duration: fly, delay: 40 * i * T0, easing: "cubic-bezier(.35,.1,.6,1)", fill: "forwards" }).finished.catch(() => {}).then(async () => {
-      g.remove();
-      sfx("giftland", .92 + i * .05, { pan: panX(ex) });   // a wrapped box landing: cardboard thock, paper crinkle, its bow's bell
-      xmasPop(cell, .8);
-      addTo(th);
-      if (th.middle) { state.grid = grid.map(c => c.slice()); await middleBurst(th, state.grid); }
-      else { state.grid = grid.map(c => c.slice()); paintGrid(); dropIn(th); }
-      done();
-    });
-  }));
-  // the middle one waits for the other two (it is last in the list and lands last)
-  await Promise.all(flights);
-  if (ev.gridMults) { state.grid = ev.gridMults.map(c => c.slice()); paintGrid(); }   // the server's grid is the truth
-  await hold(260);
+  state.grid = (ev.gridMults || grid).map(c => c.slice());   // the server's grid is the truth
+  paintGrid();
+  for (const th of throws) for (const c of th.cells || []) {
+    const g = multEls[c.reel] && multEls[c.reel][Math.min(Math.max(c.row - 1, 0), ROWS - 1)];
+    if (g) { g.classList.remove("drop"); restyle(g); g.classList.add("drop"); }
+  }
 }
 // The Blizzard's bar (owner, 2026-10-30): a candy-cane rail across the top of the board with 20 snowball slots.
 // Every present that bursts flies up and fills the next slot. The 10th present of each bar (the 10th and the 30th of the bonus) adds 5 spins
@@ -10091,7 +10592,7 @@ async function miracleBoard(ev) {
   state.miracleShown = true;
   const v = ((ev.drops || [])[0] || {}).mult || 500;
   const title = featureTitle("assets/xmas/ui/title_miracle.webp", "x" + fmtMult(v), REDUCED_MOTION ? 900 : 1500);
-  sfx("fsfanfare", 1.12);
+  sfx("fsfanfare", 1.122);
   if (window.WallFX && WallFX.surge) WallFX.surge(1.2, 1800);   // the sign behind the board flares with it
   await hold(REDUCED_MOTION ? 0 : 450);
   state.grid = (ev.gridMults || []).map(col => col.slice());
@@ -10123,9 +10624,57 @@ function featureTitle(src, figure, ms) {
     setTimeout(() => { w.classList.add("out"); setTimeout(() => { w.remove(); done(); }, 420); }, REDUCED_MOTION ? 900 : ms);
   });
 }
-// (legacy: the math stopped sending Santa's Wake-Up on 2026-10-31 - kept so an old round still replays)
-// Santa's Wake-Up (owner, 2026-10-30): on a random spin Santa lifts his head at the bar, laughs, and lobs presents onto
-// the board - each one flies from him on an arc, spinning, and lands on its cell as the Multi that is already there.
+// ---- Light Up (v18, owner 2026-12-12: "add more to the gameplay with math") ----
+// Every paid board in a row in one spin switches on one more bulb on the garland over the board (four at most), and the
+// Cluster Drops that win leaves come from that step's bigger values: the book says which (lineMults.step, 1-4). A new spin,
+// and each free spin, starts with the bulbs out. The Blizzard has no Cluster Drops: the garland is put away there (CSS).
+const LightUp = (() => {
+  let el = null, bulbs = [], tag = null, step = 0, tagT = 0;
+  const GLOW = ["#ff5a4a", "#52e06a", "#58a8ff", "#ffcf4a"], AT = [20.5, 40.2, 59.8, 79.5];   // each bulb's light, and where it hangs along the garland (%)
+  function build() {
+    if (el) return;
+    const board = $("board"); if (!board) return;
+    el = document.createElement("div"); el.className = "lightup"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<img class="lug" src="assets/xmas/ui/lu_garland.webp" alt="" draggable="false">`
+      + AT.map((x, i) => `<span class="lub" style="left:${x}%;--c:${GLOW[i]};--d:${(-i * .7).toFixed(1)}s;--p:${(3.1 + i * .23).toFixed(2)}s"><i></i>`
+        + `<img src="assets/xmas/ui/lu_bulb_${i + 1}_off.webp" alt="" draggable="false"><img class="on" src="assets/xmas/ui/lu_bulb_${i + 1}.webp" alt="" draggable="false"></span>`).join("")
+      + `<b class="lutag"></b>`;
+    board.appendChild(el);
+    bulbs = [...el.querySelectorAll(".lub")]; tag = el.querySelector(".lutag");
+  }
+  // a win's drops came from step n: bulbs 1..n are on
+  function set(n) {
+    build(); if (!el) return;
+    n = Math.max(0, Math.min(bulbs.length, n | 0));
+    if (n <= step) return;
+    for (let i = step; i < n; i++) {
+      const b = bulbs[i];
+      b.classList.remove("out", "snap"); restyle(b);
+      b.classList.add("lit"); if (!REDUCED_MOTION) b.classList.add("snap");
+    }
+    step = n;
+    sfx("lightUp_" + n);
+    el.classList.remove("max"); if (n >= bulbs.length) { restyle(el.firstChild); el.classList.add("max"); }
+    if (n >= 2) {
+      frameMood(n >= bulbs.length ? "fs" : "multi", n >= bulbs.length ? 1600 : 800);   // the cane's own lights answer
+      const vals = (RULES.LIGHTUP || {})[n], top = vals ? Math.max(...vals) : 0;
+      if (top && tag) {
+        tag.textContent = T("DROPS UP TO") + " x" + fmtMult(top);
+        tag.classList.remove("show"); restyle(tag); tag.classList.add("show");
+        clearTimeout(tagT); tagT = setTimeout(() => tag.classList.remove("show"), 1500 * tempo() + 400);
+      }
+    }
+  }
+  // a new spin: the lights go out
+  function reset() {
+    if (!el || !step) return;
+    for (const b of bulbs) if (b.classList.contains("lit")) { b.classList.remove("lit", "snap"); b.classList.add("out"); }
+    if (step >= 2) sfx("lightsOut");
+    step = 0; el.classList.remove("max"); clearTimeout(tagT);
+    if (tag) tag.classList.remove("show");
+  }
+  return { build, set, reset, get step() { return step; } };
+})();
 // Mrs. Claus's Touch (v17): every copy of one card symbol turns into one high symbol, one after another from her side
 async function clausTouchFx(t) {
   const cells = (t.positions || []).map(p => [p.reel, Math.min(Math.max(p.row - 1, 0), ROWS - 1)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -10138,51 +10687,6 @@ async function clausTouchFx(t) {
     if (!quick) { el.classList.remove("touched"); restyle(el); el.classList.add("touched"); setTimeout(() => el.classList.remove("touched"), 700); await hold(70); }
   }
   if (title) await title;
-}
-// Together (v17): the Toss and the Touch on one spin - every value laid this spin is doubled (the events carry the doubled values)
-async function togetherFx() {
-  if (REDUCED_MOTION || state.skip) return;
-  sfx("together"); charReact("big_win");
-  const b = $("board"); b.classList.remove("togetherflash"); restyle(b); b.classList.add("togetherflash"); setTimeout(() => b.classList.remove("togetherflash"), 1200);
-  await featureTitle("assets/xmas/ui/title_together.webp", "", 1500);
-}
-async function santaThrow(cells, { keep = false } = {}) {   // keep: before the reveal - the presents stay where they land
-  const ghosts = [];
-  if (!keep) for (const c of cells) c.classList.add("santahide");
-  santaWake("hohoho");
-  try { if (window.__santa) window.__santa.wake(3000); } catch (e) { /* no bar Santa on this screen */ }   // (owner, 2026-12-01) he wakes, throws, dozes off
-  charReact("big_win");
-  const title = featureTitle("assets/xmas/ui/title_woke.webp", "", 1500);
-  const fx = document.querySelector("#bgwall .barfx");
-  const r = fx ? fx.getBoundingClientRect() : { left: innerWidth * .8, top: innerHeight * .4, width: 1, height: 1 };
-  const sx = fx ? r.left + r.width * 3480 / BAR_PIC[0] : r.left, sy = fx ? r.top + r.height * 1250 / BAR_PIC[1] : r.top;
-  await hold(REDUCED_MOTION ? 0 : 650);
-  const flights = cells.map((c, i) => new Promise(done => {
-    const cr = c.getBoundingClientRect(), size = Math.max(36, cr.width * .82);
-    const ex = cr.left + cr.width / 2, ey = cr.top + cr.height / 2;
-    const g = document.createElement("img"); g.className = "santagift"; g.src = "assets/flat/M.webp"; g.alt = "";
-    Object.assign(g.style, { width: size + "px", height: size + "px", left: -size / 2 + "px", top: -size / 2 + "px" });
-    document.body.appendChild(g);
-    // each one lands as a wrapped box would: a cardboard thock, a crinkle of paper, its bow's bell (owner, 2026-10-31)
-    const thock = () => sfx("giftland", .92 + i * .05, { pan: panX(ex) });
-    const land = keep ? () => { ghosts.push(g); thock(); xmasPop(c, .6); done(); }
-      : () => { g.remove(); c.classList.remove("santahide"); c.classList.add("pulse"); thock(); setTimeout(() => c.classList.remove("pulse"), 500); done(); };
-    if (REDUCED_MOTION) { land(); return; }
-    const peak = Math.min(sy, ey) - 160 - Math.random() * 80, spin = (Math.random() < .5 ? -1 : 1) * (Math.random() < .5 ? 360 : 720);   // whole turns: it lands face up
-    const frames = [];
-    for (let k = 0; k <= 20; k++) {
-      const t = k / 20, x = sx + (ex - sx) * t, y = (1 - t) * (1 - t) * sy + 2 * (1 - t) * t * peak + t * t * ey;
-      frames.push({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(spin * t).toFixed(0)}deg) scale(${(.45 + .55 * t).toFixed(3)})`, offset: t });
-    }
-    setTimeout(() => {
-      // his throw: the heave of his arm, then the box tumbling end over end through the air to its square
-      sfx("toss", Math.min(1.6, (.96 + i * .04) / tempo()), { pan: panX(sx), panTo: panX(ex), panMs: 620 * tempo() });
-      g.animate(frames, { duration: 620 * tempo(), easing: "cubic-bezier(.35,.1,.6,1)", fill: "forwards" }).finished.then(land, land);
-    }, i * 140 * tempo());
-  }));
-  await Promise.all(flights);
-  await title;
-  return ghosts;
 }
 function santaWake(line) {
   const ms = line === "merry" ? 3300 : 3200;
@@ -10309,7 +10813,10 @@ if (document.readyState !== "loading") setTimeout(barScenery, 0); else addEventL
 
 function clearFxWins() {
   // a lit tile shrinks back on an animation of its own (.unhit), not a transition (see .cell)
-  eachCell(el => { if (el.well) el.well.classList.remove("lit"); if (el.classList.contains("winhit")) { el.classList.remove("winhit"); el.classList.add("unhit"); } });
+  // (2026-12-12, the animation polish: one the script lit goes back by the script, from wherever its punch has got to -
+  // moUnlit - and the tiles leaning toward the cluster straighten)
+  if (MO_ON) moUnlook();
+  eachCell(el => { if (el.well) el.well.classList.remove("lit"); if (el.classList.contains("winhit")) { if (MO_ON && el._at) moUnlit(el); else el.classList.add("unhit"); el.classList.remove("winhit"); } });
   clearWinChip(); clearWinLine();
 }
 
@@ -10753,12 +11260,12 @@ async function presentRound(round, { settle = true } = {}) {
   // the intro, the scene, the strips and the rules text follow the round itself, not only the mode that was bought
   state.xmasBonus = evs.some(e => e.type === "enterBonus" && e.reason === "christmas");
   state.miracleLaid = false;   // set by the Christmas Miracle's x500 board, kept through its reveal
-  // (math v17) Santa's Toss, Mrs. Claus's Touch and Together follow their reveal in the book but are played with it: each
-  // reveal carries its own (ev._toss / ._touch / ._together)
+  // Mrs. Claus's Touch follows its reveal in the book but is played with it: the reveal carries it (ev._touch). (v18: Santa's
+  // Toss and Together are gone; a round of older math that has them is stepped over here and its presents just land)
   for (let i = 0; i < evs.length; i++) if (evs[i].type === "reveal") {
     for (let j = i + 1; j < evs.length; j++) { const e = evs[j];
-      if (e.type === "clausTouch") evs[i]._touch = e; else if (e.type === "together") evs[i]._together = e;
-      else if (e.type === "wallDrop" && e.kind === "toss") evs[i]._toss = e; else break; }
+      if (e.type === "clausTouch") evs[i]._touch = e;
+      else if (e.type !== "together" && !(e.type === "wallDrop" && e.kind === "toss")) break; }
   }
   for (let i = 0; i < evs.length; i++) {
     const ev = evs[i];
@@ -10821,8 +11328,8 @@ async function presentRound(round, { settle = true } = {}) {
 // with its icon); heat is how wild it runs, in snowflakes.
 const BUYS = [
   { mode: "bonus", key: "bonus", hue: "red", title: "Snowed In", desc: "10 free spins in the snowy bar. Every value stays on the board all bonus.", heat: 3, acc: "#E0283A", icon: "assets/flat/BS.webp" },
-  { mode: "christmas", key: "christmas", hue: "green", title: "Christmas Morning", desc: "12 free spins starting with 5 to 8 presents open. Every present x5 or more.", heat: 4, acc: "#4CC27A", icon: "assets/xmas/ui/morning.webp" },
-  { mode: "extremebonus", key: "extremebonus", hue: "ice", title: "The Blizzard", desc: "10, 12 or 17 free spins. Every present x20 or more. Its squares freeze, and grow +5 each time a win lands on them.", heat: 5, acc: "#7EC8F2", icon: "assets/flat/ES.webp" },
+  { mode: "christmas", key: "christmas", hue: "green", title: "Christmas Morning", desc: "12 or 15 free spins starting with 5 to 8 presents open. Every present x5 or more.", heat: 4, acc: "#4CC27A", icon: "assets/xmas/ui/morning.webp" },
+  { mode: "extremebonus", key: "extremebonus", hue: "ice", title: "The Blizzard", desc: "10 to 17 free spins. Every present x20 or more. Its squares freeze, and grow +5 each time a win lands on them.", heat: 5, acc: "#7EC8F2", icon: "assets/flat/ES.webp" },
   { mode: "miracle", key: "miracle", hue: "night", title: "Christmas Miracle", desc: "1 spin with every square at x150. Stays on for every spin until you turn it off.", heat: 5, acc: "#F5C518", icon: "assets/flat/M.webp" },
 ];
 let bonusMode = "bonus";
@@ -10869,7 +11376,7 @@ function bshopGet(o) {
     bshopArmed = o.mode; bonusMode = o.mode;
     clearTimeout(bshopArmT);
     bshopArmT = setTimeout(() => { bshopArmed = null; paintBonus(); }, 4000);
-    sfx("bet", 1.1);
+    sfx("bet", 1.122);
     paintBonus();
     return;
   }
@@ -10985,8 +11492,8 @@ state.miracleOn = false;   // and with the Christmas Miracle off: it comes on on
 // Santa's Helper is switched off for this release (owner, 2026-10-30): its button is hidden and the 2x mode is not played
 const HELPER_ON = false;
 if (!HELPER_ON && $("helperBtn")) $("helperBtn").hidden = true;
-$("bonusBetUp").addEventListener("click", () => { state.betIdx = Math.min(state.betIdx + 1, state.bets.length - 1); sfx("bet", 1.22); refreshBet(); });
-$("bonusBetDown").addEventListener("click", () => { state.betIdx = Math.max(state.betIdx - 1, 0); sfx("bet", 0.8); refreshBet(); });
+$("bonusBetUp").addEventListener("click", () => { state.betIdx = Math.min(state.betIdx + 1, state.bets.length - 1); sfx("bet", 1.26); refreshBet(); });
+$("bonusBetDown").addEventListener("click", () => { state.betIdx = Math.max(state.betIdx - 1, 0); sfx("bet", .841); refreshBet(); });
 $("bonusClose").addEventListener("click", () => closeBonus());
 $("miracleBtn").addEventListener("click", () => {
   if (!state.miracleOn) return;
@@ -12400,6 +12907,30 @@ function fitToScreen() {
         fit = measure();
       }
     }
+    // The Bonus sign sits in the bottom-left corner, apart from the bar. Where the raised bar reaches it (the two pop-out
+    // sizes, 800x450 and 400x225: the sign showed as "BON" behind the sound button), the bar steps right by what it
+    // lacks, and gives up the sliver of width it then has no room for. Measured in the page's own pixels, unscaled, at
+    // the width the page is about to take (measure() leaves it at the narrower width-only fit, where the bar sits
+    // closer to the corner than it will). An upright phone's sign rides above the bar, so nothing moves there.
+    root.setProperty("--hud-dx", "0px");
+    const bonusEl = $("bonusBtn"), frameEl = hud && hud.querySelector(".hudframe");
+    const bonusGap = () => {
+      if (!bonusEl || !frameEl || !bonusEl.offsetParent) return null;
+      app.style.width = (W / fit) + "px";
+      const b = bonusEl.getBoundingClientRect(), f = frameEl.getBoundingClientRect();
+      if (!(b.bottom > f.top + 4 && b.top < f.bottom - 4)) return null;          // not beside the bar: above or below it
+      return { need: b.right + 10 - f.left, room: W / fit - 6 - f.right, b, f };
+    };
+    let bg = bonusGap();
+    if (bg && bg.need > 0) {
+      if (bg.need > bg.room && hs > 1) {                                           // no room to step aside at this size: a little narrower
+        hs = Math.max(1, hs * (W / fit - 6 - bg.b.right - 10) / bg.f.width);
+        root.setProperty("--hs", hs.toFixed(3));
+        fit = measure();
+        bg = bonusGap();
+      }
+      if (bg && bg.need > 0) root.setProperty("--hud-dx", Math.max(0, Math.min(bg.need, bg.room)).toFixed(1) + "px");
+    }
     if (fitGlide) { fitGlide.to = fit; fit = fitGlideAt(fitGlide); }   // gliding to a new fit (fitToScreenSmooth): this step of it
     app.style.width = (W / fit) + "px";
     app.style.height = (H / fit) + "px";
@@ -12524,6 +13055,7 @@ if (window.ResizeObserver) {
 }
 
 buildBoard();
+LightUp.build();   // the garland and its four bulbs over the board (v18)
 eachCell((el, r, y) => setCell(r, y, { name: ["L6","L7","L8","L9","L10"][(r + y) % 5] }));
 fitToScreen();   // fit once the board exists; `load` and fonts.ready refine it after art settles
 
@@ -12539,8 +13071,8 @@ $("spinBtn").addEventListener("click", e => {
 // clicking the board fast-forwards too — same cancel note, but only if a round is running
 $("board").addEventListener("click", () => { if (state.playing && !state.skip && !state.noSkip) { sfx("skip"); state.skip = true; } });
 // same toggle click either way, pitched up for more and down for less
-$("betUp").addEventListener("click", () => { state.betIdx = Math.min(state.betIdx + 1, state.bets.length - 1); sfx("bet", 1.22); refreshBet(); });
-$("betDown").addEventListener("click", () => { state.betIdx = Math.max(state.betIdx - 1, 0); sfx("bet", 0.8); refreshBet(); });
+$("betUp").addEventListener("click", () => { state.betIdx = Math.min(state.betIdx + 1, state.bets.length - 1); sfx("bet", 1.26); refreshBet(); });
+$("betDown").addEventListener("click", () => { state.betIdx = Math.max(state.betIdx - 1, 0); sfx("bet", .841); refreshBet(); });
 document.addEventListener("keydown", e => {
   if (e.code !== "Space" || e.repeat || REPLAY) return;
   if (RGS.jurisdiction().disabledSpacebar) return;
@@ -13263,8 +13795,8 @@ function headFx(wrap, head, lvl) {
 // game and the bonus share.
 const WIN_TIERS = [
   { at: 15,  art: "big_win.webp",    label: "Big win",    rate: 1 },
-  { at: 40,  art: "mega_win.webp",   label: "Mega win",   rate: 1.22 },
-  { at: 100, art: "xtreme_win.webp", label: "Xtreme win", rate: 1.5 },
+  { at: 40,  art: "mega_win.webp",   label: "Mega win",   rate: 1.335 },
+  { at: 100, art: "xtreme_win.webp", label: "Xtreme win", rate: 1.498 },
 ];
 const OVER_BOARD_AT = 10;   // a spin has to pay MORE than this many times the bet for the popup
 for (const t of WIN_TIERS) { const i = new Image(); i.src = "assets/" + t.art; }   // ready before it is wanted
@@ -13995,7 +14527,7 @@ function runFeatures() {
     done = true;
     clearInterval(multTimer);
     document.removeEventListener("keydown", onKey, true);
-    sfx("bet", 1.1);
+    sfx("bet", 1.122);
     wrap.classList.add("gone");                        // the plates fade out
     document.body.classList.remove("features-up");    // and the game fades in beneath them
     setTimeout(() => {
@@ -14089,7 +14621,7 @@ function bonusIntro(spins, extreme) {
       if (phase !== 1) return;
       phase = 2;
       clearTimeout(holdTimer);
-      sfx("bet", 1.1);
+      sfx("bet", 1.122);
       document.removeEventListener("keydown", onKey, true);
       removeEventListener("resize", fit);
       wrap.classList.remove("up");             // the wall and the words fade to black

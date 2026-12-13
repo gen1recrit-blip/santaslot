@@ -1,0 +1,4199 @@
+{
+ "land": {
+  "keys": [
+   "land"
+  ],
+  "stem": "xmas/sfx_c_land",
+  "takes": 8,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -27.33,
+  "level0": 0.45,
+  "jitter": true,
+  "purpose": "A symbol landing: eight soft things set down - snow patted, a knuckle on the bar, a gift box, mittens, a mallet on a wood block, a snowball, a cork, a mug",
+  "old": [
+   "land_a",
+   "land_b",
+   "land_c",
+   "land_d",
+   "land_e",
+   "land_f"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_c_land_1",
+    "fallback": "mp3",
+    "seconds": 0.144,
+    "frames": 6930,
+    "lufs": -27.33,
+    "peak_db": -9.5,
+    "peak_db_ogg": -9.2,
+    "peak_db_fallback": -9.96,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2728,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -92.4,
+    "centroid_hz": 525,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "snow_pat_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_2",
+    "fallback": "mp3",
+    "seconds": 0.133,
+    "frames": 6381,
+    "lufs": -27.34,
+    "peak_db": -8.98,
+    "peak_db_ogg": -9.18,
+    "peak_db_fallback": -9.41,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2114,
+    "bytes_fallback": 3072,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 183,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "bar_knock_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_3",
+    "fallback": "mp3",
+    "seconds": 0.15,
+    "frames": 7193,
+    "lufs": -27.33,
+    "peak_db": -7.97,
+    "peak_db_ogg": -7.93,
+    "peak_db_fallback": -8.5,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2648,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -89.9,
+    "centroid_hz": 200,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "box_drop_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_4",
+    "fallback": "mp3",
+    "seconds": 0.121,
+    "frames": 5804,
+    "lufs": -27.33,
+    "peak_db": -6.38,
+    "peak_db_ogg": -6.5,
+    "peak_db_fallback": -6.83,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2187,
+    "bytes_fallback": 3072,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 410,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wool_pat_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_5",
+    "fallback": "mp3",
+    "seconds": 0.122,
+    "frames": 5862,
+    "lufs": -27.33,
+    "peak_db": -8.53,
+    "peak_db_ogg": -8.61,
+    "peak_db_fallback": -8.85,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2107,
+    "bytes_fallback": 3072,
+    "tail_floor_db": -91.6,
+    "centroid_hz": 238,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wood_block_6"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_6",
+    "fallback": "mp3",
+    "seconds": 0.171,
+    "frames": 8189,
+    "lufs": -27.34,
+    "peak_db": -6.98,
+    "peak_db_ogg": -7.08,
+    "peak_db_fallback": -7.58,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2636,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -94.0,
+    "centroid_hz": 1013,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "snow_poof_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_7",
+    "fallback": "mp3",
+    "seconds": 0.118,
+    "frames": 5672,
+    "lufs": -27.33,
+    "peak_db": -7.76,
+    "peak_db_ogg": -7.7,
+    "peak_db_fallback": -8.17,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2335,
+    "bytes_fallback": 2688,
+    "tail_floor_db": -90.5,
+    "centroid_hz": 343,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cork_drop_3"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_land_8",
+    "fallback": "mp3",
+    "seconds": 0.152,
+    "frames": 7285,
+    "lufs": -27.33,
+    "peak_db": -10.58,
+    "peak_db_ogg": -10.53,
+    "peak_db_fallback": -11.02,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2305,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -90.4,
+    "centroid_hz": 285,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "mug_set_2"
+    ]
+   }
+  ]
+ },
+ "pop": {
+  "keys": [
+   "pop"
+  ],
+  "stem": "xmas/sfx_c_pop",
+  "takes": 5,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -18.5,
+  "level0": 0.3,
+  "jitter": true,
+  "purpose": "A symbol bursting / a tumble: packed snow bursting, a cork, a box lid, powder",
+  "old": [
+   "pop"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_c_pop_1",
+    "fallback": "mp3",
+    "seconds": 0.186,
+    "frames": 8918,
+    "lufs": -25.53,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.35,
+    "peak_db_fallback": -6.54,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3278,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -85.8,
+    "centroid_hz": 1187,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "snow_poof_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_pop_2",
+    "fallback": "mp3",
+    "seconds": 0.146,
+    "frames": 7004,
+    "lufs": -25.54,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.27,
+    "peak_db_fallback": -6.62,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2639,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -91.0,
+    "centroid_hz": 770,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cork_pop_6"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_pop_3",
+    "fallback": "mp3",
+    "seconds": 0.187,
+    "frames": 8995,
+    "lufs": -25.53,
+    "peak_db": -8.05,
+    "peak_db_ogg": -7.41,
+    "peak_db_fallback": -8.76,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3156,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -91.9,
+    "centroid_hz": 1247,
+    "source_speech": 0.009,
+    "speech": 0.0,
+    "sources": [
+     "snow_poof_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_pop_4",
+    "fallback": "mp3",
+    "seconds": 0.145,
+    "frames": 6964,
+    "lufs": -25.53,
+    "peak_db": -7.52,
+    "peak_db_ogg": -7.51,
+    "peak_db_fallback": -7.96,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2563,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -77.6,
+    "centroid_hz": 378,
+    "source_speech": 0.049,
+    "speech": 0.0,
+    "sources": [
+     "box_lid_1"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_pop_5",
+    "fallback": "mp3",
+    "seconds": 0.151,
+    "frames": 7254,
+    "lufs": -25.54,
+    "peak_db": -8.72,
+    "peak_db_ogg": -8.61,
+    "peak_db_fallback": -9.16,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2529,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 675,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "snow_pat_8"
+    ]
+   }
+  ]
+ },
+ "reelThud": {
+  "keys": [
+   "reelThud"
+  ],
+  "stem": "xmas/sfx_y_thud",
+  "takes": 5,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -17.05,
+  "level0": 0.26,
+  "jitter": true,
+  "purpose": "A column landing: snow off the roof, a log on the hearth, a mittened fist, a stocking, a box - each over a log-drum body",
+  "old": [
+   "reelThud_1",
+   "reelThud_2",
+   "reelThud_3"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_thud_1",
+    "fallback": "mp3",
+    "seconds": 0.364,
+    "frames": 17479,
+    "lufs": -25.69,
+    "peak_db": -13.01,
+    "peak_db_ogg": -13.07,
+    "peak_db_fallback": -13.52,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4042,
+    "bytes_fallback": 6912,
+    "tail_floor_db": -93.0,
+    "centroid_hz": 402,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "snow_dump_5"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_thud_2",
+    "fallback": "mp3",
+    "seconds": 0.33,
+    "frames": 15829,
+    "lufs": -25.69,
+    "peak_db": -10.71,
+    "peak_db_ogg": -10.92,
+    "peak_db_fallback": -11.11,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4832,
+    "bytes_fallback": 6144,
+    "tail_floor_db": -96.5,
+    "centroid_hz": 156,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "log_drop_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_thud_3",
+    "fallback": "mp3",
+    "seconds": 0.315,
+    "frames": 15143,
+    "lufs": -25.69,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.38,
+    "peak_db_fallback": -6.73,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4176,
+    "bytes_fallback": 6144,
+    "tail_floor_db": -91.3,
+    "centroid_hz": 161,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "mitten_thump_8"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_thud_4",
+    "fallback": "mp3",
+    "seconds": 0.357,
+    "frames": 17124,
+    "lufs": -25.69,
+    "peak_db": -8.31,
+    "peak_db_ogg": -8.23,
+    "peak_db_fallback": -8.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4567,
+    "bytes_fallback": 6528,
+    "tail_floor_db": -81.6,
+    "centroid_hz": 339,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "stocking_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_thud_5",
+    "fallback": "mp3",
+    "seconds": 0.314,
+    "frames": 15088,
+    "lufs": -25.69,
+    "peak_db": -6.93,
+    "peak_db_ogg": -6.85,
+    "peak_db_fallback": -7.27,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4471,
+    "bytes_fallback": 6144,
+    "tail_floor_db": -81.7,
+    "centroid_hz": 211,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "box_drop_4"
+    ]
+   }
+  ]
+ },
+ "line": {
+  "keys": [
+   "line"
+  ],
+  "stem": "xmas/sfx_y_line",
+  "takes": 5,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -17.59,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "The cluster note, always on the root C4 (rate it up a scale): marimba, kalimba or tongue drum with its fifth or octave, a different thing knocked under each take",
+  "old": [
+   "line_1",
+   "line_2",
+   "line_3"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_line_1",
+    "fallback": "mp3",
+    "seconds": 0.566,
+    "frames": 27156,
+    "lufs": -17.59,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.05,
+    "peak_db_fallback": -6.67,
+    "gain_ogg": -0.19,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8799,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -85.9,
+    "centroid_hz": 299,
+    "source_speech": 0.0,
+    "speech": 0.003,
+    "sources": [
+     "wood_block_6",
+     "marimba_note_14"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_line_2",
+    "fallback": "mp3",
+    "seconds": 0.565,
+    "frames": 27139,
+    "lufs": -17.59,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.05,
+    "peak_db_fallback": -6.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8849,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -84.8,
+    "centroid_hz": 392,
+    "source_speech": 0.023,
+    "speech": 0.037,
+    "sources": [
+     "bar_knock_3",
+     "kalimba_note_16",
+     "kalimba_note_18"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_line_3",
+    "fallback": "mp3",
+    "seconds": 0.563,
+    "frames": 27030,
+    "lufs": -17.59,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.38,
+    "peak_db_fallback": -6.71,
+    "gain_ogg": -0.24,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7938,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -82.2,
+    "centroid_hz": 246,
+    "source_speech": 0.0,
+    "speech": 0.001,
+    "sources": [
+     "cork_drop_4",
+     "tongue_note_1",
+     "tongue_note_3"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_line_4",
+    "fallback": "mp3",
+    "seconds": 0.561,
+    "frames": 26945,
+    "lufs": -17.59,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.23,
+    "peak_db_fallback": -6.74,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8991,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -85.7,
+    "centroid_hz": 402,
+    "source_speech": 0.009,
+    "speech": 0.019,
+    "sources": [
+     "mug_set_7",
+     "kalimba_note_13",
+     "marimba_note_11",
+     "marimba_note_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_line_5",
+    "fallback": "mp3",
+    "seconds": 0.557,
+    "frames": 26735,
+    "lufs": -17.59,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.08,
+    "peak_db_fallback": -6.64,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9077,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -90.5,
+    "centroid_hz": 350,
+    "source_speech": 0.002,
+    "speech": 0.009,
+    "sources": [
+     "wood_block_2",
+     "kalimba_note_19",
+     "kalimba_note_2",
+     "tongue_note_2"
+    ]
+   }
+  ]
+ },
+ "giftpop": {
+  "keys": [
+   "giftpop"
+  ],
+  "stem": "xmas/sfx_w_giftpop",
+  "takes": 4,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -15.92,
+  "level0": 0.36,
+  "jitter": true,
+  "purpose": "The present Multi bursting open: the box lid off, wrapping paper torn, a ribbon, a soft pop (unpitched)",
+  "old": [
+   "giftpop"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_giftpop_1",
+    "fallback": "mp3",
+    "seconds": 0.225,
+    "frames": 10799,
+    "lufs": -23.05,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.09,
+    "peak_db_fallback": -6.69,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3062,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -81.0,
+    "centroid_hz": 1144,
+    "source_speech": 0.049,
+    "speech": 0.0,
+    "sources": [
+     "box_lid_1",
+     "gift_rip_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_giftpop_2",
+    "fallback": "mp3",
+    "seconds": 0.226,
+    "frames": 10868,
+    "lufs": -23.06,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.13,
+    "peak_db_fallback": -6.74,
+    "gain_ogg": -0.16,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3629,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -94.3,
+    "centroid_hz": 2465,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "gift_rip_5",
+     "cork_pop_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_giftpop_3",
+    "fallback": "mp3",
+    "seconds": 0.24,
+    "frames": 11528,
+    "lufs": -23.05,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.09,
+    "peak_db_fallback": -6.56,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3687,
+    "bytes_fallback": 4992,
+    "tail_floor_db": -88.1,
+    "centroid_hz": 446,
+    "source_speech": 0.026,
+    "speech": 0.0,
+    "sources": [
+     "box_lid_4",
+     "paper_crumple_3"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_giftpop_4",
+    "fallback": "mp3",
+    "seconds": 0.244,
+    "frames": 11707,
+    "lufs": -23.06,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.3,
+    "peak_db_fallback": -6.78,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3338,
+    "bytes_fallback": 4992,
+    "tail_floor_db": -93.5,
+    "centroid_hz": 698,
+    "source_speech": 0.015,
+    "speech": 0.0,
+    "sources": [
+     "ribbon_2",
+     "box_lid_5"
+    ]
+   }
+  ]
+ },
+ "jinglepop": {
+  "keys": [
+   "jinglepop"
+  ],
+  "stem": "xmas/sfx_w_jinglepop",
+  "takes": 4,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -14.49,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "A multiplier value appearing: a puff of snow and two kalimba notes up (E-G, G-A, D-G, G-C)",
+  "old": [
+   "jinglepop"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_jinglepop_1",
+    "fallback": "mp3",
+    "seconds": 0.445,
+    "frames": 21374,
+    "lufs": -16.5,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.18,
+    "peak_db_fallback": -6.4,
+    "gain_ogg": -0.16,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7193,
+    "bytes_fallback": 8064,
+    "tail_floor_db": -90.2,
+    "centroid_hz": 758,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "snow_poof_1",
+     "kalimba_note_16",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_jinglepop_2",
+    "fallback": "mp3",
+    "seconds": 0.444,
+    "frames": 21318,
+    "lufs": -16.5,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.18,
+    "peak_db_fallback": -6.55,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7424,
+    "bytes_fallback": 8064,
+    "tail_floor_db": -91.9,
+    "centroid_hz": 850,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "snow_pat_8",
+     "kalimba_note_13"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_jinglepop_3",
+    "fallback": "mp3",
+    "seconds": 0.446,
+    "frames": 21425,
+    "lufs": -16.5,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.08,
+    "peak_db_fallback": -6.64,
+    "gain_ogg": -0.19,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8003,
+    "bytes_fallback": 8064,
+    "tail_floor_db": -86.3,
+    "centroid_hz": 687,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "snow_poof_5",
+     "kalimba_note_13",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_jinglepop_4",
+    "fallback": "mp3",
+    "seconds": 0.442,
+    "frames": 21222,
+    "lufs": -16.5,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.17,
+    "peak_db_fallback": -6.54,
+    "gain_ogg": -0.44,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7039,
+    "bytes_fallback": 8064,
+    "tail_floor_db": -84.9,
+    "centroid_hz": 1245,
+    "source_speech": 0.012,
+    "speech": 0.0,
+    "sources": [
+     "snow_brush_5",
+     "kalimba_note_7"
+    ]
+   }
+  ]
+ },
+ "chill": {
+  "keys": [
+   "chill"
+  ],
+  "stem": "xmas/sfx_w_chill",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -19.36,
+  "level0": 0.5,
+  "jitter": true,
+  "purpose": "The Blizzard's cold gust: wind past the door, ice ticking, cold air (unpitched)",
+  "old": [
+   "chill"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_chill_1",
+    "fallback": "mp3",
+    "seconds": 0.602,
+    "frames": 28878,
+    "lufs": -19.36,
+    "peak_db": -8.78,
+    "peak_db_ogg": -8.69,
+    "peak_db_fallback": -9.25,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7811,
+    "bytes_fallback": 10752,
+    "tail_floor_db": -85.5,
+    "centroid_hz": 902,
+    "source_speech": 0.011,
+    "speech": 0.013,
+    "sources": [
+     "wind_gust_5",
+     "ice_crack_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_chill_2",
+    "fallback": "mp3",
+    "seconds": 0.592,
+    "frames": 28422,
+    "lufs": -19.36,
+    "peak_db": -6.74,
+    "peak_db_ogg": -6.77,
+    "peak_db_fallback": -7.36,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7338,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -89.9,
+    "centroid_hz": 1287,
+    "source_speech": 0.019,
+    "speech": 0.028,
+    "sources": [
+     "wind_gust_4",
+     "icicle_snap_1"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_w_chill_3",
+    "fallback": "mp3",
+    "seconds": 0.6,
+    "frames": 28815,
+    "lufs": -19.36,
+    "peak_db": -10.37,
+    "peak_db_ogg": -10.54,
+    "peak_db_fallback": -10.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6269,
+    "bytes_fallback": 10752,
+    "tail_floor_db": -90.8,
+    "centroid_hz": 1256,
+    "source_speech": 0.018,
+    "speech": 0.039,
+    "sources": [
+     "wind_gust_1",
+     "ice_crack_5"
+    ]
+   }
+  ]
+ },
+ "frostland": {
+  "keys": [
+   "frostland"
+  ],
+  "stem": "xmas/sfx_w_frostland",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -19.01,
+  "level0": 0.45,
+  "jitter": true,
+  "purpose": "A Frost Scatter landing: ice cracking, an icicle, a cold puff, a soft thud (unpitched)",
+  "old": [
+   "frostland"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_frostland",
+    "fallback": "wav",
+    "seconds": 0.4,
+    "frames": 19191,
+    "lufs": -19.01,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.2,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": -0.18,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4642,
+    "bytes_fallback": 76808,
+    "tail_floor_db": -77.9,
+    "centroid_hz": 1538,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "ice_crack_5",
+     "icicle_snap_6"
+    ]
+   }
+  ]
+ },
+ "icecrack": {
+  "keys": [
+   "icecrack"
+  ],
+  "stem": "xmas/sfx_n_icecrack",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -25.15,
+  "level0": 0.34,
+  "jitter": true,
+  "purpose": "A frozen square cracking: thin ice splitting (unpitched)",
+  "old": [
+   "icecrack"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_n_icecrack",
+    "fallback": "wav",
+    "seconds": 0.165,
+    "frames": 7903,
+    "lufs": -25.15,
+    "peak_db": -6.74,
+    "peak_db_ogg": -6.16,
+    "peak_db_fallback": -6.74,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2862,
+    "bytes_fallback": 31656,
+    "tail_floor_db": -93.3,
+    "centroid_hz": 4309,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "ice_crack_3"
+    ]
+   }
+  ]
+ },
+ "fsland": {
+  "keys": [
+   "fsland"
+  ],
+  "stem": "xmas/sfx_w_fsland",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -19.69,
+  "level0": 0.5,
+  "jitter": true,
+  "purpose": "A Jolly Scatter landing: heavy snow coming down, a fist on the bar, a low log drum (unpitched)",
+  "old": [
+   "fsland"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_fsland",
+    "fallback": "wav",
+    "seconds": 0.486,
+    "frames": 23333,
+    "lufs": -19.69,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.55,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 5225,
+    "bytes_fallback": 93376,
+    "tail_floor_db": -83.0,
+    "centroid_hz": 339,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "snow_dump_5",
+     "mitten_thump_3"
+    ]
+   }
+  ]
+ },
+ "fsbell": {
+  "keys": [
+   "fsbell",
+   "bell"
+  ],
+  "stem": "xmas/sfx_w_bell",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -17.06,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "The note each Jolly Scatter rings (rated C E G C E) and the count's note: marimba C4 with a kalimba octave, a mallet on a wood block",
+  "old": [
+   "fsbell"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_bell",
+    "fallback": "wav",
+    "seconds": 0.58,
+    "frames": 27819,
+    "lufs": -17.06,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.44,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8748,
+    "bytes_fallback": 111320,
+    "tail_floor_db": -90.4,
+    "centroid_hz": 313,
+    "source_speech": 0.001,
+    "speech": 0.001,
+    "sources": [
+     "wood_block_2",
+     "kalimba_note_7",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "fsfanfare": {
+  "keys": [
+   "fsfanfare"
+  ],
+  "stem": "xmas/sfx_w_fsfanfare",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -16.39,
+  "level0": 0.5,
+  "jitter": false,
+  "purpose": "Three Jolly Scatters: the fire flaring, a marimba run up in open fifths, a rolled C chord, a warm glow",
+  "old": [
+   "fsfanfare"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_fsfanfare",
+    "fallback": "wav",
+    "seconds": 1.765,
+    "frames": 84705,
+    "lufs": -16.39,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.27,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 26981,
+    "bytes_fallback": 338864,
+    "tail_floor_db": -78.1,
+    "centroid_hz": 431,
+    "source_speech": 0.014,
+    "speech": 0.022,
+    "sources": [
+     "fire_whoomp_5",
+     "paper_crumple_4",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7",
+     "marimba_note_11",
+     "marimba_note_19",
+     "marimba_note_2",
+     "marimba_note_7"
+    ]
+   }
+  ]
+ },
+ "fsjingle": {
+  "keys": [
+   "fsjingle"
+  ],
+  "stem": "xmas/sfx_x_jingle",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -21.57,
+  "level0": 0.2,
+  "jitter": true,
+  "purpose": "With the fanfare: a flourish of wrapping paper and a small wooden rattle (unpitched)",
+  "old": [
+   "fsjingle"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_x_jingle",
+    "fallback": "wav",
+    "seconds": 0.27,
+    "frames": 12948,
+    "lufs": -21.57,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.13,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": -0.4,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4852,
+    "bytes_fallback": 51836,
+    "tail_floor_db": -91.6,
+    "centroid_hz": 2205,
+    "source_speech": 0.012,
+    "speech": 0.0,
+    "sources": [
+     "paper_crumple_6",
+     "wood_beads_6"
+    ]
+   }
+  ]
+ },
+ "heartbeat": {
+  "keys": [
+   "heartbeat"
+  ],
+  "stem": "xmas/sfx_w_heartbeat",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -20.8,
+  "level0": 0.7,
+  "jitter": false,
+  "purpose": "The near-miss wait: lub-dub, a mittened fist on the bar over a low drum",
+  "old": [
+   "heartbeat"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_heartbeat",
+    "fallback": "wav",
+    "seconds": 0.599,
+    "frames": 28749,
+    "lufs": -20.8,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.0,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7794,
+    "bytes_fallback": 115040,
+    "tail_floor_db": -83.7,
+    "centroid_hz": 101,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "mitten_thump_3",
+     "mitten_thump_1"
+    ]
+   }
+  ]
+ },
+ "spin": {
+  "keys": [
+   "spin"
+  ],
+  "stem": "xmas/sfx_c_spin",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -20.29,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "Spin: a knock on the bar, a swish of cloth or snow, a low warm marimba note far under it",
+  "old": [
+   "spin"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_c_spin_1",
+    "fallback": "mp3",
+    "seconds": 0.337,
+    "frames": 16195,
+    "lufs": -20.29,
+    "peak_db": -6.71,
+    "peak_db_ogg": -6.47,
+    "peak_db_fallback": -7.14,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4825,
+    "bytes_fallback": 6528,
+    "tail_floor_db": -90.2,
+    "centroid_hz": 378,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_2",
+     "cloth_swish_1",
+     "marimba_note_16"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_spin_2",
+    "fallback": "mp3",
+    "seconds": 0.341,
+    "frames": 16371,
+    "lufs": -20.29,
+    "peak_db": -8.22,
+    "peak_db_ogg": -8.29,
+    "peak_db_fallback": -8.66,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4059,
+    "bytes_fallback": 6528,
+    "tail_floor_db": -91.2,
+    "centroid_hz": 1351,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "bar_knock_8",
+     "snow_brush_4",
+     "marimba_note_15"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_c_spin_3",
+    "fallback": "mp3",
+    "seconds": 0.342,
+    "frames": 16406,
+    "lufs": -20.29,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.24,
+    "peak_db_fallback": -6.62,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4571,
+    "bytes_fallback": 6528,
+    "tail_floor_db": -92.2,
+    "centroid_hz": 271,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "mitten_thump_8",
+     "cloth_swish_4",
+     "marimba_note_16"
+    ]
+   }
+  ]
+ },
+ "skip": {
+  "keys": [
+   "skip"
+  ],
+  "stem": "xmas/sfx_y_skip",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -21.07,
+  "level0": 0.24,
+  "jitter": true,
+  "purpose": "Skip: a quick brush of snow",
+  "old": [
+   "skip_1",
+   "skip_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_skip_1",
+    "fallback": "mp3",
+    "seconds": 0.165,
+    "frames": 7930,
+    "lufs": -21.13,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.39,
+    "peak_db_fallback": -6.72,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2569,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 3152,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "snow_brush_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_skip_2",
+    "fallback": "mp3",
+    "seconds": 0.165,
+    "frames": 7900,
+    "lufs": -21.07,
+    "peak_db": -8.04,
+    "peak_db_ogg": -7.35,
+    "peak_db_fallback": -8.25,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2491,
+    "bytes_fallback": 3456,
+    "tail_floor_db": -93.3,
+    "centroid_hz": 2641,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "snow_brush_6"
+    ]
+   }
+  ]
+ },
+ "uiClick": {
+  "keys": [
+   "uiClick"
+  ],
+  "stem": "sfx_ui_click",
+  "takes": 4,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -27.95,
+  "level0": 0.32,
+  "jitter": true,
+  "purpose": "Any button: a fingertip on a wooden box, a cork, a wooden latch, an abacus bead",
+  "old": [
+   "uiClick_1",
+   "uiClick_2",
+   "uiClick_3"
+  ],
+  "files": [
+   {
+    "stem": "sfx_ui_click_1",
+    "fallback": "wav",
+    "seconds": 0.07,
+    "frames": 3354,
+    "lufs": -28.14,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.24,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1594,
+    "bytes_fallback": 13460,
+    "tail_floor_db": -88.6,
+    "centroid_hz": 617,
+    "source_speech": 0.016,
+    "speech": 0.0,
+    "sources": [
+     "wood_tap_4"
+    ]
+   },
+   {
+    "stem": "sfx_ui_click_2",
+    "fallback": "wav",
+    "seconds": 0.071,
+    "frames": 3392,
+    "lufs": -28.13,
+    "peak_db": -8.6,
+    "peak_db_ogg": -8.44,
+    "peak_db_fallback": -8.6,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1502,
+    "bytes_fallback": 13612,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 437,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cork_drop_4"
+    ]
+   },
+   {
+    "stem": "sfx_ui_click_3",
+    "fallback": "wav",
+    "seconds": 0.071,
+    "frames": 3385,
+    "lufs": -28.14,
+    "peak_db": -9.4,
+    "peak_db_ogg": -9.28,
+    "peak_db_fallback": -9.4,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1463,
+    "bytes_fallback": 13584,
+    "tail_floor_db": -97.8,
+    "centroid_hz": 465,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_2"
+    ]
+   },
+   {
+    "stem": "sfx_ui_click_4",
+    "fallback": "wav",
+    "seconds": 0.069,
+    "frames": 3315,
+    "lufs": -28.13,
+    "peak_db": -7.2,
+    "peak_db_ogg": -7.35,
+    "peak_db_fallback": -7.2,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1627,
+    "bytes_fallback": 13304,
+    "tail_floor_db": -93.6,
+    "centroid_hz": 600,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "abacus_6"
+    ]
+   }
+  ]
+ },
+ "uiHover": {
+  "keys": [
+   "uiHover"
+  ],
+  "stem": "sfx_ui_hover",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -30.56,
+  "level0": 0.14,
+  "jitter": true,
+  "purpose": "Pointer arriving on a button: a faint soft tick",
+  "old": [
+   "uiHover_1",
+   "uiHover_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_ui_hover_1",
+    "fallback": "wav",
+    "seconds": 0.033,
+    "frames": 1598,
+    "lufs": -30.57,
+    "peak_db": -9.04,
+    "peak_db_ogg": -9.07,
+    "peak_db_fallback": -9.04,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 995,
+    "bytes_fallback": 6436,
+    "tail_floor_db": -92.8,
+    "centroid_hz": 384,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "felt_tick_3"
+    ]
+   },
+   {
+    "stem": "sfx_ui_hover_2",
+    "fallback": "wav",
+    "seconds": 0.033,
+    "frames": 1592,
+    "lufs": -30.59,
+    "peak_db": -9.42,
+    "peak_db_ogg": -9.4,
+    "peak_db_fallback": -9.42,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1046,
+    "bytes_fallback": 6412,
+    "tail_floor_db": -90.8,
+    "centroid_hz": 921,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wool_pat_8"
+    ]
+   }
+  ]
+ },
+ "sliderTick": {
+  "keys": [
+   "sliderTick"
+  ],
+  "stem": "sfx_slider_tick",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -27.11,
+  "level0": 0.22,
+  "jitter": true,
+  "purpose": "Volume bar notch: a small wooden tick",
+  "old": [
+   "sliderTick_1",
+   "sliderTick_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_slider_tick_1",
+    "fallback": "wav",
+    "seconds": 0.048,
+    "frames": 2300,
+    "lufs": -27.11,
+    "peak_db": -6.8,
+    "peak_db_ogg": -6.81,
+    "peak_db_fallback": -6.8,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1397,
+    "bytes_fallback": 9244,
+    "tail_floor_db": -90.8,
+    "centroid_hz": 724,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "felt_tick_2"
+    ]
+   },
+   {
+    "stem": "sfx_slider_tick_2",
+    "fallback": "wav",
+    "seconds": 0.047,
+    "frames": 2252,
+    "lufs": -27.13,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.29,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1252,
+    "bytes_fallback": 9052,
+    "tail_floor_db": -91.0,
+    "centroid_hz": 159,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wood_tap_8"
+    ]
+   }
+  ]
+ },
+ "bet": {
+  "keys": [
+   "bet"
+  ],
+  "stem": "xmas/sfx_y_tink",
+  "takes": 4,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -25.35,
+  "level0": 0.26,
+  "jitter": false,
+  "purpose": "Bet + / - and the panel choices: a wooden bead or tap with a short kalimba C5 inside it",
+  "old": [
+   "bet_1",
+   "bet_2",
+   "bet_3"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_tink_1",
+    "fallback": "mp3",
+    "seconds": 0.095,
+    "frames": 4583,
+    "lufs": -25.71,
+    "peak_db": -7.04,
+    "peak_db_ogg": -7.07,
+    "peak_db_fallback": -7.65,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2400,
+    "bytes_fallback": 2304,
+    "tail_floor_db": -93.6,
+    "centroid_hz": 567,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "abacus_2",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_tink_2",
+    "fallback": "mp3",
+    "seconds": 0.096,
+    "frames": 4609,
+    "lufs": -25.71,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.29,
+    "peak_db_fallback": -6.76,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2122,
+    "bytes_fallback": 2688,
+    "tail_floor_db": -93.6,
+    "centroid_hz": 346,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "wood_tap_2",
+     "marimba_note_11"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_tink_3",
+    "fallback": "mp3",
+    "seconds": 0.096,
+    "frames": 4584,
+    "lufs": -25.71,
+    "peak_db": -8.67,
+    "peak_db_ogg": -8.66,
+    "peak_db_fallback": -9.13,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2295,
+    "bytes_fallback": 2304,
+    "tail_floor_db": -93.7,
+    "centroid_hz": 483,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "wood_block_7",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_tink_4",
+    "fallback": "mp3",
+    "seconds": 0.097,
+    "frames": 4656,
+    "lufs": -25.72,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.34,
+    "peak_db_fallback": -6.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2226,
+    "bytes_fallback": 2688,
+    "tail_floor_db": -93.5,
+    "centroid_hz": 505,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "cork_drop_5",
+     "marimba_note_11"
+    ]
+   }
+  ]
+ },
+ "toggle": {
+  "keys": [
+   "toggle"
+  ],
+  "stem": "xmas/sfx_y_toggle",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -22.95,
+  "level0": 0.26,
+  "jitter": false,
+  "purpose": "Rapid on / off: a wooden latch and a tiny kalimba E5",
+  "old": [
+   "toggle_1",
+   "toggle_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_toggle_1",
+    "fallback": "mp3",
+    "seconds": 0.137,
+    "frames": 6572,
+    "lufs": -22.95,
+    "peak_db": -7.22,
+    "peak_db_ogg": -7.28,
+    "peak_db_fallback": -7.75,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2859,
+    "bytes_fallback": 3072,
+    "tail_floor_db": -86.0,
+    "centroid_hz": 322,
+    "source_speech": 0.004,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_6",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_toggle_2",
+    "fallback": "mp3",
+    "seconds": 0.14,
+    "frames": 6699,
+    "lufs": -22.97,
+    "peak_db": -7.47,
+    "peak_db_ogg": -7.34,
+    "peak_db_fallback": -7.97,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 2794,
+    "bytes_fallback": 3072,
+    "tail_floor_db": -92.9,
+    "centroid_hz": 751,
+    "source_speech": 0.025,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_5",
+     "kalimba_note_13"
+    ]
+   }
+  ]
+ },
+ "menuOpen": {
+  "keys": [
+   "menuOpen"
+  ],
+  "stem": "xmas/sfx_y_open",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -21.03,
+  "level0": 0.26,
+  "jitter": false,
+  "purpose": "A panel opening: a wooden click, two kalimba notes up G5 C6",
+  "old": [
+   "menuOpen_1",
+   "menuOpen_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_open_1",
+    "fallback": "mp3",
+    "seconds": 0.173,
+    "frames": 8309,
+    "lufs": -21.47,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.18,
+    "peak_db_fallback": -6.6,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3347,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -91.6,
+    "centroid_hz": 856,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_2",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_open_2",
+    "fallback": "mp3",
+    "seconds": 0.177,
+    "frames": 8481,
+    "lufs": -21.47,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.33,
+    "peak_db_fallback": -6.8,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3787,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -92.9,
+    "centroid_hz": 669,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_1",
+     "kalimba_note_19",
+     "marimba_note_11",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "menuClose": {
+  "keys": [
+   "menuClose"
+  ],
+  "stem": "xmas/sfx_y_close",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -20.88,
+  "level0": 0.24,
+  "jitter": false,
+  "purpose": "A panel closing: a drawer pushed shut, two notes down C6 G5",
+  "old": [
+   "menuClose_1",
+   "menuClose_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_close_1",
+    "fallback": "mp3",
+    "seconds": 0.173,
+    "frames": 8297,
+    "lufs": -21.12,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.1,
+    "peak_db_fallback": -6.54,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3595,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -93.6,
+    "centroid_hz": 828,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "drawer_1",
+     "kalimba_note_13",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_close_2",
+    "fallback": "mp3",
+    "seconds": 0.176,
+    "frames": 8466,
+    "lufs": -21.12,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.14,
+    "peak_db_fallback": -6.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3563,
+    "bytes_fallback": 3840,
+    "tail_floor_db": -92.6,
+    "centroid_hz": 445,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "drawer_3",
+     "kalimba_note_13",
+     "marimba_note_11",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "swishIn": {
+  "keys": [
+   "swishIn"
+  ],
+  "stem": "sfx_swish_in",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -26.12,
+  "level0": 0.3,
+  "jitter": true,
+  "purpose": "Under every menu opening: a scarf through the air, rising",
+  "old": [
+   "swishIn_1",
+   "swishIn_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_swish_in_1",
+    "fallback": "wav",
+    "seconds": 0.246,
+    "frames": 11793,
+    "lufs": -26.14,
+    "peak_db": -9.85,
+    "peak_db_ogg": -10.07,
+    "peak_db_fallback": -9.85,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3623,
+    "bytes_fallback": 47216,
+    "tail_floor_db": -94.4,
+    "centroid_hz": 655,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cloth_swish_1"
+    ]
+   },
+   {
+    "stem": "sfx_swish_in_2",
+    "fallback": "wav",
+    "seconds": 0.472,
+    "frames": 22678,
+    "lufs": -26.12,
+    "peak_db": -14.66,
+    "peak_db_ogg": -15.28,
+    "peak_db_fallback": -14.66,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 5960,
+    "bytes_fallback": 90756,
+    "tail_floor_db": -92.8,
+    "centroid_hz": 794,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cloth_swish_1"
+    ]
+   }
+  ]
+ },
+ "swishOut": {
+  "keys": [
+   "swishOut"
+  ],
+  "stem": "sfx_swish_out",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -25.92,
+  "level0": 0.28,
+  "jitter": true,
+  "purpose": "Under every menu closing: a scarf through the air, falling away",
+  "old": [
+   "swishOut_1",
+   "swishOut_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_swish_out_1",
+    "fallback": "wav",
+    "seconds": 0.472,
+    "frames": 22670,
+    "lufs": -25.93,
+    "peak_db": -12.21,
+    "peak_db_ogg": -12.43,
+    "peak_db_fallback": -12.21,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6062,
+    "bytes_fallback": 90724,
+    "tail_floor_db": -89.8,
+    "centroid_hz": 817,
+    "source_speech": 0.007,
+    "speech": 0.0,
+    "sources": [
+     "cloth_swish_7"
+    ]
+   },
+   {
+    "stem": "sfx_swish_out_2",
+    "fallback": "wav",
+    "seconds": 0.399,
+    "frames": 19136,
+    "lufs": -25.93,
+    "peak_db": -10.24,
+    "peak_db_ogg": -10.22,
+    "peak_db_fallback": -10.24,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4919,
+    "bytes_fallback": 76588,
+    "tail_floor_db": -93.1,
+    "centroid_hz": 825,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "cloth_swish_5"
+    ]
+   }
+  ]
+ },
+ "autoStart": {
+  "keys": [
+   "autoStart"
+  ],
+  "stem": "xmas/sfx_y_auto_on",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -22.67,
+  "level0": 0.26,
+  "jitter": false,
+  "purpose": "Autoplay on: a latch, three kalimba notes up C5 E5 G5",
+  "old": [
+   "autoStart"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_auto_on",
+    "fallback": "mp3",
+    "seconds": 0.216,
+    "frames": 10382,
+    "lufs": -22.67,
+    "peak_db": -8.11,
+    "peak_db_ogg": -8.03,
+    "peak_db_fallback": -8.54,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4265,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -90.6,
+    "centroid_hz": 624,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_2",
+     "kalimba_note_13",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   }
+  ]
+ },
+ "autoStop": {
+  "keys": [
+   "autoStop"
+  ],
+  "stem": "xmas/sfx_y_auto_off",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -23.29,
+  "level0": 0.26,
+  "jitter": false,
+  "purpose": "Autoplay off: a latch, three kalimba notes down G5 E5 C5",
+  "old": [
+   "autoStop"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_auto_off",
+    "fallback": "mp3",
+    "seconds": 0.216,
+    "frames": 10374,
+    "lufs": -23.29,
+    "peak_db": -8.26,
+    "peak_db_ogg": -8.29,
+    "peak_db_fallback": -8.76,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3998,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -94.0,
+    "centroid_hz": 716,
+    "source_speech": 0.025,
+    "speech": 0.0,
+    "sources": [
+     "wood_latch_5",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19"
+    ]
+   }
+  ]
+ },
+ "winText": {
+  "keys": [
+   "winText"
+  ],
+  "stem": "xmas/sfx_y_winpop",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -15.99,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "The win figure popping up: a card flicked, a cork or a ribbon, three quick notes up",
+  "old": [
+   "winText_1",
+   "winText_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_winpop_1",
+    "fallback": "mp3",
+    "seconds": 0.229,
+    "frames": 10976,
+    "lufs": -19.65,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.16,
+    "peak_db_fallback": -6.64,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4263,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -92.8,
+    "centroid_hz": 711,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "card_flick_8",
+     "marimba_note_11",
+     "marimba_note_14",
+     "marimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_winpop_2",
+    "fallback": "mp3",
+    "seconds": 0.226,
+    "frames": 10866,
+    "lufs": -19.65,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.08,
+    "peak_db_fallback": -6.71,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4018,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -89.0,
+    "centroid_hz": 597,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "cork_pop_8",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_winpop_3",
+    "fallback": "mp3",
+    "seconds": 0.226,
+    "frames": 10851,
+    "lufs": -19.65,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.13,
+    "peak_db_fallback": -6.43,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3977,
+    "bytes_fallback": 4608,
+    "tail_floor_db": -93.6,
+    "centroid_hz": 668,
+    "source_speech": 0.002,
+    "speech": 0.0,
+    "sources": [
+     "ribbon_1",
+     "marimba_note_11",
+     "marimba_note_2"
+    ]
+   }
+  ]
+ },
+ "countTick": {
+  "keys": [
+   "countTick"
+  ],
+  "stem": "sfx_count_tick",
+  "takes": 4,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -26.58,
+  "level0": 0.26,
+  "jitter": true,
+  "purpose": "The win figure counting: one small wooden tick",
+  "old": [
+   "countTick_1",
+   "countTick_2",
+   "countTick_3"
+  ],
+  "files": [
+   {
+    "stem": "sfx_count_tick_1",
+    "fallback": "wav",
+    "seconds": 0.046,
+    "frames": 2225,
+    "lufs": -29.53,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.41,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1288,
+    "bytes_fallback": 8944,
+    "tail_floor_db": -93.3,
+    "centroid_hz": 351,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "felt_tick_4"
+    ]
+   },
+   {
+    "stem": "sfx_count_tick_2",
+    "fallback": "wav",
+    "seconds": 0.047,
+    "frames": 2273,
+    "lufs": -29.53,
+    "peak_db": -7.45,
+    "peak_db_ogg": -7.44,
+    "peak_db_fallback": -7.45,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1395,
+    "bytes_fallback": 9136,
+    "tail_floor_db": -82.3,
+    "centroid_hz": 626,
+    "source_speech": 0.016,
+    "speech": 0.0,
+    "sources": [
+     "wood_tap_4"
+    ]
+   },
+   {
+    "stem": "sfx_count_tick_3",
+    "fallback": "wav",
+    "seconds": 0.048,
+    "frames": 2299,
+    "lufs": -29.54,
+    "peak_db": -7.99,
+    "peak_db_ogg": -7.98,
+    "peak_db_fallback": -7.99,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1307,
+    "bytes_fallback": 9240,
+    "tail_floor_db": -91.2,
+    "centroid_hz": 974,
+    "source_speech": 0.042,
+    "speech": 0.0,
+    "sources": [
+     "abacus_1"
+    ]
+   },
+   {
+    "stem": "sfx_count_tick_4",
+    "fallback": "wav",
+    "seconds": 0.048,
+    "frames": 2298,
+    "lufs": -29.53,
+    "peak_db": -10.13,
+    "peak_db_ogg": -9.98,
+    "peak_db_fallback": -10.13,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1231,
+    "bytes_fallback": 9236,
+    "tail_floor_db": -105.9,
+    "centroid_hz": 1379,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "card_flick_8"
+    ]
+   }
+  ]
+ },
+ "countEnd": {
+  "keys": [
+   "countEnd"
+  ],
+  "stem": "sfx_count_end",
+  "takes": 1,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -21.93,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "The figure lands: a cocoa mug set on the bar, C G C rolled on the marimba, a kalimba E",
+  "old": [
+   "countEnd_1"
+  ],
+  "files": [
+   {
+    "stem": "sfx_count_end_1",
+    "fallback": "wav",
+    "seconds": 0.655,
+    "frames": 31437,
+    "lufs": -21.93,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.19,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10492,
+    "bytes_fallback": 125792,
+    "tail_floor_db": -84.8,
+    "centroid_hz": 432,
+    "source_speech": 0.002,
+    "speech": 0.006,
+    "sources": [
+     "mug_set_1",
+     "kalimba_note_7",
+     "marimba_note_19",
+     "marimba_note_2",
+     "marimba_note_7"
+    ]
+   }
+  ]
+ },
+ "multSlam": {
+  "keys": [
+   "multSlam"
+  ],
+  "stem": "sfx_mult_slam",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -19.17,
+  "level0": 0.62,
+  "jitter": true,
+  "purpose": "x<N> slamming onto the figure: a fist, a log or a mug down hard, a low boom",
+  "old": [
+   "multSlam_1",
+   "multSlam_2",
+   "multSlam_3"
+  ],
+  "files": [
+   {
+    "stem": "sfx_mult_slam_1",
+    "fallback": "wav",
+    "seconds": 0.349,
+    "frames": 16760,
+    "lufs": -21.21,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.01,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4261,
+    "bytes_fallback": 67084,
+    "tail_floor_db": -94.7,
+    "centroid_hz": 157,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "mitten_thump_4"
+    ]
+   },
+   {
+    "stem": "sfx_mult_slam_2",
+    "fallback": "wav",
+    "seconds": 0.291,
+    "frames": 13974,
+    "lufs": -21.21,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.12,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 3711,
+    "bytes_fallback": 55940,
+    "tail_floor_db": -92.2,
+    "centroid_hz": 242,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "log_drop_3"
+    ]
+   },
+   {
+    "stem": "sfx_mult_slam_3",
+    "fallback": "wav",
+    "seconds": 0.292,
+    "frames": 14030,
+    "lufs": -21.21,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.25,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": -0.23,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 4287,
+    "bytes_fallback": 56164,
+    "tail_floor_db": -87.1,
+    "centroid_hz": 146,
+    "source_speech": 0.02,
+    "speech": 0.0,
+    "sources": [
+     "mug_set_6"
+    ]
+   }
+  ]
+ },
+ "countWhoosh": {
+  "keys": [
+   "countWhoosh"
+  ],
+  "stem": "sfx_count_whoosh",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -26.61,
+  "level0": 0.4,
+  "jitter": true,
+  "purpose": "The figure climbing after the slam: wind and air swelling to the end (unpitched)",
+  "old": [
+   "countWhoosh_1",
+   "countWhoosh_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_count_whoosh_1",
+    "fallback": "wav",
+    "seconds": 1.266,
+    "frames": 60769,
+    "lufs": -26.6,
+    "peak_db": -14.73,
+    "peak_db_ogg": -14.42,
+    "peak_db_fallback": -14.73,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 14097,
+    "bytes_fallback": 243120,
+    "tail_floor_db": -92.6,
+    "centroid_hz": 1257,
+    "source_speech": 0.018,
+    "speech": 0.003,
+    "sources": [
+     "wind_gust_1"
+    ]
+   },
+   {
+    "stem": "sfx_count_whoosh_2",
+    "fallback": "wav",
+    "seconds": 1.275,
+    "frames": 61212,
+    "lufs": -26.6,
+    "peak_db": -16.17,
+    "peak_db_ogg": -16.05,
+    "peak_db_fallback": -16.17,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 14597,
+    "bytes_fallback": 244892,
+    "tail_floor_db": -91.7,
+    "centroid_hz": 1367,
+    "source_speech": 0.019,
+    "speech": 0.01,
+    "sources": [
+     "wind_gust_4"
+    ]
+   }
+  ]
+ },
+ "floatAway": {
+  "keys": [
+   "floatAway"
+  ],
+  "stem": "sfx_float_away",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -26.16,
+  "level0": 0.36,
+  "jitter": false,
+  "purpose": "The figure floating into the bar: falling air, a scarf, three kalimba notes down",
+  "old": [
+   "floatAway_1",
+   "floatAway_2"
+  ],
+  "files": [
+   {
+    "stem": "sfx_float_away_1",
+    "fallback": "wav",
+    "seconds": 1.549,
+    "frames": 74360,
+    "lufs": -26.17,
+    "peak_db": -14.9,
+    "peak_db_ogg": -15.15,
+    "peak_db_fallback": -14.9,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 17252,
+    "bytes_fallback": 297484,
+    "tail_floor_db": -86.1,
+    "centroid_hz": 1096,
+    "source_speech": 0.003,
+    "speech": 0.001,
+    "sources": [
+     "cloth_swish_1",
+     "kalimba_note_13",
+     "kalimba_note_19"
+    ]
+   },
+   {
+    "stem": "sfx_float_away_2",
+    "fallback": "wav",
+    "seconds": 1.558,
+    "frames": 74787,
+    "lufs": -26.17,
+    "peak_db": -14.21,
+    "peak_db_ogg": -14.38,
+    "peak_db_fallback": -14.21,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 17089,
+    "bytes_fallback": 299192,
+    "tail_floor_db": -88.8,
+    "centroid_hz": 1014,
+    "source_speech": 0.002,
+    "speech": 0.006,
+    "sources": [
+     "cloth_swish_5",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   }
+  ]
+ },
+ "bust": {
+  "keys": [
+   "bust"
+  ],
+  "stem": "xmas/sfx_y_bust",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.63,
+  "level0": 0.22,
+  "jitter": false,
+  "purpose": "Multis with nothing to multiply: two soft notes falling, the last one drooping, something settling",
+  "old": [
+   "bust_1",
+   "bust_2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_bust_1",
+    "fallback": "mp3",
+    "seconds": 0.557,
+    "frames": 26713,
+    "lufs": -16.64,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.13,
+    "peak_db_fallback": -6.72,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8273,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -84.6,
+    "centroid_hz": 382,
+    "source_speech": 0.001,
+    "speech": 0.046,
+    "sources": [
+     "log_shift_3",
+     "kalimba_note_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_bust_2",
+    "fallback": "mp3",
+    "seconds": 0.559,
+    "frames": 26818,
+    "lufs": -16.64,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.07,
+    "peak_db_fallback": -6.71,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8833,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -85.9,
+    "centroid_hz": 352,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "snow_pat_7",
+     "marimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_y_bust_3",
+    "fallback": "mp3",
+    "seconds": 0.558,
+    "frames": 26796,
+    "lufs": -16.64,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.01,
+    "peak_db_fallback": -6.7,
+    "gain_ogg": -0.24,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7800,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -87.3,
+    "centroid_hz": 495,
+    "source_speech": 0.004,
+    "speech": 0.047,
+    "sources": [
+     "paper_crumple_2",
+     "kalimba_note_11",
+     "kalimba_note_16"
+    ]
+   }
+  ]
+ },
+ "alertA": {
+  "keys": [
+   "alertA"
+  ],
+  "stem": "xmas/sfx_y_alert_1",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -15.55,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "Every third Multi / a board of presents: marimba arpeggio C E G C, paper fluttering",
+  "old": [
+   "alertA"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_alert_1",
+    "fallback": "mp3",
+    "seconds": 0.612,
+    "frames": 29362,
+    "lufs": -16.96,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.16,
+    "peak_db_fallback": -6.56,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9435,
+    "bytes_fallback": 10752,
+    "tail_floor_db": -85.2,
+    "centroid_hz": 407,
+    "source_speech": 0.0,
+    "speech": 0.029,
+    "sources": [
+     "paper_crumple_1",
+     "marimba_note_10",
+     "marimba_note_14",
+     "marimba_note_19",
+     "marimba_note_7"
+    ]
+   }
+  ]
+ },
+ "alertB": {
+  "keys": [
+   "alertB"
+  ],
+  "stem": "xmas/sfx_y_alert_2",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -15.99,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "Every sixth Multi / a row of presents: marimba arpeggio D G A D, paper fluttering",
+  "old": [
+   "alertB"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_alert_2",
+    "fallback": "mp3",
+    "seconds": 0.614,
+    "frames": 29466,
+    "lufs": -16.05,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.16,
+    "peak_db_fallback": -6.66,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 12135,
+    "bytes_fallback": 10752,
+    "tail_floor_db": -83.1,
+    "centroid_hz": 511,
+    "source_speech": 0.006,
+    "speech": 0.037,
+    "sources": [
+     "paper_crumple_5",
+     "marimba_note_10",
+     "marimba_note_11",
+     "marimba_note_2"
+    ]
+   }
+  ]
+ },
+ "mediumWin": {
+  "keys": [
+   "mediumWin"
+  ],
+  "stem": "xmas/sfx_y_mark",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -13.94,
+  "level0": 0.28,
+  "jitter": false,
+  "purpose": "Win screen mark: a marimba run up in open fifths, a tremolo roll on C5 G5 dying away, a warm glow, paper confetti",
+  "old": [
+   "mediumWin"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_mark",
+    "fallback": "mp3",
+    "seconds": 2.519,
+    "frames": 120933,
+    "lufs": -16.42,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.05,
+    "peak_db_fallback": -6.65,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 37410,
+    "bytes_fallback": 41088,
+    "tail_floor_db": -70.0,
+    "centroid_hz": 450,
+    "source_speech": 0.052,
+    "speech": 0.006,
+    "sources": [
+     "fire_whoomp_1",
+     "glitter_1",
+     "marimba_note_10",
+     "marimba_note_11",
+     "marimba_note_14",
+     "marimba_note_2",
+     "marimba_note_4",
+     "marimba_note_7"
+    ]
+   }
+  ]
+ },
+ "trophy": {
+  "keys": [
+   "trophy"
+  ],
+  "stem": "xmas/sfx_y_total",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -20.8,
+  "level0": 0.5,
+  "jitter": false,
+  "purpose": "TOTAL WIN: a log on the hearth, the kalimba walking down onto a warm marimba C chord, the fire catching",
+  "old": [
+   "trophy"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_total",
+    "fallback": "mp3",
+    "seconds": 1.891,
+    "frames": 90779,
+    "lufs": -20.8,
+    "peak_db": -6.61,
+    "peak_db_ogg": -6.69,
+    "peak_db_fallback": -7.05,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 24350,
+    "bytes_fallback": 31104,
+    "tail_floor_db": -71.4,
+    "centroid_hz": 262,
+    "source_speech": 0.006,
+    "speech": 0.003,
+    "sources": [
+     "log_drop_3",
+     "fire_whoomp_2",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7",
+     "marimba_note_10",
+     "marimba_note_17",
+     "marimba_note_2",
+     "marimba_note_4"
+    ]
+   }
+  ]
+ },
+ "coinsRain": {
+  "keys": [
+   "coinsRain"
+  ],
+  "stem": "xmas/sfx_y_shower",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.31,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "With TOTAL WIN: wooden beads poured out, paper confetti, kalimba notes sprinkling down",
+  "old": [
+   "coinsRain"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_shower",
+    "fallback": "mp3",
+    "seconds": 1.554,
+    "frames": 74600,
+    "lufs": -20.48,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.43,
+    "peak_db_fallback": -6.16,
+    "gain_ogg": -0.63,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 26281,
+    "bytes_fallback": 25728,
+    "tail_floor_db": -72.0,
+    "centroid_hz": 1107,
+    "source_speech": 0.021,
+    "speech": 0.05,
+    "sources": [
+     "wood_beads_6",
+     "glitter_3",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   }
+  ]
+ },
+ "count": {
+  "keys": [
+   "count"
+  ],
+  "stem": "xmas/sfx_c_count",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -25.27,
+  "level0": 0.55,
+  "jitter": true,
+  "purpose": "The bonus intro counting its spins: an abacus bead clacked along (unpitched)",
+  "old": [
+   "count"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_c_count",
+    "fallback": "wav",
+    "seconds": 0.067,
+    "frames": 3202,
+    "lufs": -25.29,
+    "peak_db": -6.37,
+    "peak_db_ogg": -6.25,
+    "peak_db_fallback": -6.37,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 1767,
+    "bytes_fallback": 12852,
+    "tail_floor_db": -93.5,
+    "centroid_hz": 1321,
+    "source_speech": 0.003,
+    "speech": 0.0,
+    "sources": [
+     "abacus_4"
+    ]
+   }
+  ]
+ },
+ "touch": {
+  "keys": [
+   "touch"
+  ],
+  "stem": "xmas/sfx_n_touch",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.13,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "Mrs. Claus's Touch: a warm sweep up the kalimba and celesta over a scarf's swish, a glow",
+  "old": [
+   "touch"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_n_touch_1",
+    "fallback": "mp3",
+    "seconds": 0.964,
+    "frames": 46266,
+    "lufs": -16.13,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.05,
+    "peak_db_fallback": -6.57,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 14559,
+    "bytes_fallback": 16512,
+    "tail_floor_db": -82.0,
+    "centroid_hz": 860,
+    "source_speech": 0.014,
+    "speech": 0.037,
+    "sources": [
+     "cloth_swish_5",
+     "glitter_4",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_n_touch_2",
+    "fallback": "mp3",
+    "seconds": 0.954,
+    "frames": 45804,
+    "lufs": -16.13,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.17,
+    "peak_db_fallback": -6.6,
+    "gain_ogg": -0.17,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 12870,
+    "bytes_fallback": 16128,
+    "tail_floor_db": -81.1,
+    "centroid_hz": 676,
+    "source_speech": 0.004,
+    "speech": 0.002,
+    "sources": [
+     "cloth_swish_8",
+     "glitter_2",
+     "kalimba_note_11",
+     "kalimba_note_13",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   }
+  ]
+ },
+ "wildLand": {
+  "keys": [
+   "wildLand"
+  ],
+  "stem": "xmas/sfx_wild_land",
+  "takes": 3,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -21.0,
+  "level0": 0.5,
+  "jitter": false,
+  "purpose": "NEW. A Star Wild landing: a mallet on wood, one warm kalimba note (G4 / C5 / E5) with its octave, paper glitter",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_wild_land_1",
+    "fallback": "mp3",
+    "seconds": 0.599,
+    "frames": 28758,
+    "lufs": -21.0,
+    "peak_db": -7.12,
+    "peak_db_ogg": -7.3,
+    "peak_db_fallback": -7.59,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10671,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -87.3,
+    "centroid_hz": 613,
+    "source_speech": 0.014,
+    "speech": 0.009,
+    "sources": [
+     "wood_block_2",
+     "glitter_4",
+     "kalimba_note_2",
+     "marimba_note_14"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_wild_land_2",
+    "fallback": "mp3",
+    "seconds": 0.588,
+    "frames": 28243,
+    "lufs": -21.0,
+    "peak_db": -6.4,
+    "peak_db_ogg": -6.32,
+    "peak_db_fallback": -6.67,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10374,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -84.1,
+    "centroid_hz": 606,
+    "source_speech": 0.052,
+    "speech": 0.009,
+    "sources": [
+     "wood_block_5",
+     "glitter_1",
+     "kalimba_note_13",
+     "marimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_wild_land_3",
+    "fallback": "mp3",
+    "seconds": 0.586,
+    "frames": 28106,
+    "lufs": -21.0,
+    "peak_db": -7.71,
+    "peak_db_ogg": -7.76,
+    "peak_db_fallback": -8.13,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8114,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -81.2,
+    "centroid_hz": 750,
+    "source_speech": 0.011,
+    "speech": 0.006,
+    "sources": [
+     "wood_block_3",
+     "glitter_6",
+     "kalimba_note_19",
+     "marimba_note_2"
+    ]
+   }
+  ]
+ },
+ "wildWin": {
+  "keys": [
+   "wildWin"
+  ],
+  "stem": "xmas/sfx_wild_win",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -21.0,
+  "level0": 0.5,
+  "jitter": false,
+  "purpose": "NEW. A Star Wild joining a win: notes up to C6 (G5 C6, or C5 G5 C6), a celesta shimmer, paper glitter",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_wild_win_1",
+    "fallback": "mp3",
+    "seconds": 0.571,
+    "frames": 27396,
+    "lufs": -21.0,
+    "peak_db": -6.86,
+    "peak_db_ogg": -6.78,
+    "peak_db_fallback": -6.8,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 12071,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -84.6,
+    "centroid_hz": 1060,
+    "source_speech": 0.021,
+    "speech": 0.028,
+    "sources": [
+     "glitter_3",
+     "kalimba_note_19",
+     "marimba_note_4"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_wild_win_2",
+    "fallback": "mp3",
+    "seconds": 0.557,
+    "frames": 26731,
+    "lufs": -21.0,
+    "peak_db": -9.32,
+    "peak_db_ogg": -9.29,
+    "peak_db_fallback": -9.55,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8668,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -84.8,
+    "centroid_hz": 945,
+    "source_speech": 0.011,
+    "speech": 0.033,
+    "sources": [
+     "glitter_6",
+     "kalimba_note_19",
+     "marimba_note_11",
+     "tongue_note_12"
+    ]
+   }
+  ]
+ },
+ "lightUp_1": {
+  "keys": [
+   "lightUp_1"
+  ],
+  "stem": "xmas/sfx_light_up_1",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -23.0,
+  "level0": 0.42,
+  "jitter": false,
+  "purpose": "NEW. The frame lights, step 1: a Bakelite switch and marimba E4",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_light_up_1",
+    "fallback": "mp3",
+    "seconds": 0.534,
+    "frames": 25617,
+    "lufs": -23.0,
+    "peak_db": -9.12,
+    "peak_db_ogg": -9.05,
+    "peak_db_fallback": -9.24,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8624,
+    "bytes_fallback": 9600,
+    "tail_floor_db": -89.4,
+    "centroid_hz": 438,
+    "source_speech": 0.0,
+    "speech": 0.009,
+    "sources": [
+     "switch_click_7",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "lightUp_2": {
+  "keys": [
+   "lightUp_2"
+  ],
+  "stem": "xmas/sfx_light_up_2",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -22.5,
+  "level0": 0.44,
+  "jitter": false,
+  "purpose": "NEW. The frame lights, step 2: a Bakelite switch and marimba G4",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_light_up_2",
+    "fallback": "mp3",
+    "seconds": 0.579,
+    "frames": 27779,
+    "lufs": -22.5,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.6,
+    "peak_db_fallback": -6.62,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9441,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -88.7,
+    "centroid_hz": 531,
+    "source_speech": 0.002,
+    "speech": 0.016,
+    "sources": [
+     "switch_click_2",
+     "kalimba_note_16",
+     "marimba_note_2"
+    ]
+   }
+  ]
+ },
+ "lightUp_3": {
+  "keys": [
+   "lightUp_3"
+  ],
+  "stem": "xmas/sfx_light_up_3",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -22.0,
+  "level0": 0.46,
+  "jitter": false,
+  "purpose": "NEW. The frame lights, step 3: a Bakelite switch and marimba A4",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_light_up_3",
+    "fallback": "mp3",
+    "seconds": 0.627,
+    "frames": 30119,
+    "lufs": -22.0,
+    "peak_db": -8.01,
+    "peak_db_ogg": -8.15,
+    "peak_db_fallback": -8.34,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10210,
+    "bytes_fallback": 11136,
+    "tail_floor_db": -80.1,
+    "centroid_hz": 717,
+    "source_speech": 0.002,
+    "speech": 0.007,
+    "sources": [
+     "switch_click_6",
+     "kalimba_note_19",
+     "marimba_note_11"
+    ]
+   }
+  ]
+ },
+ "lightUp_4": {
+  "keys": [
+   "lightUp_4"
+  ],
+  "stem": "xmas/sfx_light_up_4",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -21.0,
+  "level0": 0.5,
+  "jitter": false,
+  "purpose": "NEW. The frame lights, step 4: a Bakelite switch and marimba C5 over a full C chord",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_light_up_4",
+    "fallback": "mp3",
+    "seconds": 0.91,
+    "frames": 43703,
+    "lufs": -21.0,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.51,
+    "peak_db_fallback": -6.54,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 14104,
+    "bytes_fallback": 15360,
+    "tail_floor_db": -78.4,
+    "centroid_hz": 625,
+    "source_speech": 0.002,
+    "speech": 0.001,
+    "sources": [
+     "switch_click_1",
+     "kalimba_note_19",
+     "marimba_note_1",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "lightsOut": {
+  "keys": [
+   "lightsOut"
+  ],
+  "stem": "xmas/sfx_lights_out",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -24.0,
+  "level0": 0.36,
+  "jitter": false,
+  "purpose": "NEW. The lights settling back: a soft switch, three notes stepping down and away C5 A4 G4",
+  "old": [],
+  "files": [
+   {
+    "stem": "xmas/sfx_lights_out_1",
+    "fallback": "mp3",
+    "seconds": 0.553,
+    "frames": 26549,
+    "lufs": -24.01,
+    "peak_db": -7.47,
+    "peak_db_ogg": -7.58,
+    "peak_db_fallback": -8.01,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9249,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -90.4,
+    "centroid_hz": 562,
+    "source_speech": 0.003,
+    "speech": 0.04,
+    "sources": [
+     "switch_click_3",
+     "kalimba_note_13",
+     "kalimba_note_19",
+     "marimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_lights_out_2",
+    "fallback": "mp3",
+    "seconds": 0.549,
+    "frames": 26369,
+    "lufs": -24.0,
+    "peak_db": -11.62,
+    "peak_db_ogg": -11.45,
+    "peak_db_fallback": -12.17,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9059,
+    "bytes_fallback": 9600,
+    "tail_floor_db": -87.6,
+    "centroid_hz": 582,
+    "source_speech": 0.001,
+    "speech": 0.007,
+    "sources": [
+     "switch_click_4",
+     "marimba_note_11",
+     "marimba_note_14",
+     "marimba_note_7"
+    ]
+   }
+  ]
+ },
+ "hohoho": {
+  "keys": [
+   "hohoho"
+  ],
+  "stem": "xmas/sfx_w_hohoho",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -21.0,
+  "level0": 0.6,
+  "jitter": false,
+  "purpose": "In place of Santa's voice: a fist settling on the bar, three low marimba notes down G3 E3 C3, the fire",
+  "old": [
+   "hohoho"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_hohoho",
+    "fallback": "wav",
+    "seconds": 1.657,
+    "frames": 79517,
+    "lufs": -21.0,
+    "peak_db": -8.29,
+    "peak_db_ogg": -8.37,
+    "peak_db_fallback": -8.29,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 22432,
+    "bytes_fallback": 318112,
+    "tail_floor_db": -77.1,
+    "centroid_hz": 191,
+    "source_speech": 0.014,
+    "speech": 0.002,
+    "sources": [
+     "mitten_thump_5",
+     "fire_crackle_1",
+     "marimba_note_16",
+     "marimba_note_17",
+     "marimba_note_18"
+    ]
+   }
+  ]
+ },
+ "merry": {
+  "keys": [
+   "merry"
+  ],
+  "stem": "xmas/sfx_w_merry",
+  "takes": 1,
+  "single": true,
+  "loop": false,
+  "fallback": "wav",
+  "target_lufs": -21.0,
+  "level0": 0.45,
+  "jitter": false,
+  "purpose": "In place of his \"Merry Christmas\": four warm notes up, a C chord glowing, the fire",
+  "old": [
+   "merry"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_w_merry",
+    "fallback": "wav",
+    "seconds": 1.854,
+    "frames": 88970,
+    "lufs": -21.0,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.17,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 25517,
+    "bytes_fallback": 355924,
+    "tail_floor_db": -73.1,
+    "centroid_hz": 516,
+    "source_speech": 0.017,
+    "speech": 0.015,
+    "sources": [
+     "fire_crackle_3",
+     "kalimba_note_14",
+     "marimba_note_11",
+     "marimba_note_14",
+     "marimba_note_2",
+     "marimba_note_4"
+    ]
+   }
+  ]
+ },
+ "reels": {
+  "keys": [
+   "reels"
+  ],
+  "stem": "sfx_reels",
+  "takes": 1,
+  "single": true,
+  "loop": true,
+  "fallback": "wav",
+  "target_lufs": -32.36,
+  "level0": 0.3,
+  "jitter": false,
+  "purpose": "Loop under the falling reels: a wooden sled sliding over packed snow, a low rumble (seamless 2.0 s)",
+  "old": [
+   "reels"
+  ],
+  "files": [
+   {
+    "stem": "sfx_reels",
+    "fallback": "wav",
+    "seconds": 2.0,
+    "frames": 96000,
+    "lufs": -32.34,
+    "peak_db": -17.34,
+    "peak_db_ogg": -17.26,
+    "peak_db_fallback": -17.34,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 20118,
+    "bytes_fallback": 384044,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 1193,
+    "source_speech": 0.019,
+    "speech": 0.043,
+    "sources": [
+     "sled_2"
+    ]
+   }
+  ]
+ },
+ "moneyTick": {
+  "keys": [
+   "moneyTick"
+  ],
+  "stem": "sfx_money_tick",
+  "takes": 1,
+  "single": true,
+  "loop": true,
+  "fallback": "wav",
+  "target_lufs": -20.95,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "Counter ticker loop: thirty small wooden ticks, a deeper one every tenth (seamless 2.7 s)",
+  "old": [
+   "moneyTick"
+  ],
+  "files": [
+   {
+    "stem": "sfx_money_tick",
+    "fallback": "wav",
+    "seconds": 2.7,
+    "frames": 129600,
+    "lufs": -25.45,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.23,
+    "peak_db_fallback": -6.3,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 47287,
+    "bytes_fallback": 518444,
+    "tail_floor_db": -94.2,
+    "centroid_hz": 631,
+    "source_speech": 0.042,
+    "speech": 0.031,
+    "sources": [
+     "abacus_6",
+     "abacus_1",
+     "abacus_4",
+     "wood_tap_4",
+     "wood_tap_8",
+     "wood_tap_6",
+     "felt_tick_4",
+     "felt_tick_3"
+    ]
+   }
+  ]
+ },
+ "coins": {
+  "keys": [
+   "coins"
+  ],
+  "stem": "xmas/sfx_y_coins",
+  "takes": 1,
+  "single": true,
+  "loop": true,
+  "fallback": "wav",
+  "target_lufs": -21.55,
+  "level0": 0.2,
+  "jitter": false,
+  "purpose": "Bonus tally loop: wooden beads tumbling (seamless 1.6 s)",
+  "old": [
+   "coins"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_y_coins",
+    "fallback": "wav",
+    "seconds": 1.6,
+    "frames": 76800,
+    "lufs": -21.51,
+    "peak_db": -6.43,
+    "peak_db_ogg": -6.31,
+    "peak_db_fallback": -6.43,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 26819,
+    "bytes_fallback": 307244,
+    "tail_floor_db": -140.0,
+    "centroid_hz": 1052,
+    "source_speech": 0.042,
+    "speech": 0.021,
+    "sources": [
+     "abacus_6",
+     "abacus_1",
+     "abacus_4",
+     "abacus_2",
+     "cork_drop_5",
+     "cork_drop_2",
+     "wood_block_6",
+     "wood_block_3",
+     "wood_beads_2"
+    ]
+   }
+  ]
+ },
+ "sym_H2": {
+  "keys": [
+   "sym_H2"
+  ],
+  "stem": "xmas/sfx_sym_h2",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.43,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "Snowman: a boot in crunchy snow and a pat of packed snow, two low round notes C4 E4",
+  "old": [
+   "sym_H2"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_h2_1",
+    "fallback": "mp3",
+    "seconds": 0.714,
+    "frames": 34294,
+    "lufs": -16.43,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.02,
+    "peak_db_fallback": -6.69,
+    "gain_ogg": -0.33,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9473,
+    "bytes_fallback": 12288,
+    "tail_floor_db": -81.8,
+    "centroid_hz": 467,
+    "source_speech": 0.002,
+    "speech": 0.007,
+    "sources": [
+     "snow_crunch_1",
+     "snow_pat_4",
+     "marimba_note_11",
+     "marimba_note_14"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_h2_2",
+    "fallback": "mp3",
+    "seconds": 0.717,
+    "frames": 34426,
+    "lufs": -16.43,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.1,
+    "peak_db_fallback": -6.42,
+    "gain_ogg": -0.25,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10375,
+    "bytes_fallback": 12288,
+    "tail_floor_db": -82.7,
+    "centroid_hz": 493,
+    "source_speech": 0.023,
+    "speech": 0.03,
+    "sources": [
+     "snow_crunch_2",
+     "snow_pat_8",
+     "kalimba_note_18",
+     "tongue_note_2"
+    ]
+   }
+  ]
+ },
+ "sym_H3": {
+  "keys": [
+   "sym_H3"
+  ],
+  "stem": "xmas/sfx_sym_h3",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -17.33,
+  "level0": 0.38,
+  "jitter": false,
+  "purpose": "Christmas Tree: a hand brushed through its branches, a kalimba run E5 G5 C6",
+  "old": [
+   "sym_H3"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_h3_1",
+    "fallback": "mp3",
+    "seconds": 0.653,
+    "frames": 31339,
+    "lufs": -17.33,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.01,
+    "peak_db_fallback": -6.5,
+    "gain_ogg": -0.18,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10344,
+    "bytes_fallback": 11520,
+    "tail_floor_db": -72.0,
+    "centroid_hz": 1315,
+    "source_speech": 0.012,
+    "speech": 0.017,
+    "sources": [
+     "pine_brush_4",
+     "kalimba_note_16",
+     "kalimba_note_19",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_h3_2",
+    "fallback": "mp3",
+    "seconds": 0.651,
+    "frames": 31261,
+    "lufs": -17.33,
+    "peak_db": -6.67,
+    "peak_db_ogg": -6.6,
+    "peak_db_fallback": -7.0,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10149,
+    "bytes_fallback": 11520,
+    "tail_floor_db": -72.7,
+    "centroid_hz": 1627,
+    "source_speech": 0.002,
+    "speech": 0.013,
+    "sources": [
+     "pine_brush_5",
+     "kalimba_note_19",
+     "kalimba_note_7",
+     "marimba_note_14"
+    ]
+   }
+  ]
+ },
+ "sym_H4": {
+  "keys": [
+   "sym_H4"
+  ],
+  "stem": "xmas/sfx_sym_h4",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -19.47,
+  "level0": 0.36,
+  "jitter": false,
+  "purpose": "Reindeer: two soft hoof steps on packed snow, two bouncing notes G4 C5",
+  "old": [
+   "sym_H4"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_h4_1",
+    "fallback": "mp3",
+    "seconds": 0.567,
+    "frames": 27192,
+    "lufs": -19.47,
+    "peak_db": -6.7,
+    "peak_db_ogg": -7.21,
+    "peak_db_fallback": -7.09,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8756,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -80.5,
+    "centroid_hz": 459,
+    "source_speech": 0.008,
+    "speech": 0.021,
+    "sources": [
+     "hoof_4",
+     "marimba_note_14",
+     "marimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_h4_2",
+    "fallback": "mp3",
+    "seconds": 0.555,
+    "frames": 26652,
+    "lufs": -19.47,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.05,
+    "peak_db_fallback": -6.71,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8001,
+    "bytes_fallback": 9984,
+    "tail_floor_db": -80.4,
+    "centroid_hz": 464,
+    "source_speech": 0.024,
+    "speech": 0.026,
+    "sources": [
+     "hoof_6",
+     "kalimba_note_19",
+     "kalimba_note_20",
+     "marimba_note_18"
+    ]
+   }
+  ]
+ },
+ "sym_H6": {
+  "keys": [
+   "sym_H6"
+  ],
+  "stem": "xmas/sfx_sym_h6",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.76,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "Gingerbread Man: a crisp cookie snapped, two playful notes A4 C5 (or a skip up A3 C5 A5)",
+  "old": [
+   "sym_H6"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_h6_1",
+    "fallback": "mp3",
+    "seconds": 0.604,
+    "frames": 28997,
+    "lufs": -20.86,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.33,
+    "peak_db_fallback": -6.79,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 9686,
+    "bytes_fallback": 10752,
+    "tail_floor_db": -79.3,
+    "centroid_hz": 646,
+    "source_speech": 0.001,
+    "speech": 0.016,
+    "sources": [
+     "gingerbread_2",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_h6_2",
+    "fallback": "mp3",
+    "seconds": 0.596,
+    "frames": 28595,
+    "lufs": -20.86,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.36,
+    "peak_db_fallback": -6.57,
+    "gain_ogg": -0.22,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 10585,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -78.5,
+    "centroid_hz": 1008,
+    "source_speech": 0.012,
+    "speech": 0.018,
+    "sources": [
+     "gingerbread_5",
+     "kalimba_note_19",
+     "marimba_note_11",
+     "tongue_note_6"
+    ]
+   }
+  ]
+ },
+ "sym_H7": {
+  "keys": [
+   "sym_H7"
+  ],
+  "stem": "xmas/sfx_sym_h7",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.61,
+  "level0": 0.4,
+  "jitter": false,
+  "purpose": "Stuffed Stocking: the stocking and its wooden toys dropped, two soft notes D G (marimba D4 G4 / tongue drum D3 G3)",
+  "old": [
+   "sym_H7"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_h7_1",
+    "fallback": "mp3",
+    "seconds": 0.591,
+    "frames": 28380,
+    "lufs": -17.84,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.2,
+    "peak_db_fallback": -6.78,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 8405,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -89.1,
+    "centroid_hz": 406,
+    "source_speech": 0.0,
+    "speech": 0.025,
+    "sources": [
+     "stocking_4",
+     "marimba_note_14",
+     "marimba_note_19"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_h7_2",
+    "fallback": "mp3",
+    "seconds": 0.586,
+    "frames": 28126,
+    "lufs": -17.84,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.16,
+    "peak_db_fallback": -6.69,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7482,
+    "bytes_fallback": 10368,
+    "tail_floor_db": -85.9,
+    "centroid_hz": 324,
+    "source_speech": 0.011,
+    "speech": 0.02,
+    "sources": [
+     "stocking_3",
+     "tongue_note_4"
+    ]
+   }
+  ]
+ },
+ "sym_L6": {
+  "keys": [
+   "sym_L6"
+  ],
+  "stem": "xmas/sfx_sym_l6",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.75,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "Ace: a cocoa mug set on the bar, one note D (kalimba D5 / tongue drum D4)",
+  "old": [
+   "sym_L6"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_l6_1",
+    "fallback": "mp3",
+    "seconds": 0.42,
+    "frames": 20173,
+    "lufs": -17.01,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.31,
+    "peak_db_fallback": -6.71,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6942,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -87.3,
+    "centroid_hz": 568,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "mug_set_2",
+     "kalimba_note_16"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_l6_2",
+    "fallback": "mp3",
+    "seconds": 0.421,
+    "frames": 20219,
+    "lufs": -17.01,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.25,
+    "peak_db_fallback": -6.66,
+    "gain_ogg": -0.18,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6045,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -90.9,
+    "centroid_hz": 322,
+    "source_speech": 0.009,
+    "speech": 0.0,
+    "sources": [
+     "mug_set_7",
+     "tongue_note_2"
+    ]
+   }
+  ]
+ },
+ "sym_L7": {
+  "keys": [
+   "sym_L7"
+  ],
+  "stem": "xmas/sfx_sym_l7",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.6,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "King: a cork pulled, one note C (kalimba C5 / tongue drum C4)",
+  "old": [
+   "sym_L7"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_l7_1",
+    "fallback": "mp3",
+    "seconds": 0.423,
+    "frames": 20308,
+    "lufs": -17.28,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.28,
+    "peak_db_fallback": -6.65,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 7043,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -93.1,
+    "centroid_hz": 536,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "cork_pop_6",
+     "kalimba_note_16"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_l7_2",
+    "fallback": "mp3",
+    "seconds": 0.419,
+    "frames": 20115,
+    "lufs": -17.28,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.24,
+    "peak_db_fallback": -6.89,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6086,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -91.5,
+    "centroid_hz": 299,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "cork_pop_4",
+     "tongue_note_2"
+    ]
+   }
+  ]
+ },
+ "sym_L8": {
+  "keys": [
+   "sym_L8"
+  ],
+  "stem": "xmas/sfx_sym_l8",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.96,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "Queen: two wool mittens patted together, one note A (kalimba A4 / tongue drum A3)",
+  "old": [
+   "sym_L8"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_l8_1",
+    "fallback": "mp3",
+    "seconds": 0.416,
+    "frames": 19989,
+    "lufs": -19.64,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.06,
+    "peak_db_fallback": -6.7,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6524,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -84.8,
+    "centroid_hz": 485,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "wool_pat_3",
+     "kalimba_note_7"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_l8_2",
+    "fallback": "mp3",
+    "seconds": 0.419,
+    "frames": 20110,
+    "lufs": -19.63,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.12,
+    "peak_db_fallback": -6.66,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 5873,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -91.9,
+    "centroid_hz": 310,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "wool_pat_7",
+     "tongue_note_6"
+    ]
+   }
+  ]
+ },
+ "sym_L9": {
+  "keys": [
+   "sym_L9"
+  ],
+  "stem": "xmas/sfx_sym_l9",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.64,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "Jack: a playing card snapped down on the bar, one note G (kalimba G4 / tongue drum G3)",
+  "old": [
+   "sym_L9"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_l9_1",
+    "fallback": "mp3",
+    "seconds": 0.422,
+    "frames": 20266,
+    "lufs": -21.3,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.27,
+    "peak_db_fallback": -6.68,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6715,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -90.9,
+    "centroid_hz": 610,
+    "source_speech": 0.001,
+    "speech": 0.0,
+    "sources": [
+     "card_flick_3",
+     "kalimba_note_2"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_l9_2",
+    "fallback": "mp3",
+    "seconds": 0.419,
+    "frames": 20131,
+    "lufs": -21.3,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.31,
+    "peak_db_fallback": -6.42,
+    "gain_ogg": -0.16,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 5668,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -81.4,
+    "centroid_hz": 443,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "card_flick_8",
+     "tongue_note_1"
+    ]
+   }
+  ]
+ },
+ "sym_L10": {
+  "keys": [
+   "sym_L10"
+  ],
+  "stem": "xmas/sfx_sym_l10",
+  "takes": 2,
+  "single": false,
+  "loop": false,
+  "fallback": "mp3",
+  "target_lufs": -16.75,
+  "level0": 0.34,
+  "jitter": false,
+  "purpose": "Ten: a knuckle on the bar top, one note E (kalimba E4 / tongue drum E3)",
+  "old": [
+   "sym_L10"
+  ],
+  "files": [
+   {
+    "stem": "xmas/sfx_sym_l10_1",
+    "fallback": "mp3",
+    "seconds": 0.421,
+    "frames": 20211,
+    "lufs": -16.75,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.1,
+    "peak_db_fallback": -6.58,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 6862,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -92.2,
+    "centroid_hz": 336,
+    "source_speech": 0.038,
+    "speech": 0.0,
+    "sources": [
+     "bar_knock_2",
+     "kalimba_note_17"
+    ]
+   },
+   {
+    "stem": "xmas/sfx_sym_l10_2",
+    "fallback": "mp3",
+    "seconds": 0.42,
+    "frames": 20181,
+    "lufs": -16.75,
+    "peak_db": -6.3,
+    "peak_db_ogg": -6.21,
+    "peak_db_fallback": -6.73,
+    "gain_ogg": 0.0,
+    "gain_fallback": 0.0,
+    "bytes_ogg": 5570,
+    "bytes_fallback": 7680,
+    "tail_floor_db": -84.7,
+    "centroid_hz": 173,
+    "source_speech": 0.0,
+    "speech": 0.0,
+    "sources": [
+     "bar_knock_3",
+     "tongue_note_2"
+    ]
+   }
+  ]
+ }
+}

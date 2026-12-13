@@ -1,6 +1,6 @@
 /* Game rules, paytable and UI guide — the content behind the (i) button.
  *
- * Every number here mirrors math-sdk/games/smukiez_tag_run/game_config.py; the reviewer
+ * Every number here mirrors math-sdk/games/mrandmrs_claus/game_config.py (math v18; the source is in mathsrc/); the reviewer
  * checks wins against this page, so it must never drift from the paytable the books were
  * generated with. Pays are multiples of the TOTAL bet, per cluster, stepped by cluster size.
  *
@@ -28,7 +28,7 @@ const RULES = (() => {
   // (owner, 2026-11-06: "remove the snowball ornament and icicle from the game") - L1 Snowball, L3 Ornament and H5 Icicle
   // are gone from the reels and the paytable
   const NAMES = {
-    M: "Present Multi", BS: "Jolly Scatter", ES: "Frost Scatter",
+    M: "Present Multi", BS: "Jolly Scatter", ES: "Frost Scatter", W: "Star Wild",
     H2: "Snowman", H3: "Christmas Tree", H4: "Reindeer",
     H6: "Gingerbread Man", H7: "Stuffed Stocking",
     L6: "Ace", L7: "King", L8: "Queen", L9: "Jack", L10: "Ten",
@@ -36,6 +36,10 @@ const RULES = (() => {
   const ORDER = ["H2", "H3", "H4", "H6", "H7", "L6", "L7", "L8", "L9", "L10"];
   const RTP = "96.70%", MAX_WIN = 10000;
   const MULTI_MIN = 1.25, MULTI_MAX = 1000;
+  // (v18, 2026-12-12) Light Up: the Cluster Drop values of each step of a spin's run of wins (step 4 = the fourth win and
+  // every one after) - verbatim from game_config.py. The page's garland names the top value of a step as it lights.
+  const LIGHTUP = { 1: [1.25, 1.5, 2], 2: [2, 3, 4], 3: [3, 5, 8], 4: [5, 10, 20] };
+  const TOUCH_ODDS = 60;   // Mrs. Claus's Touch: about 1 base spin in this many (weighted by the published tables)
 
   // Restricted phrase -> replacement, from Stake's jurisdiction-requirements table. Longer
   // phrases first so "buy bonus" is swapped before "buy" gets a chance at it.
@@ -117,8 +121,9 @@ const RULES = (() => {
   <h4>${t("The features in short")}</h4>
   <table class="guide icons">
     <tr><td><img class="ptile" src="assets/flat/M.webp" alt="" draggable="false"></td><td><b>${t("Present Multi")}</b> - ${t("bursts open after the wins are paid and leaves its multiplier on its own square and the 4 around it. Any win that lands on those squares is multiplied by them.")}</td></tr>
-    <tr><td><div class="ptile droptile"><span>x1.25</span></div></td><td><b>${t("Cluster Drops")}</b> - ${t("every symbol of a winning cluster turns into a multiplier on its square (x1.25, x1.5 or x2) once the cluster is paid, ready for the symbols that fall onto it.")}</td></tr>
-    <tr><td><img class="ptile" src="assets/flat/BS.webp" alt="" draggable="false"></td><td><b>${t("Jolly Scatter")}</b> - ${t("3 anywhere start Snowed In (10 free spins); 4 or more start Christmas Morning (12 free spins). In free spins every multiplier stays on the board until the bonus ends, and 3 or more Jolly Scatters add more spins.")}</td></tr>
+    <tr><td><div class="ptile droptile"><span>x1.25</span></div></td><td><b>${t("Cluster Drops and Light Up")}</b> - ${t(`every symbol of a winning cluster turns into a multiplier on its square once the cluster is paid, ready for the symbols that fall onto it: ${x(LIGHTUP[1][0])} to ${x(LIGHTUP[1][2])} on a spin's first win, growing with every win in a row up to ${x(LIGHTUP[4][2])}.`)}</td></tr>
+    <tr><td><img class="ptile" src="assets/flat/W.webp" alt="" draggable="false"></td><td><b>${t("Star Wild")}</b> - ${t("counts as any paying symbol, so it joins clusters together. One Star Wild can be part of two different clusters at once.")}</td></tr>
+    <tr><td><img class="ptile" src="assets/flat/BS.webp" alt="" draggable="false"></td><td><b>${t("Jolly Scatter")}</b> - ${t("3 anywhere start Snowed In (10 free spins); 4 start Christmas Morning with 12 free spins, 5 or more with 15. In free spins every multiplier stays on the board until the bonus ends, and 3 or more Jolly Scatters add more spins.")}</td></tr>
     <tr><td><img class="ptile" src="assets/flat/ES.webp" alt="" draggable="false"></td><td><b>${t("Frost Scatter")}</b> - ${t("2 anywhere start The Blizzard (17 free spins), where every present is worth x20 or more and the squares it bursts onto freeze and grow. One with a Jolly Scatter win turns that bonus into The Blizzard.")}</td></tr>  
     <tr><td><img class="ptile" src="assets/xmas/ui/card_gold.webp" alt="" draggable="false"></td><td><b>${t("Bonus buys")}</b> - ${t("the BONUS button opens the shop: Snowed In, Christmas Morning, The Blizzard or the Christmas Miracle, straight away.")}</td></tr>
   </table>
@@ -129,7 +134,7 @@ const RULES = (() => {
   <p class="fine">${t("Every bonus keeps every multiplier on the board until it ends, and 3 / 4 / 5 Jolly Scatters on a free spin add 5 / 7 / 10 spins. The presents in a bonus come from the reels. The Christmas Miracle is not a bonus: it is one spin on a board that is all x150 from the start.")}</p>
   <div class="bonusrows">
     <div class="brow"><img class="bart" src="assets/bonus/banner_bonus.webp" alt="" draggable="false"><div><b>${t("Snowed In")}</b><p>${t("3 Jolly Scatters: 10 free spins in the snowy bar. Every value on the board stays there for the whole bonus, building up spin after spin.")}</p></div></div>
-    <div class="brow"><img class="bart" src="assets/bonus/banner_christmas.webp" alt="" draggable="false"><div><b>${t("Christmas Morning")}</b><p>${t("4 or more Jolly Scatters: 12 free spins by the fire in a cabin's living room, starting with 5 to 8 presents already open on the board (x5 to x100 each). Every present in this bonus is x5 or more, and every value stays for the whole bonus.")}</p></div></div>
+    <div class="brow"><img class="bart" src="assets/bonus/banner_christmas.webp" alt="" draggable="false"><div><b>${t("Christmas Morning")}</b><p>${t("4 Jolly Scatters: 12 free spins (5 or more: 15) by the fire in a cabin's living room, starting with 5 to 8 presents already open on the board (x5 to x100 each). Every present in this bonus is x5 or more, and every value stays for the whole bonus.")}</p></div></div>
     <div class="brow"><img class="bart" src="assets/bonus/banner_extremebonus.webp" alt="" draggable="false"><div><b>${t("The Blizzard")}</b><p>${t("2 Frost Scatters (17 free spins), or a Jolly Scatter win with a Frost Scatter (its own 10, 12 or 15 spins): free spins outside the bar in a night-time snowstorm. Every present is worth x20 or more, and the squares it bursts onto FREEZE: the value stays for the whole bonus, and every time a winning cluster lands on a frozen square the ice cracks and that square grows by +5 before the cluster is paid. There are no Cluster Drops in The Blizzard.")}</p></div></div>
     <div class="brow"><img class="bart" src="assets/bonus/banner_miracle.webp" alt="" draggable="false"><div><b>${t("Christmas Miracle")}</b><p>${t("Bought only, and not a bonus: ONE spin of the base game, and before its symbols drop every square of the board turns x150. Only winning clusters pay - each is multiplied by the sum of the squares it covers, so a cluster of 5 symbols is multiplied by x750, one of 6 by x900, and so on - and every Christmas Miracle pays: it always lands at least one winning cluster. Presents that land add their value on top, every symbol of a winning cluster adds a small multiplier to its square, and the board keeps tumbling for as long as clusters keep paying. There are no free spins.")}</p></div></div>
   </div>
@@ -152,8 +157,8 @@ const RULES = (() => {
     <tr><th>${t("Mode")}</th><th>${t("Cost")}</th><th>${t("What you get")}</th></tr>
     <tr><td>${t("Base game")}</td><td>${x(1)} <em>${money(1)}</em></td><td>${t("One spin. Free spins trigger naturally from Jolly Scatter and Frost Scatter symbols.")}</td></tr>
     <tr><td>${t("Snowed In")}</td><td>${x(cost.bonus)} <em>${money(cost.bonus)}</em></td><td>${t("A spin that lands 3 Jolly Scatters: Snowed In, 10 free spins, every value staying on the board for the whole bonus. RTP ")}${RTP}.</td></tr>
-    <tr><td>${t("Christmas Morning")}</td><td>${x(cost.christmas)} <em>${money(cost.christmas)}</em></td><td>${t("A spin that lands 4 or more Jolly Scatters: 12 free spins that start with 5 to 8 presents already opened on the board - their multipliers are on their squares before the first spin and stay for the whole bonus. Every present is x5 or more. RTP ")}${RTP}.</td></tr>
-    <tr><td>${t("The Blizzard")}</td><td>${x(cost.extremebonus)} <em>${money(cost.extremebonus)}</em></td><td>${t("A spin guaranteed to trigger The Blizzard (10, 12 or 17 free spins, every present x20 or more, frozen squares that grow by +5 each time a winning cluster lands on them). RTP ")}${RTP}.</td></tr>
+    <tr><td>${t("Christmas Morning")}</td><td>${x(cost.christmas)} <em>${money(cost.christmas)}</em></td><td>${t("A spin that lands 4 or more Jolly Scatters: 12 free spins (15 when 5 or more land) that start with 5 to 8 presents already opened on the board - their multipliers are on their squares before the first spin and stay for the whole bonus. Every present is x5 or more. RTP ")}${RTP}.</td></tr>
+    <tr><td>${t("The Blizzard")}</td><td>${x(cost.extremebonus)} <em>${money(cost.extremebonus)}</em></td><td>${t("A spin guaranteed to trigger The Blizzard (10, 12, 15 or 17 free spins, every present x20 or more, frozen squares that grow by +5 each time a winning cluster lands on them). RTP ")}${RTP}.</td></tr>
     <tr><td>${t("Christmas Miracle")}</td><td>${x(cost.miracle)} <em>${money(cost.miracle)}</em></td><td>${t("One spin of the base game with every square of the board already at x150: only winning clusters pay (a 5-symbol cluster pays x750 its win), and every Christmas Miracle lands at least one. Presents and the clusters' drops add on top. No free spins. RTP ")}${RTP}.</td></tr>
   </table>
   <p class="fine">${t("The four buys are in the Bonus shop. Each shows its price at your current bet: press GET, then CONFIRM to buy it. The max win applies to every mode.")}</p>
@@ -161,20 +166,22 @@ const RULES = (() => {
 
 <section>
   <h4>${t("Paytable")}</h4>
-  <p class="fine">${t("Pays by cluster size: 5 / 6 / 7-8 / 9-11 / 12-15 / 16 or more matching symbols touching horizontally or vertically. Multiples of the total bet and the amount at your current bet. There is no wild symbol.")}</p>
+  <p class="fine">${t("Pays by cluster size: 5 / 6 / 7-8 / 9-11 / 12-15 / 16 or more matching symbols touching horizontally or vertically. Multiples of the total bet and the amount at your current bet. The Star Wild counts as any of these symbols.")}</p>
   <div class="paytable">${payRows}</div>
 </section>
 
 <section>
   <h4>${t("Special symbols")}</h4>
+  <div class="prow">${tile("W", social)}<div class="pname">${t("Star Wild")}<small>${t("stands in for any paying symbol")}</small></div>
+    <div class="ptext">${t("Counts as any paying symbol (Snowman, Christmas Tree, Reindeer, Gingerbread Man, Stuffed Stocking, A, K, Q, J or 10) in a cluster, and can be part of more than one cluster at once. A group made only of Star Wilds wins nothing. It is removed with the cluster it helped to make, and a Multi blows it out like any other symbol. It does not stand in for the Present Multi, the Jolly Scatter or the Frost Scatter, has no value of its own, and Mrs. Claus's Touch never changes it.")}</div></div>
   <div class="prow">${tile("M")}<div class="pname">${t("Present Multi")}</div>
     <div class="ptext">${t(`Lands with a value from ${x(MULTI_MIN)} to ${x(MULTI_MAX)}, shown on the symbol. Every winning cluster on the board is paid first; only then does it blow out: the Multi and the four symbols sharing an edge with it are removed, each of those five cells keeps the Multi's value, and new symbols drop in on top. A winning cluster that covers one or more of those cells is multiplied by the SUM of the values on the cells it covers. When two Multis reach the same cell their values add. In the base game the values last for the rest of the spin, including every tumble; in a bonus they stay on the board for the whole feature. Jolly Scatter and the Frost Scatter are never removed by a Multi. The Multi does not form clusters and has no value of its own. In The Blizzard every Multi is worth ${x(20)} or more, and in Christmas Morning ${x(5)} or more.`)}</div></div>
-  <div class="prow"><div class="ptile linetile"><img src="assets/flat/M.webp" alt="" draggable="false"><img src="assets/flat/M.webp" alt="" draggable="false"><img src="assets/flat/M.webp" alt="" draggable="false"></div><div class="pname">${t("Santa's Toss, Mrs. Claus's Touch, Together and Present Avalanche")}</div>
-    <div class="ptext">${t("Base game only. Santa's Toss: Santa wakes at the bar and throws 1, 2 or 3 presents onto the board before the symbols drop - about 1 base spin in 29. Mrs. Claus's Touch: once the symbols have landed, every copy of one card symbol (A, K, Q, J or 10) on the board turns into the same high symbol - about 1 base spin in 34. Together: when the Toss and the Touch come on the same spin, every value laid on the board that spin, a present's or a cluster drop's, is doubled - about 1 base spin in 250. Present Avalanche: very rarely, every cell of the board except a Jolly Scatter or a Frost Scatter becomes a Multi at once; they all blow out together and the whole board drops in on top of their values.")}</div></div>
-  <div class="prow"><div class="ptile droptile"><span>x1.25</span></div><div class="pname">${t("Cluster Drops")}</div>
-    <div class="ptext">${t("Every winning cluster, once paid, turns every one of its symbols into a multiplier: each of its squares gets a small value (x1.25, x1.5 or x2, at random). A cluster drop adds to whatever value that cell already holds and lasts exactly as a Multi's value does: for the rest of the spin in the base game, for the whole feature in a bonus. It never changes the win of the cluster that left it.")}</div></div>
+  <div class="prow"><div class="ptile linetile"><img src="assets/flat/L6.webp" alt="" draggable="false"><img src="assets/flat/H4.webp" alt="" draggable="false"><img src="assets/flat/M.webp" alt="" draggable="false"></div><div class="pname">${t("Mrs. Claus's Touch and Present Avalanche")}</div>
+    <div class="ptext">${t(`Base game only. Mrs. Claus's Touch: once the symbols have landed, every copy of one card symbol (A, K, Q, J or 10) on the board turns into the same high symbol, and that always makes a winning cluster - about 1 base spin in ${TOUCH_ODDS}. Present Avalanche: very rarely, every cell of the board except a Jolly Scatter or a Frost Scatter becomes a Multi at once; they all blow out together and the whole board drops in on top of their values.`)}</div></div>
+  <div class="prow"><div class="ptile droptile"><span>x1.25</span></div><div class="pname">${t("Cluster Drops and Light Up")}</div>
+    <div class="ptext">${t(`Every winning cluster, once paid, turns every one of its symbols into a multiplier: each of its squares gets a small value. Light Up: the values grow with every board in a row that wins in the same spin, and the garland over the board switches on one more bulb each time. First win: ${LIGHTUP[1].map(x).join(", ")}. Second: ${LIGHTUP[2].map(x).join(", ")}. Third: ${LIGHTUP[3].map(x).join(", ")}. Fourth and every one after: ${LIGHTUP[4].map(x).join(", ")} (one of the step's values at random for each square). A board changed only by a Multi neither adds a step nor ends the run; every new spin, and every free spin, starts again at the first step. A cluster drop adds to whatever value that cell already holds and lasts exactly as a Multi's value does: for the rest of the spin in the base game, for the whole feature in a bonus. It never changes the win of the cluster that left it. The Blizzard has no Cluster Drops and no Light Up.`)}</div></div>
   <div class="prow"><img class="ptile" src="assets/flat/BS.webp" alt="Jolly Scatter" draggable="false"><div class="pname">${t("Jolly Scatter")}<small>${t("starts Snowed In and Christmas Morning")}</small></div>
-    <div class="ptext">${t("Appears anywhere. 3 Jolly Scatters on one spin of the base game award Snowed In (10 free spins); 4 or more award Christmas Morning (12 free spins). With a Frost Scatter on the same spin it becomes The Blizzard instead. Jolly Scatter does not form clusters and has no value of its own.")}</div></div>
+    <div class="ptext">${t("Appears anywhere. 3 Jolly Scatters on one spin of the base game award Snowed In (10 free spins); 4 award Christmas Morning with 12 free spins, and 5 or more with 15. With a Frost Scatter on the same spin it becomes The Blizzard instead. Jolly Scatter does not form clusters and has no value of its own.")}</div></div>
   <div class="prow"><img class="ptile" src="assets/flat/ES.webp" alt="The Frost Scatter" draggable="false"><div class="pname">${t("Frost Scatter")}<small>${t("starts The Blizzard")}</small></div>
     <div class="ptext">${t("2 Frost Scatters anywhere on one spin award 17 free spins in The Blizzard directly. 1 Frost Scatter on the same spin as a Jolly Scatter trigger upgrades that trigger to The Blizzard, keeping its spin count (10, 12 or 15). The Frost Scatter does not form clusters and has no value of its own.")}</div></div>
 </section>
@@ -182,7 +189,7 @@ const RULES = (() => {
 <section>
   <h4>${t("Free spins")}</h4>
   <p><b>${t("Snowed In")}</b> — ${t("3 Jolly Scatters in the base game, or bought: 10 free spins. The presents come only from the reels, and every value on the board, a Multi's or a cluster drop's, stays there for the whole bonus, building up spin after spin.")}</p>
-  <p><b>${t("Christmas Morning")}</b> — ${t("4 or more Jolly Scatters in the base game, or bought: 12 free spins that start with 5 to 8 presents already opened on the board (x5 to x100 each). Every present in this bonus is x5 or more: a Multi from the reels is worth x5 to x1000. After the opened presents, the presents come only from the reels. Every value stays for the whole bonus.")}</p>
+  <p><b>${t("Christmas Morning")}</b> — ${t("4 Jolly Scatters in the base game, or bought: 12 free spins (15 when 5 or more Jolly Scatters start it) that start with 5 to 8 presents already opened on the board (x5 to x100 each). Every present in this bonus is x5 or more: a Multi from the reels is worth x5 to x1000. After the opened presents, the presents come only from the reels. Every value stays for the whole bonus.")}</p>
   <p><b>${t("The Blizzard")}</b> — ${t("2 Frost Scatters award 17 free spins; a Jolly Scatter trigger with a Frost Scatter on the same spin is upgraded to The Blizzard with its own spin count. Every present in this bonus is x20 or more: a Multi from the reels is worth x20 to x1000, and the reels carry fewer of them than in the other bonuses. The presents come only from the reels. The five squares a present bursts onto freeze: the value stays for the whole bonus, and each time a winning cluster covers a frozen square the ice cracks and that square grows by +5 before the cluster is paid, so a square that keeps being hit keeps growing. Winning clusters leave no Cluster Drops in The Blizzard.")}</p>
   <p><b>${t("Extra spins")}</b> — ${t("3 / 4 / 5 Jolly Scatters on a free spin award 5 / 7 / 10 more spins, in every bonus. Frost Scatters do nothing during free spins.")}</p>
   <p class="fine">${t("Free spins are played at the bet and mode of the triggering spin. If the connection drops, reload the game to finish the round.")}</p>
@@ -219,5 +226,5 @@ const RULES = (() => {
     return html;
   }
 
-  return { render, T, PAYS, TIERS, NAMES, RTP, MAX_WIN };
+  return { render, T, PAYS, TIERS, NAMES, RTP, MAX_WIN, LIGHTUP };
 })();
