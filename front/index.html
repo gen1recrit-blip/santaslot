@@ -344,6 +344,13 @@
     /* and in a bonus, neither of them (owner, 2026-11-04: "Just remove Santa and mrs clause from all the bonuses on the
        phone"): not at the bar through its free spins (bfx-), not in the bonus scenes */
     body[class*="bfx-"] .charfx, body[class*="bfx-"] #charfx3, .bscene .bzchar { display: none; }
+    /* (v2.2, owner 2026-12-16: "get rid of the characters on mobile") and now none at all on a phone: the script doesn't
+       load them (NO_CAST), and their stages stay out of the way */
+    .charfx, #charfx3, .charshadow { display: none !important; }
+  }
+  /* ... nor on a phone on its side */
+  @media (pointer: coarse) and (max-height: 500px) {
+    .charfx, #charfx3, .charshadow, .bscene .bzchar { display: none !important; }
   }
   /* a short phone held upright (an iPhone SE): less room over the board, so the pair a little smaller and the sign too,
      the three of them still clear of each other */
@@ -1627,6 +1634,20 @@
     transform-origin: 50% 90%; pointer-events: none;
     transition: opacity .3s cubic-bezier(.3, .7, .4, 1);   /* the spotlight's fade, back and forth */
   }
+  /* (v2.2, owner 2026-12-16: "we dont want them so static") every symbol at rest breathes - a slow squash and stretch
+     from its foot and a little lean, each square on a clock of its own (buildBoard) - under whatever else it does: it is
+     played on the separate scale and rotate properties, which nothing else on the icon box uses */
+  .cell > .ico { animation: icoBreathe var(--br-d, 3.2s) ease-in-out var(--br-dl, 0s) infinite alternate; }
+  @keyframes icoBreathe {
+    from { scale: 1.012 .986; rotate: calc(var(--br-r, 1deg) * -1); }
+    to   { scale: var(--br-sx, .986) var(--br-sy, 1.028); rotate: var(--br-r, 1deg); }
+  }
+  /* the wells as reels (v2.2, "the drums" in the script): while a square's symbol is on the move, the canvas over the
+     board draws it turning on a drum inside the well's opening, and the square's own icon keeps out of sight; from the
+     clunk on, the real symbol carries the last of the motion, clipped to the same opening (the well's dark inside) */
+  .board > .drumlayer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; visibility: hidden; }
+  .cell.drumming > .ico, .cell.drumming > .smear { visibility: hidden; }
+  .cell.drumclip { clip-path: inset(5.5% 6% 6% 6% round 9% / 10.5%); }
   /* An animated symbol (see "animated symbols" in the script): the rig is the icon's own box
      in skeleton units (100 = the icon's longer side), scaled to fit the same 88% box the flat
      icon used; .rigin carries what the CSS does to a symbol (glow, landing punch, win shadow),
@@ -2370,7 +2391,7 @@
   .cell.pulse { animation: pulse calc(.6s * var(--tempo, 1)) ease-in-out; }
   @keyframes pulse { 0%,100% { transform: none; } 50% { transform: scale(1.12); } }
   @media (prefers-reduced-motion: reduce) {
-    .cell, .cell::after, .reel, .banner, .board, #bgwall, #walltag, .charfx, .spincol, .winchip, .winpop, .stat .val, .spin { animation: none !important; transition: none !important; }
+    .cell, .cell::after, .cell > .ico, .reel, .banner, .board, #bgwall, #walltag, .charfx, .spincol, .winchip, .winpop, .stat .val, .spin { animation: none !important; transition: none !important; }
   }
 
   .ticker {
@@ -5296,6 +5317,10 @@ function buildBoard() {
       c.appendChild(c.smear);
       c.ico = document.createElement("span");      // the lasting box the icon sits in (idleStretch moves it)
       c.ico.className = "ico";
+      // its breath (.cell > .ico in the stylesheet, v2.2): a clock, a lean and a depth of its own, started part way through
+      const br = (a, b) => (a + Math.random() * (b - a)).toFixed(3);
+      for (const [k, v] of [["--br-d", br(2.5, 3.9) + "s"], ["--br-dl", "-" + br(0, 4) + "s"], ["--br-r", br(.6, 1.4) + "deg"],
+                            ["--br-sx", br(.982, .99)], ["--br-sy", br(1.02, 1.034)]]) c.ico.style.setProperty(k, v);
       c.appendChild(c.ico);
       c.well = multEls[r][y].well;   // its carved well on the layer under it (lit while it wins: .welllayer > i.lit)
       reel.appendChild(c); cellEls[r].push(c);
@@ -6681,9 +6706,10 @@ function measureRigBox() {
 // more than a few at once, never the same one twice running, and nothing while a round plays.
 let rigIdleBusy = 0, rigIdleLast = null;
 function rigIdleTick() {
-  setTimeout(rigIdleTick, XMAS_SYMBOLS ? 140 + Math.random() * 260 : 420 + Math.random() * 640);
+  // (v2.2, owner 2026-12-16: "we dont want them so static") a little busier than it was: up to 12 at once, half again as often
+  setTimeout(rigIdleTick, XMAS_SYMBOLS ? 100 + Math.random() * 190 : 420 + Math.random() * 640);
   if (document.hidden || state.playing || REPLAY || !Object.keys(RIGS).length) return;
-  if (rigIdleBusy >= (XMAS_SYMBOLS ? 9 : 4)) return;
+  if (rigIdleBusy >= (XMAS_SYMBOLS ? 12 : 4)) return;
   const r = Math.floor(Math.random() * REELS), y = Math.floor(Math.random() * ROWS);
   const cell = cellEls[r] && cellEls[r][y];
   const el = rigOf(cell);
@@ -6709,7 +6735,12 @@ function startRigs() {
       if (sym && RIGS[sym.name]) fillCell(cellEls[r][y], sym);
     }
     rigIdleTick();
+    drumIdle(drumPrep);   // (v2.2) the drums' copies of every symbol, made in idle moments before the first spin
   });
+  // ... and again for a new layout, once the window has settled (drumArtFor would make them at the next spin otherwise)
+  let prepT = 0;
+  addEventListener("resize", () => { clearTimeout(prepT); prepT = setTimeout(() => drumIdle(drumPrep), 700); });
+  if (DRUM_ON) setTimeout(() => drumIdle(drumPrep), 2500);   // (the flat pictures, if the rigs are slow or never come)
 }
 
 /* ---------- the Multi's value, sprayed on ---------- */
@@ -8159,10 +8190,440 @@ const Cam = (() => {
 // under the gold, then its tiles come in slower than usual, each a little later than the one before
 // (slow > 1: the fall, the gaps and the notes all stretch by it), for an edge-of-the-seat build.
 // Skip lands the whole column at once.
+// (v2.2: with the wells as reels - DRUM_ON, below - the reveal is drumReel's instead, and this is the fallback.)
+
+/* ---------- the wells as reels (v2.2, owner 2026-12-16) ---------- */
+// "Make the icons when they are dropping only visible in the small brown boxes not the green background ... each box
+// to be almost like a slot machine where icons spin like if they were on a circular old casino machine spinner ... the
+// blur more dynamic / smooth". Every well is a little reel window. While a square's symbol is on the move its own icon
+// is hidden and one canvas over the board (.drumlayer) draws, inside that well's opening only, a drum turning toward
+// the player: the symbols ride a cylinder - foreshortened and shaded toward the opening's top and bottom edges - and
+// each is blurred along its way by how fast it is going that very frame (two of a ladder of pre-blurred copies
+// crossfaded, so the streak grows and dies away smoothly instead of switching on and off). A spin winds up a hair,
+// whirls up to speed and comes to a stop column by column, each well's symbol rolling in and arriving with a clunk: at
+// that moment the real (animated) symbol takes over exactly where the drum had it and carries the last of the motion
+// on - a kick past its stop and back, clipped to the same opening - while it plays its own landing. A cascade rolls
+// the same way: each square that changes rolls its new symbol down into the opening under gravity, the old one rolling
+// out through the bottom, as if into the well below.
+const DRUM = {
+  win: [.06, .055, .06, .06],   // the well's opening (slot.webp's dark inside), as shares of the square: left, top, right, bottom
+  round: [.09, .105],           // ... and its corners' radius, across and down
+  R: .84,                // the drum's radius against the symbol pitch (a square's height): smaller is rounder
+  shade: .66,            // how dark the opening's top and bottom go while the drum turns ...
+  shadeH: .3,            // ... over this share of the opening from each edge
+  shutter: 1 / 40,       // s: the blur's exposure - a film camera's streak rather than a strobe, the symbols still read at full spin
+  blurMax: .8,           // the longest streak, as a share of a symbol's height
+  levels: [0, .03, .06, .12, .24, .48, .96],   // the pre-blurred copies: streak length as a share of a symbol's height
+  sprite: 150,           // px: the tallest a symbol's copies are made (its icon box)
+  speed: 13,             // symbols a second at full spin, at tempo 1
+  windup: [.1, 90],      // the kick back up as a spin starts: symbols, ms
+  accel: 210,            // ms to full speed
+  startGap: 34,          // ms between the columns starting ...
+  rowStart: 14,          // ... and between the squares of a column
+  first: 680,            // ms from the spin's start to the first well's clunk
+  stopGap: 96,           // ms between the columns' clunks ...
+  rowStop: 26,           // ... and between a column's squares, top to bottom
+  roll: 2,               // symbols each well rolls on its way into its stop (a held reel: much further, and slower)
+  clunk: .3,             // its speed at the clunk, against full speed
+  kick: [.13, .5],       // after the clunk: the kick past the stop (symbols, at most) and its damping
+  tumbleCurve: .55,      // a cascade's roll is less round than a spin's
+};
+const DRUM_ON = MO_ON && typeof CanvasRenderingContext2D === "function" && !/[?&]drum=0\b/.test(location.search);   // QA: ?drum=0 drops as before
+// what turns past on a drum on its way to the stop: the paying symbols, the Star Wild, now and then a present or a scatter
+const DRUM_FILL = ["L6", "L7", "L8", "L9", "L10", "L6", "L7", "L8", "L9", "L10", "H1", "H2", "H3", "H4", "H6", "H7", "H1", "H2", "H3", "H4", "H6", "H7", "W", "M", "BS"];
+const drumArts = {};       // symbol -> { key, pages, rect: [x, y, w, h] in its square's px, iconH, lv: [{ cv, kx, ky }], rel: [streak] }
+const drums = new Map();   // cell -> the drum turning in its well
+let drumCv = null, drumG = null, drumGeo = null, drumRaf = 0, drumDrawn = [];
+const drumIdle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
+// device px per board px: the fit to the screen and the screen's density
+function drumScale() {
+  const b = $("board");
+  return ((b && b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1) || 1) * (window.devicePixelRatio || 1);
+}
+// A symbol's look on the drum: its rest pose exactly as its square draws it (the Blender symbol's own rest frame, or the
+// flat picture before the rigs are in), where in the square it sits, and its blurred copies (made in idle moments).
+function drumArtFor(name) {
+  const c = cellEls[0] && cellEls[0][0];
+  if (!c || !name || !c.clientWidth) return null;
+  const cw = c.clientWidth, ch = c.clientHeight, D = drumScale(), rig = RIGS[name], key = cw + "x" + ch;
+  const pages = typeof BRIG_IMG !== "undefined" ? BRIG_IMG.pages : null, live = !!(rig && rig.cv && rig.base && pages);
+  let a = drumArts[name];
+  // (the board's own zoom and pop through a spin move D a few per cent: the copies made for the layout stand, unless
+  // the screen's density has really changed)
+  if (a && a.key === key && a.pages === pages && a.rig === live && Math.abs(Math.log(D / a.D)) < .3) return a;
+  const iconH = ch * SYM_BOX, q = Math.min(D, DRUM.sprite / iconH);   // copy px per square px
+  let src, rect;
+  if (live) {
+    const k = Math.min(cw * SYM_BOX / rig.w, ch * SYM_BOX / rig.h), b = rig.base;   // the .rig box, as the stylesheet fits it
+    rect = [cw / 2 + k * (b[0] - rig.w / 2), ch / 2 + k * (b[1] - rig.h / 2), k * (b[2] - b[0]), k * (b[3] - b[1])];
+    src = document.createElement("canvas");
+    src.width = Math.max(1, Math.ceil(rect[2] * q)); src.height = Math.max(1, Math.ceil(rect[3] * q));
+    brigPaint(src.getContext("2d"), rig, k * q, b, null);
+  } else {
+    const im = FLAT[name];
+    if (!im || !im.naturalWidth) return null;
+    const s = Math.min(cw * SYM_BOX / im.naturalWidth, ch * SYM_BOX / im.naturalHeight);
+    rect = [(cw - im.naturalWidth * s) / 2, (ch - im.naturalHeight * s) / 2, im.naturalWidth * s, im.naturalHeight * s];
+    src = document.createElement("canvas");
+    src.width = Math.max(1, Math.round(rect[2] * q)); src.height = Math.max(1, Math.round(rect[3] * q));
+    src.getContext("2d").drawImage(im, 0, 0, src.width, src.height);
+  }
+  a = drumArts[name] = { key, D, pages, rig: live, rect, iconH, lv: [{ cv: src, kx: q, ky: q }], rel: [0] };
+  drumQueue(a);
+  return a;
+}
+const drumQ = [];
+let drumQBusy = false;
+function drumQueue(a) {
+  if (!drumQ.includes(a)) drumQ.push(a);
+  if (!drumQBusy) { drumQBusy = true; drumIdle(drumQNext); }
+}
+function drumQNext() {
+  const a = drumQ.shift();
+  if (!a) { drumQBusy = false; return; }
+  if (a.lv.length === 1) try { drumBlur(a); } catch (e) { console.warn("drum blur:", e); }
+  drumIdle(drumQNext);
+}
+// The blurred copies: each row the average of the rows a streak's length around it (a box blur straight down the
+// column, on premultiplied pixels, from prefix sums - exact, and a few ms a symbol). The two longest streaks are kept at
+// half size: there is nothing sharp in them to lose.
+function drumBlur(a) {
+  const src = a.lv[0].cv, W = src.width, H = src.height, q = a.lv[0].kx, iconPx = a.iconH * q;
+  const d = src.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  const Ls = DRUM.levels.map(r => Math.max(2, Math.round(r * iconPx))), Lmax = Ls[Ls.length - 1], Hp = H + 2 * Lmax, row = W * 4;
+  const P = new Float32Array((Hp + 1) * row);
+  for (let y = 0; y < Hp; y++) {
+    const sy = y - Lmax, o = (y + 1) * row, p = y * row;
+    if (sy < 0 || sy >= H) { P.copyWithin(o, p, p + row); continue; }
+    for (let x = 0, i = sy * row; x < row; x += 4, i += 4) {
+      const al = d[i + 3], f = al / 255;
+      P[o + x] = P[p + x] + d[i] * f; P[o + x + 1] = P[p + x + 1] + d[i + 1] * f;
+      P[o + x + 2] = P[p + x + 2] + d[i + 2] * f; P[o + x + 3] = P[p + x + 3] + al;
+    }
+  }
+  for (let i = 1; i < Ls.length; i++) {
+    const L = Ls[i], Ho = H + L - 1, img = new ImageData(W, Ho), o = img.data;
+    for (let j = 0; j < Ho; j++) {
+      const hi = (j + Lmax + 1) * row, lo = (j - L + 1 + Lmax) * row, at = j * row;
+      for (let x = 0; x < row; x += 4) {
+        const A = P[hi + x + 3] - P[lo + x + 3];
+        if (A <= .5) continue;
+        const k = 255 / A;
+        o[at + x] = (P[hi + x] - P[lo + x]) * k; o[at + x + 1] = (P[hi + x + 1] - P[lo + x + 1]) * k;
+        o[at + x + 2] = (P[hi + x + 2] - P[lo + x + 2]) * k; o[at + x + 3] = A / L;
+      }
+    }
+    let cv = document.createElement("canvas");
+    cv.width = W; cv.height = Ho;
+    cv.getContext("2d").putImageData(img, 0, 0);
+    let kx = q, ky = q;
+    if (DRUM.levels[i] >= .48) {
+      const h = document.createElement("canvas");
+      h.width = Math.max(1, Math.round(W / 2)); h.height = Math.max(1, Math.round(Ho / 2));
+      h.getContext("2d").drawImage(cv, 0, 0, h.width, h.height);
+      kx = q * h.width / W; ky = q * h.height / Ho; cv = h;
+    }
+    a.lv.push({ cv, kx, ky });
+    a.rel.push(DRUM.levels[i]);
+  }
+}
+// every symbol's look made ahead, in idle moments: the first spin wants them all
+function drumPrep() {
+  if (!DRUM_ON) return;
+  for (const name of new Set(DRUM_FILL.concat(["ES"]))) drumArtFor(name);
+}
+// The canvas over the board, and each well's opening in its px (measured once per layout)
+function drumFit() {
+  const b = $("board");
+  if (!drumCv) {
+    drumCv = document.createElement("canvas");
+    drumCv.className = "drumlayer"; drumCv.setAttribute("aria-hidden", "true");
+    b.appendChild(drumCv);
+    drumG = drumCv.getContext("2d");
+  }
+  const D = drumScale(), W = Math.max(1, Math.round(b.clientWidth * D)), H = Math.max(1, Math.round(b.clientHeight * D));
+  if (drumCv.width !== W) drumCv.width = W;
+  if (drumCv.height !== H) drumCv.height = H;
+  const cells = new Map();
+  for (let r = 0; r < REELS; r++) for (let y = 0; y < ROWS; y++) {
+    const cell = cellEls[r][y];
+    let x = 0, top = 0, el = cell;
+    while (el && el !== b) {   // (as placeMultLayer: the square's border box, in the board's px)
+      x += el.offsetLeft; top += el.offsetTop;
+      el = el.offsetParent;
+      if (el && el !== b) { x += el.clientLeft; top += el.clientTop; }
+    }
+    const ow = cell.offsetWidth, oh = cell.offsetHeight, w = DRUM.win;
+    cells.set(cell, { x: x + cell.clientLeft, y: top + cell.clientTop, pitch: oh,
+      win: [x + w[0] * ow, top + w[1] * oh, ow * (1 - w[0] - w[2]), oh * (1 - w[1] - w[3])], rx: DRUM.round[0] * ow, ry: DRUM.round[1] * oh });
+  }
+  const any = cells.values().next().value, g = drumG, wh = any ? any.win[3] : 1, sh = DRUM.shadeH;
+  // the curved inside of the window: dark toward its top and bottom edges, a faint glint of light high up
+  const grad = g.createLinearGradient(0, 0, 0, wh);
+  grad.addColorStop(0, "rgba(10, 4, 0, 1)");
+  grad.addColorStop(sh, "rgba(10, 4, 0, 0)");
+  grad.addColorStop(sh + .08, "rgba(255, 238, 205, .09)");
+  grad.addColorStop(sh + .2, "rgba(255, 238, 205, 0)");
+  grad.addColorStop(1 - sh, "rgba(10, 4, 0, 0)");
+  grad.addColorStop(1, "rgba(10, 4, 0, 1)");
+  drumGeo = { D, cells, grad };
+}
+addEventListener("resize", () => { drumGeo = null; });
+function drumOn(cell, e) {
+  if (!drumGeo) drumFit();
+  if (cell._kick) { cell._kick.cancel(); cell._kick = null; }
+  cell.classList.remove("drumclip");
+  e.geo = drumGeo.cells.get(cell);
+  if (!e.geo) return;
+  drums.set(cell, e);
+  cell.classList.add("drumming");
+  drumCv.style.visibility = "visible";
+  if (!drumRaf) drumRaf = requestAnimationFrame(drumTick);
+}
+// the canvas lets a well go: its own symbol shows again, and the drum's picture of it is wiped in the same frame
+function drumOff(cell) {
+  const e = drums.get(cell);
+  cell.classList.remove("drumming");
+  if (!e) return;
+  drums.delete(cell);
+  drumWipe(e.geo);
+  drumDrawn = drumDrawn.filter(g => g !== e.geo);
+  if (!drums.size && drumCv) drumCv.style.visibility = "hidden";
+}
+function drumWipe(G) {
+  if (!G || !drumG || !drumGeo) return;
+  const D = drumGeo.D, [x, y, w, h] = G.win;
+  drumG.setTransform(1, 0, 0, 1, 0, 0);
+  drumG.clearRect(Math.floor(x * D) - 2, Math.floor(y * D) - 2, Math.ceil(w * D) + 4, Math.ceil(h * D) + 4);
+}
+function drumTick(now) {
+  drumRaf = 0;
+  if (!drumG || !drumGeo) return;
+  for (const G of drumDrawn) drumWipe(G);
+  drumDrawn = [];
+  for (const e of drums.values()) { drumDraw(drumG, e, now); drumDrawn.push(e.geo); }
+  if (drums.size) drumRaf = requestAnimationFrame(drumTick);
+}
+// One well's drum this frame: the symbols near its window, each where the cylinder carries it and as blurred as it is fast
+function drumDraw(g, e, now) {
+  const G = e.geo, D = drumGeo.D, [wx, wy, ww, wh] = G.win, pitch = G.pitch;
+  const [p, v] = e.pos(now), c = Math.max(0, Math.min(1, e.curve(v))), R = DRUM.R * pitch, dth = 1 / DRUM.R;
+  g.save();
+  g.setTransform(D, 0, 0, D, 0, 0);
+  g.beginPath();
+  if (g.roundRect) g.roundRect(wx, wy, ww, wh, { x: G.rx, y: G.ry }); else g.rect(wx, wy, ww, wh);
+  g.clip();
+  const speed = Math.abs(v);
+  for (let k = Math.floor(p - 1.7); k <= Math.ceil(p + 1.7); k++) {
+    const name = e.tape[k];
+    if (!name) continue;
+    const s = p - k, th = s * dth;   // how far below the window's middle it rides, in symbols and round the drum
+    if (Math.abs(th) > 1.5) continue;
+    const fore = (1 - c) + c * Math.cos(th);
+    if (fore < .04) continue;
+    const a = drumArtFor(name);
+    if (!a) continue;
+    const Y = (1 - c) * s * pitch + c * R * Math.sin(th), [rx, ry, rw, rh] = a.rect, cy = G.y + ry + rh / 2 + Y;
+    // its streak: how far it travels in the exposure, against its own height - and a touch of stretch with it
+    const rel = Math.min(DRUM.blurMax, speed * pitch * DRUM.shutter / a.iconH), st = 1 + .1 * Math.min(1, rel / .5);
+    let i = 0;
+    while (i < a.rel.length - 1 && a.rel[i + 1] <= rel) i++;
+    const f = i < a.rel.length - 1 ? (rel - a.rel[i]) / (a.rel[i + 1] - a.rel[i]) : 0;
+    const put = (lv, alpha, op) => {
+      if (alpha <= .002) return;
+      const dh = lv.cv.height / lv.ky * fore * st;
+      g.globalAlpha = Math.min(1, alpha); g.globalCompositeOperation = op;
+      g.drawImage(lv.cv, G.x + rx, cy - dh / 2, lv.cv.width / lv.kx, dh);
+    };
+    put(a.lv[i], 1 - f, "source-over");
+    if (f > 0) put(a.lv[i + 1], f, "lighter");   // (added: the two copies' share sums to one - no dip between them)
+  }
+  g.globalCompositeOperation = "source-over";
+  if (c > .01) {
+    g.globalAlpha = c * DRUM.shade;
+    g.translate(wx, wy);
+    g.fillStyle = drumGeo.grad;
+    g.fillRect(0, 0, ww, wh);
+  }
+  g.restore();
+}
+// The reel's last motion, played on the real symbol from the clunk on: carried on past its stop at the speed it came
+// in (v, symbols a second) and pulled back, a damped spring - clipped to the well's opening while it runs.
+function drumKick(cell, v, pitch) {
+  if (!cell.ico || !(pitch > 0)) return 0;
+  const o = Math.min(DRUM.kick[0], .03 * Math.abs(v) + .02), A = o / .7, wd = Math.max(8, Math.abs(v) / A), z = DRUM.kick[1];
+  const w = wd / Math.sqrt(1 - z * z), end = Math.min(.6, Math.log(40) / (z * w)), n = Math.max(4, Math.round(end * 60)), kf = [];
+  for (let i = 0; i <= n; i++) {
+    const t = end * i / n, x = i === n ? 0 : A * Math.exp(-z * w * t) * Math.sin(wd * t);
+    kf.push({ translate: `0px ${(x * pitch).toFixed(2)}px` });
+  }
+  cell.classList.add("drumclip");
+  const an = cell.ico.animate(kf, { duration: end * 1000, easing: "linear" });
+  cell._kick = an;
+  const done = () => { if (cell._kick === an) { cell._kick = null; cell.classList.remove("drumclip"); } };
+  an.finished.then(done, done);
+  return end * 1000;
+}
+// What a drum carries: the symbol showing now (0), what turns past, this round's symbol (K) and the one after it
+function drumTape(old, fin, K) {
+  const tape = { 0: old, [K]: fin };
+  const pick = (not) => { for (let n = 0; n < 6; n++) { const s = DRUM_FILL[Math.floor(moRand() * DRUM_FILL.length)]; if (!not.includes(s)) return s; } return "L6"; };
+  tape[-1] = pick([old]);
+  for (let k = 1; k < K; k++) tape[k] = pick([tape[k - 1], k === K - 1 ? fin : null]);
+  tape[K + 1] = pick([fin]);
+  return tape;
+}
+// A spin, on one clock: it winds up, whirls up to speed, runs, and rolls `roll` symbols into its stop, arriving on
+// symbol K at `contact` (performance.now() ms) at DRUM.clunk of its speed. The speed is trimmed a hair so the stop
+// lands on a whole symbol exactly then. -> { pos(now) -> [position, speed in symbols/s], K, vc }
+function drumSpin(t0, contact, T, roll) {
+  const w = DRUM.windup[0], Tw = DRUM.windup[1] * T / 1000, Ta = DRUM.accel * T / 1000, V0 = DRUM.speed / T, cl = DRUM.clunk;
+  const Tc = (contact - t0) / 1000, Dv = 2 * roll / (1 + cl), span = Tc - Tw - Ta / 2;
+  const K = Math.max(2, Math.round(V0 * span - w - Dv + roll));
+  const V = (K - roll + w + Dv) / span, Td = Dv / V, vc = cl * V, ps = K - roll, ts = Tc - Td;
+  if (!(span > .05) || !(V > 0) || ts < Tw + Ta) return drumQuick(t0, T, K, Math.max(.05, Tc));
+  const pos = now => {
+    const t = (now - t0) / 1000;
+    if (t <= 0) return [0, 0];
+    if (t < Tw) { const u = t / Tw; return [-w * Math.sin(u * Math.PI / 2), -w * Math.PI / 2 / Tw * Math.cos(u * Math.PI / 2)]; }
+    if (t < Tw + Ta) { const u = t - Tw; return [-w + .5 * V / Ta * u * u, V / Ta * u]; }
+    if (t < ts) return [-w + V * (t - Tw - Ta / 2), V];
+    if (t < Tc) {   // into the stop: a cubic from full speed to the clunk's
+      const u = (t - ts) / Td, u2 = u * u, u3 = u2 * u;
+      return [(2 * u3 - 3 * u2 + 1) * ps + (u3 - 2 * u2 + u) * Td * V + (3 * u2 - 2 * u3) * K + (u3 - u2) * Td * vc,
+        ((6 * u2 - 6 * u) * ps + (3 * u2 - 4 * u + 1) * Td * V + (6 * u - 6 * u2) * K + (3 * u2 - 2 * u) * Td * vc) / Td];
+    }
+    return [K, vc];
+  };
+  return { pos, K, vc, ms: Tc * 1000, V };
+}
+// A quick stop (a skip, or no time for a spin): the drum jumps to its last symbol and a bit, and rolls it in fast
+function drumQuick(t0, T, K = 1, dur = .13 * T) {
+  const from = .9, vc = from * .4 / dur;
+  return { K, vc, ms: dur * 1000, V: from * 1.6 / dur,
+    pos: now => { const u = Math.min(1, Math.max(0, (now - t0) / 1000 / dur)); return [K - from + from * (1.6 * u - .6 * u * u), from * (1.6 - 1.2 * u) / dur]; } };
+}
+// A cascade's roll: one symbol down, under gravity from rest, arriving at `hit` ms
+function drumFall(t0, hit) {
+  const H = Math.max(.04, hit / 1000);
+  return { K: 1, vc: 2 / H, ms: hit,
+    pos: now => { const t = Math.max(0, (now - t0) / 1000); if (t >= H) return [1, 2 / H]; const u = t / H; return [u * u, 2 * u / H]; } };
+}
+// A square that changes in a cascade: its old symbol (null: it burst) rolls out the bottom, its new one rolls in from
+// above and lands at `hit` ms - the real symbol takes the clunk, its landing and the kick.
+function drumRoll(cell, old, hit) {
+  const plan = drumFall(performance.now(), hit);
+  const e = { tape: { 0: old, 1: cell._sym }, pos: plan.pos, curve: v => DRUM.tumbleCurve * Math.min(1, Math.abs(v) / DRUM.speed), plan };
+  drumOn(cell, e);
+  e.timer = setTimeout(() => {
+    if (drums.get(cell) !== e) return;
+    drumOff(cell);
+    const kick = drumKick(cell, plan.vc, e.geo.pitch);
+    rigDrop(cell);
+    if (cell._spray === "due") setTimeout(() => sprayDue(cell), kick * .5);
+  }, hit);
+}
+// A tile has landed in its column (the reveal's): its note - pitched by row and pace - and a bonus symbol announces itself
+function reelLand(r, c, y, pace, tt, onCrewLeader, later) {
+  sfx("dripLand", landRate(y, pace));
+  if (c.classList.contains("wstar")) sfxGap("wildLand", 90);   // (v18) a Star Wild lands with a note of its own
+  const crew = c.classList.contains("scat");
+  if (crew || c.classList.contains("escat")) {
+    c.classList.add("scatland");
+    sfxGap("scatterLand", 140, 1 + r * .02);
+    // a Jolly Scatter (FS) lands with a sleigh-bell shake and a chime, each one this spin a step higher (owner, 2026-10-30)
+    if (crew) {
+      fsLanded++;
+      sfx("fsland", 1 + .09 * (fsLanded - 1));
+      sfx("fsbell", [1, 1.26, 1.5, 2, 2.52][Math.min(fsLanded, 5) - 1]);   // a bell a step higher for each one (C, E, G, C, E)
+      if (fsLanded === 3 && !fsFanfared) { fsFanfared = true; fsFanfare(); }   // the third: the fanfare
+    }
+    else sfx("frostland");   // a Frost Scatter lands with a cold gust and a crystal shimmer
+    later(800 * tt, () => c.classList.remove("scatland"));
+    // only the Jolly Scatter counts towards the gold. The hold is set by two of those and
+    // never by a Frost Scatter, so counting a Frost Scatter would light the frame for a symbol that
+    // is not on the board yet - the very thing the gold is waiting for
+    if (crew && onCrewLeader) onCrewLeader();
+  }
+}
+// How long a reveal on the drums takes, from its first column starting to its last well done (renderReveal's whoosh
+// and the near miss's lean-in are timed by it)
+function drumRevealMs(t, maxExtra, maxSlow) {
+  const rows = maxSlow > 1 ? DRUM.rowStop * 3.2 * (ROWS - 1) * (1 + .09 * (ROWS - 1)) * t * maxSlow : DRUM.rowStop * (ROWS - 1) * t;
+  return (DRUM.first + (REELS - 1) * DRUM.stopGap) * t + maxExtra + rows + 260 * t;
+}
+// The reveal on the drums: one column's five wells spin up a beat after the column before (wait), and stop in turn,
+// top to bottom. A reel held for a near miss whirls on through its wait under the gold and then rolls in slowly, much
+// further, each well a beat after the one above it. A skip brings every well still turning straight in.
+function drumReel(r, ev, wait, inExtra, onCrewLeader, slow) {
+  return new Promise(resolve => {
+    const cells = cellEls[r], T = tempo(), t0 = performance.now(), held = inExtra > 0 || slow > 1, tt = held ? T * slow : T;
+    const timers = [], later = (ms, fn) => timers.push(setTimeout(fn, ms)), entries = [], paces = Array.from({ length: ROWS }, dropPace);
+    const first = (DRUM.first + r * DRUM.stopGap) * T + inExtra;
+    const contactAt = y => first + (held ? DRUM.rowStop * 3.2 * y * (1 + .09 * y) * tt : DRUM.rowStop * y * T);
+    const roll = held ? DRUM.roll * 2.4 * slow : DRUM.roll;
+    let done = false, quick = false, landed = 0, lastKick = 0;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      clearInterval(skipWatch);
+      for (let y = 0; y < ROWS; y++) { if (!entries[y]) begin(y, true); if (entries[y]) clearTimeout(entries[y].timer); drumOff(cells[y]); }
+      resolve();
+    };
+    // the well starts turning: this round's symbol goes into the square, under the drum
+    const begin = (y, now_) => {
+      if (entries[y]) return;
+      const c = cells[y], old = c._sym || null, now = performance.now();
+      setCell(r, y, ev.board[r][y + 1]);   // (strip the 1-row padding)
+      bareMulti(c);                       // a Multi comes in unpainted: its value is frosted on once it is down
+      const plan = now_ || quick ? drumQuick(now, T, 1) : drumSpin(now, t0 + contactAt(y), T, roll);
+      const e = entries[y] = { tape: drumTape(old, c._sym, plan.K), pos: plan.pos, plan, curve: v => Math.abs(v) / (DRUM.speed / T) };
+      drumOn(c, e);
+      e.timer = setTimeout(() => clunk(y), Math.max(0, plan.ms - (performance.now() - now)));
+    };
+    // ... and stops: the real symbol takes over on the clunk, lands and kicks, and the note sounds
+    const clunk = y => {
+      const e = entries[y], c = cells[y];
+      if (!e || e.landed || done) return;
+      e.landed = true;
+      drumOff(c);
+      lastKick = Math.max(lastKick, drumKick(c, e.plan.vc, e.geo ? e.geo.pitch : c.offsetHeight));
+      rigDrop(c);
+      if (c._spray === "due") later(lastKick * .5, () => sprayDue(c));
+      reelLand(r, c, y, paces[y], tt, onCrewLeader, later);
+      if (++landed === ROWS) {
+        later(30 * tt, () => boardThud(r));
+        later(lastKick + 20, finish);
+      }
+    };
+    // a skip: every well still turning brings its symbol straight in
+    const quickAll = () => {
+      if (done || quick) return;
+      quick = true;
+      const now = performance.now();
+      for (let y = 0; y < ROWS; y++) {
+        const e = entries[y];
+        if (!e) { begin(y, true); continue; }
+        if (e.landed) continue;
+        const q = drumQuick(now, tempo(), e.plan.K);
+        e.pos = q.pos; e.plan = q;
+        clearTimeout(e.timer);
+        e.timer = setTimeout(() => clunk(y), q.ms);
+      }
+    };
+    const skipWatch = setInterval(() => { if (state.skip) quickAll(); }, 60);
+    if (state.skip) quickAll();
+    else for (let y = 0; y < ROWS; y++) later(wait + DRUM.rowStart * y * T, () => begin(y));
+    later(wait + 9000, finish);   // a hidden tab must never hang the round
+  });
+}
+
 const OUT_MS = 300;    // the top tile's fall out of the frame, at tempo 1 (a lower tile is out sooner)
 const OUT_GAP = 12;    // ms between the rows starting to fall out, bottom first
 const IN_GAP = 46;     // ms between a held reel's tiles coming in, bottom first
 function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
+  if (DRUM_ON) return drumReel(r, ev, wait, inExtra, onCrewLeader, slow);   // (v2.2) the wells as reels
   return new Promise(resolve => {
     const reel = reelEls[r], cells = cellEls[r], t = tempo();
     reel.style.setProperty("--tempo", String(t));   // this column's animations keep the clock its schedule was planned on
@@ -8219,30 +8680,8 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1) {
     if (state.skip) { quickDrop(); return; }
 
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    // a tile lands (its contact, on its column's clock): its note, and a bonus symbol announces itself
-    const land = (y, pace, tt) => {
-      const c = cells[y];
-      sfx("dripLand", landRate(y, pace));
-      if (c.classList.contains("wstar")) sfxGap("wildLand", 90);   // (v18) a Star Wild lands with a note of its own
-      const crew = c.classList.contains("scat");
-      if (crew || c.classList.contains("escat")) {
-        c.classList.add("scatland");
-        sfxGap("scatterLand", 140, 1 + r * .02);
-        // a Jolly Scatter (FS) lands with a sleigh-bell shake and a chime, each one this spin a step higher (owner, 2026-10-30)
-        if (crew) {
-          fsLanded++;
-          sfx("fsland", 1 + .09 * (fsLanded - 1));
-          sfx("fsbell", [1, 1.26, 1.5, 2, 2.52][Math.min(fsLanded, 5) - 1]);   // a bell a step higher for each one (C, E, G, C, E)
-          if (fsLanded === 3 && !fsFanfared) { fsFanfared = true; fsFanfare(); }   // the third: the fanfare
-        }
-        else sfx("frostland");   // a Frost Scatter lands with a cold gust and a crystal shimmer
-        later(800 * tt, () => c.classList.remove("scatland"));
-        // only the Jolly Scatter counts towards the gold. The hold is set by two of those and
-        // never by a Frost Scatter, so counting a Frost Scatter would light the frame for a symbol that
-        // is not on the board yet - the very thing the gold is waiting for
-        if (crew && onCrewLeader) onCrewLeader();
-      }
-    };
+    // a tile lands (its contact, on its column's clock): its note, and a bonus symbol announces itself (reelLand)
+    const land = (y, pace, tt) => reelLand(r, cells[y], y, pace, tt, onCrewLeader, later);
     // a cell falls back in with this round's symbol, from the whole column's height above its slot
     const fallIn = (y, pace, tt) => {
       const c = cells[y];
@@ -8302,7 +8741,7 @@ async function renderReveal(ev) {
 
   // reels go left to right; a reel held back for a near miss means a bonus symbol is down
   // and one or two more would pay it off: it waits, and the characters lean in
-  const t = tempo(), stagger = 80 * t, anticExtra = 800 * t, revealStart = performance.now();
+  const t = tempo(), stagger = (DRUM_ON ? DRUM.startGap : 80) * t, anticExtra = 800 * t, revealStart = performance.now();
   if (ev.anticipation && ev.anticipation.some(a => a > 0)) {
     state.anticipated = true;
     charReact("anticipation");
@@ -8341,7 +8780,7 @@ async function renderReveal(ev) {
   // out, any near-miss beat, and its seven icons falling in. It rises and eases on the old
   // spin curve, and a skip cuts it the moment the board is in.
   const maxExtra = Math.max(0, ...(ev.anticipation || [0]).map(a => (a || 0) * anticExtra));
-  const revealMs = (REELS - 1) * stagger + maxExtra + spanOf(maxSlow);
+  const revealMs = DRUM_ON ? drumRevealMs(t, maxExtra, maxSlow) : (REELS - 1) * stagger + maxExtra + spanOf(maxSlow);
   const hushReels = (!state.skip && !REDUCED_MOTION) ? reelSfx(revealMs) : () => {};
   await Promise.all(reelEls.map((_, r) =>
     dropReel(r, ev, r * stagger, (ev.anticipation?.[r] || 0) * anticExtra, onCrewLeader, slowOf(r))));
@@ -9518,7 +9957,7 @@ const handlers = {
       for (let y = 0; y < ROWS; y++) { cellEls[r][y].classList.remove("explode", "tdrop"); cellEls[r][y].style.removeProperty("--fall"); }
       const goneRows = goneByReel[r];
       if (!goneRows.size) continue;                         // untouched column: nothing moves
-      cellEls[r][0].parentElement.classList.add("tumbling"); // clip this column's incoming tiles
+      if (!DRUM_ON) cellEls[r][0].parentElement.classList.add("tumbling"); // clip this column's incoming tiles (the drums keep to the wells)
       const H = goneRows.size;
       const survRows = [], survSyms = [];
       for (let y = 0; y < ROWS; y++) if (!goneRows.has(y)) { survRows.push(y); survSyms.push(shownSym[r][y]); }
@@ -9540,6 +9979,7 @@ const handlers = {
         // new tiles (top H rows) drop in from above by H rows; a survivor drops by the number
         // of gaps that were below it = its new row minus its original row.
         const fall = fy < H ? H : fy - survRows[fy - H];
+        const old = goneRows.has(fy) ? null : cell._sym;   // what the square showed (nothing: it burst) - the drum rolls it out
         // a survivor that stays put is the same symbol in the same cell: it keeps its picture,
         // so a performance it is part-way through carries on instead of snapping back
         if (fall === 0) cell.className = cellClass(finalSyms[fy]);
@@ -9547,10 +9987,16 @@ const handlers = {
         if (fy < H) bareMulti(cell);   // a new Multi falls in unpainted, like on the reveal
         if (fall > 0) {
           const pace = dropPace();
-          if (cell.classList.contains("tdrop")) { cell.classList.remove("tdrop"); restyle(cell); }   // restart it from the top
-          const time = setDrop(cell, fall * CELL_STEP, pace);   // the rows it really fell, under the reveal's gravity
-          cell.classList.add("tdrop");
-          dropIn(cell, 500 * tempo() * time);
+          let time;
+          if (DRUM_ON) {   // (v2.2) it rolls down into its own well, as fast as it would have fallen the rows it really fell
+            time = Math.max(.6, Math.sqrt(fall * CELL_STEP / dropPx())) * pace;
+            drumRoll(cell, old, 500 * tempo() * time * DROP_CONTACT);
+          } else {
+            if (cell.classList.contains("tdrop")) { cell.classList.remove("tdrop"); restyle(cell); }   // restart it from the top
+            time = setDrop(cell, fall * CELL_STEP, pace);   // the rows it really fell, under the reveal's gravity
+            cell.classList.add("tdrop");
+            dropIn(cell, 500 * tempo() * time);
+          }
           landers.push({ row: fy, pace, time, wild: fy < H && finalSyms[fy].name === "W" });
         }
       }
@@ -12784,7 +13230,15 @@ const PHONE_SANTA = { el: "charfx3", sleeper: { img: "assets/xmas/santa_milk.web
 const UPRIGHT_PHONE = matchMedia("(max-width: 760px) and (orientation: portrait)");
 // the loading screen waits for both characters (their pages decoded and on the GPU)
 let charsLoaded = Promise.resolve([]);
+// (v2.2, owner 2026-12-16: "get rid of the characters on mobile") a phone shows no characters - neither Mrs. Claus nor
+// Santa, held upright or on its side (the stylesheet hides their stages) - and does not even load them; a window that
+// grows out of a phone's layout gets them then
+const NO_CAST = matchMedia("(max-width: 760px) and (orientation: portrait), (pointer: coarse) and (max-height: 500px)");
 (async function characters() {
+  if (NO_CAST.matches) await new Promise(go => {
+    const on = e => { if (!e.matches) { NO_CAST.removeEventListener?.("change", on); go(); } };
+    NO_CAST.addEventListener?.("change", on);
+  });
   let phoneSanta = null;   // made the first time the phone is upright, then kept (off the screen it stops drawing)
   charsLoaded = Promise.all([...CHARACTERS, ...(UPRIGHT_PHONE.matches ? [PHONE_SANTA] : [])].map(c => c.sleeper ? makeSleeper(c) : makeCharacter(c)));
   if (UPRIGHT_PHONE.matches) phoneSanta = charsLoaded.then(list => list[CHARACTERS.length]);
@@ -12795,7 +13249,7 @@ let charsLoaded = Promise.resolve([]);
   });
   const rigs = (await charsLoaded).filter(Boolean);
   UPRIGHT_PHONE.addEventListener?.("change", async e => {
-    if (!e.matches || phoneSanta) return;
+    if (!e.matches || phoneSanta || NO_CAST.matches) return;   // (v2.2: an upright phone has no characters at all)
     phoneSanta = makeSleeper(PHONE_SANTA);
     const h = await phoneSanta;
     if (!h) return;

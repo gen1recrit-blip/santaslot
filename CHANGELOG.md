@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.2 - Mr. & Mrs. Claus (2026-12-16)
+
+Every square spins like a little slot reel.
+
+- Each brown well is now its own reel window. While a spin runs, the symbols turn on a drum inside the well's opening
+  only (never over the green of the board), curving away and darkening toward its top and bottom edges. Each well kicks
+  back, whirls up to speed and stops with a clunk and a small kick past its stop; the columns stop left to right, each
+  from the top down. A reel held for a near miss keeps spinning under the gold and rolls in slowly.
+- The motion blur follows each symbol's speed frame by frame, growing and fading smoothly instead of switching on and off.
+- Tumbles roll the same way: a square that changes rolls its new symbol down into its own well.
+- The symbols are less still: every one breathes slowly at rest, each on its own timing, and their idle animations play
+  about half again as often.
+- Phones show no characters: neither Santa nor Mrs. Claus, upright or sideways (desktop and the pop-out sizes keep them).
+- Math unchanged (v18).
+
 ## v2.1 - Mr. & Mrs. Claus (2026-12-13)
 
 More to play for, a board with a back to it, and every sound and symbol move redone.
