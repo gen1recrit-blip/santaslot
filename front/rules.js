@@ -28,7 +28,7 @@ const RULES = (() => {
   // (owner, 2026-11-06: "remove the snowball ornament and icicle from the game") - L1 Snowball, L3 Ornament and H5 Icicle
   // are gone from the reels and the paytable
   const NAMES = {
-    M: "Present Multi", BS: "Jolly Scatter", ES: "Frost Scatter", W: "Star Wild",
+    M: "Present Multi", BS: "Jolly Scatter", ES: "Frost Scatter", W: "Wild",
     H2: "Snowman", H3: "Christmas Tree", H4: "Reindeer",
     H6: "Gingerbread Man", H7: "Stuffed Stocking",
     L6: "Ace", L7: "King", L8: "Queen", L9: "Jack", L10: "Ten",
@@ -122,7 +122,7 @@ const RULES = (() => {
   <table class="guide icons">
     <tr><td><img class="ptile" src="assets/flat/M.webp" alt="" draggable="false"></td><td><b>${t("Present Multi")}</b> - ${t("bursts open after the wins are paid and leaves its multiplier on its own square and the 4 around it. Any win that lands on those squares is multiplied by them.")}</td></tr>
     <tr><td><div class="ptile droptile"><span>x1.25</span></div></td><td><b>${t("Cluster Drops and Light Up")}</b> - ${t(`every symbol of a winning cluster turns into a multiplier on its square once the cluster is paid, ready for the symbols that fall onto it: ${x(LIGHTUP[1][0])} to ${x(LIGHTUP[1][2])} on a spin's first win, growing with every win in a row up to ${x(LIGHTUP[4][2])}.`)}</td></tr>
-    <tr><td><img class="ptile" src="assets/flat/W.webp" alt="" draggable="false"></td><td><b>${t("Star Wild")}</b> - ${t("counts as any paying symbol, so it joins clusters together. One Star Wild can be part of two different clusters at once.")}</td></tr>
+    <tr><td><img class="ptile" src="assets/flat/W.webp" alt="" draggable="false"></td><td><b>${t("Wild")}</b> - ${t("counts as any paying symbol, so it joins clusters together. One Wild can be part of two different clusters at once.")}</td></tr>
     <tr><td><img class="ptile" src="assets/flat/BS.webp" alt="" draggable="false"></td><td><b>${t("Jolly Scatter")}</b> - ${t("3 anywhere start Snowed In (10 free spins); 4 start Christmas Morning with 12 free spins, 5 or more with 15. In free spins every multiplier stays on the board until the bonus ends, and 3 or more Jolly Scatters add more spins.")}</td></tr>
     <tr><td><img class="ptile" src="assets/flat/ES.webp" alt="" draggable="false"></td><td><b>${t("Frost Scatter")}</b> - ${t("2 anywhere start The Blizzard (17 free spins), where every present is worth x20 or more and the squares it bursts onto freeze and grow. One with a Jolly Scatter win turns that bonus into The Blizzard.")}</td></tr>  
     <tr><td><img class="ptile" src="assets/xmas/ui/card_gold.webp" alt="" draggable="false"></td><td><b>${t("Bonus buys")}</b> - ${t("the BONUS button opens the shop: Snowed In, Christmas Morning, The Blizzard or the Christmas Miracle, straight away.")}</td></tr>
@@ -166,14 +166,14 @@ const RULES = (() => {
 
 <section>
   <h4>${t("Paytable")}</h4>
-  <p class="fine">${t("Pays by cluster size: 5 / 6 / 7-8 / 9-11 / 12-15 / 16 or more matching symbols touching horizontally or vertically. Multiples of the total bet and the amount at your current bet. The Star Wild counts as any of these symbols.")}</p>
+  <p class="fine">${t("Pays by cluster size: 5 / 6 / 7-8 / 9-11 / 12-15 / 16 or more matching symbols touching horizontally or vertically. Multiples of the total bet and the amount at your current bet. The Wild counts as any of these symbols.")}</p>
   <div class="paytable">${payRows}</div>
 </section>
 
 <section>
   <h4>${t("Special symbols")}</h4>
-  <div class="prow">${tile("W", social)}<div class="pname">${t("Star Wild")}<small>${t("stands in for any paying symbol")}</small></div>
-    <div class="ptext">${t("Counts as any paying symbol (Snowman, Christmas Tree, Reindeer, Gingerbread Man, Stuffed Stocking, A, K, Q, J or 10) in a cluster, and can be part of more than one cluster at once. A group made only of Star Wilds wins nothing. It is removed with the cluster it helped to make, and a Multi blows it out like any other symbol. It does not stand in for the Present Multi, the Jolly Scatter or the Frost Scatter, has no value of its own, and Mrs. Claus's Touch never changes it.")}</div></div>
+  <div class="prow">${tile("W", social)}<div class="pname">${t("Wild")}<small>${t("stands in for any paying symbol")}</small></div>
+    <div class="ptext">${t("Counts as any paying symbol (Snowman, Christmas Tree, Reindeer, Gingerbread Man, Stuffed Stocking, A, K, Q, J or 10) in a cluster, and can be part of more than one cluster at once. A group made only of Wilds wins nothing. It is removed with the cluster it helped to make, and a Multi blows it out like any other symbol. It does not stand in for the Present Multi, the Jolly Scatter or the Frost Scatter, has no value of its own, and Mrs. Claus's Touch never changes it.")}</div></div>
   <div class="prow">${tile("M")}<div class="pname">${t("Present Multi")}</div>
     <div class="ptext">${t(`Lands with a value from ${x(MULTI_MIN)} to ${x(MULTI_MAX)}, shown on the symbol. Every winning cluster on the board is paid first; only then does it blow out: the Multi and the four symbols sharing an edge with it are removed, each of those five cells keeps the Multi's value, and new symbols drop in on top. A winning cluster that covers one or more of those cells is multiplied by the SUM of the values on the cells it covers. When two Multis reach the same cell their values add. In the base game the values last for the rest of the spin, including every tumble; in a bonus they stay on the board for the whole feature. Jolly Scatter and the Frost Scatter are never removed by a Multi. The Multi does not form clusters and has no value of its own. In The Blizzard every Multi is worth ${x(20)} or more, and in Christmas Morning ${x(5)} or more.`)}</div></div>
   <div class="prow"><div class="ptile linetile"><img src="assets/flat/L6.webp" alt="" draggable="false"><img src="assets/flat/H4.webp" alt="" draggable="false"><img src="assets/flat/M.webp" alt="" draggable="false"></div><div class="pname">${t("Mrs. Claus's Touch and Present Avalanche")}</div>

@@ -4,3 +4,9 @@ math_pilot/
 math_v18/
 __pycache__/
 *.pyc
+# the owner's style references (pictures from elsewhere): kept on disk, not in the repo
+art/v19/ref/owner_*
+# the v19 symbol rigs: rebuilt by tools/rig (cut.py -> parts, blender build.py -> blend, qa.py -> qa); kept on disk
+art/v19/qa/
+art/v19/blend/
+art/v19/parts/

@@ -1,0 +1,24 @@
+[
+ {
+  "name": "H1_a",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/front/assets/flat/H1.webp",
+   "X:/art/v19/raw/anchor_H2_a.png",
+   "X:/art/v19/raw/anchor_L7_b.png"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: Santa's big round sack of rich red velvet, bulging full, its neck gathered and tied with a thick gold rope in a bow with two loose rope ends hanging down; out of its open top peek a few small wrapped presents (green with a red bow, blue with a gold bow) and a little brown teddy bear waving; a soft patch of snow on its shoulder. The sack sits on the ground, its bottom slightly squashed. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The reference pictures show the subject to follow, and the finished symbols this one must match exactly in rendering, outline weight, gloss and sticker border."
+ },
+ {
+  "name": "H1_b",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/front/assets/flat/H1.webp",
+   "X:/art/v19/raw/anchor_H2_a.png",
+   "X:/art/v19/raw/anchor_L7_b.png"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: Santa's big round sack of rich red velvet, bulging full, its neck gathered and tied with a thick gold rope in a bow with two loose rope ends hanging down; out of its open top peek a few small wrapped presents (green with a red bow, blue with a gold bow) and a little brown teddy bear waving; a soft patch of snow on its shoulder. The sack sits on the ground, its bottom slightly squashed. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The reference pictures show the subject to follow, and the finished symbols this one must match exactly in rendering, outline weight, gloss and sticker border."
+ }
+]

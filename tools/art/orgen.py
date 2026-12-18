@@ -12,8 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # the owner's OpenRouter key for this game (2026-12-09), kept outside the repo
 KEY_FILE = os.path.expanduser('~/.xmasslot/openrouter-key.txt')
 BASE = 'https://openrouter.ai/api/v1'
-RAW = os.path.join(ROOT, 'art', 'v18', 'raw')
-LOG = os.path.join(ROOT, 'art', 'v18', 'cost_log.jsonl')
+SET = os.environ.get('ORGEN_SET', 'v18')   # which art round the output belongs to (v19 = the 2026-12-17 symbol redraw)
+RAW = os.path.join(ROOT, 'art', SET, 'raw')
+LOG = os.path.join(ROOT, 'art', SET, 'cost_log.jsonl')
 PROV = os.path.join(ROOT, 'art', 'provenance.jsonl')
 MODEL = 'openai/gpt-image-2.6-sunburst'
 

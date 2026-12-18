@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.3 - Mr. & Mrs. Claus (2026-12-17)
+
+Every symbol on the board is redrawn and comes to life.
+
+- All 15 board symbols are new pictures in one bold, glossy sticker style: Santa's Sack, the Snowman, Christmas Tree,
+  Reindeer, Gingerbread Man, Stuffed Stocking, the Present Multi, the Wild, the two scatters, and the A, K, Q, J and 10
+  in lettering of their own (a dripping red A, a green K wrapped in lights, an icy violet Q, a gold J with a bow, an ice
+  10 in a Santa hat).
+- Every symbol is cut into parts on a skeleton, and each has its own five animations: a drop as it lands, an idle at
+  rest, a line hit when it wins, a charge when a multiplier lands on it, and a pop when it is cleared. The pop is new:
+  a cleared symbol bursts and shrinks away instead of simply vanishing.
+- The Jolly Scatter (FS), the Frost Scatter (XFS) and the Wild each stand in a rounded box of their own (candy cane,
+  ice, and gold wrapped in Christmas lights), and their letters jump out of the box.
+- The Wild is now a gold WILD in a box of lights (no more star), and is called simply Wild.
+- Santa's Sack collects the board again with the animated symbols: each one flies into the open sack.
+- Math unchanged (v18).
+
 ## v2.2 - Mr. & Mrs. Claus (2026-12-16)
 
 Every square spins like a little slot reel.

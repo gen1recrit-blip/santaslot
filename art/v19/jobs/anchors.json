@@ -1,0 +1,42 @@
+[
+ {
+  "name": "anchor_L7_a",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v19/ref/owner_xmas_lights.png",
+   "X:/art/v19/ref/owner_ice_block.webp"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: the capital letter K as one big chunky 3D block letter. Its front face is glossy evergreen green, its deep extruded sides are candy-apple red (the lettering of the second reference picture: green block letters with red sides). A string of glowing Christmas light bulbs (red, yellow, blue, green, purple) on a dark green wire wraps loosely once around the letter, and its loose end hangs free off the lower right with three bulbs dangling. A soft cap of snow sits on the top of the letter's upright stroke. No other letters, no words. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The first reference picture shows the letter style; the second shows the chunky 3D depth and gloss to match."
+ },
+ {
+  "name": "anchor_H2_a",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/front/assets/flat/H2.webp",
+   "X:/art/v19/ref/owner_xmas_graffiti.webp"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: a cheerful snowman character. Two stacked round snowballs (a big round body, a smaller round head), snow white with icy blue shading, three coal buttons, big friendly shiny eyes, a coal-dot smile and a carrot nose. A red and green striped knitted scarf round his neck with one end hanging down his side. A black top hat with a red band and a sprig of holly, tilted a little. Two twig stick arms reaching out to the sides, clear of the body, one of them raised in a wave, with little twig fingers. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The first reference picture is the old snowman (same character, redraw him far richer); the second shows the bold graffiti-sticker rendering, outlines and gloss to match."
+ },
+ {
+  "name": "anchor_L7_b",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/art/v19/ref/owner_xmas_lights.png",
+   "X:/art/v19/ref/owner_ice_block.webp"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: the capital letter K as one big chunky 3D block letter. Its front face is glossy evergreen green, its deep extruded sides are candy-apple red (the lettering of the second reference picture: green block letters with red sides). A string of glowing Christmas light bulbs (red, yellow, blue, green, purple) on a dark green wire wraps loosely once around the letter, and its loose end hangs free off the lower right with three bulbs dangling. A soft cap of snow sits on the top of the letter's upright stroke. No other letters, no words. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The first reference picture shows the letter style; the second shows the chunky 3D depth and gloss to match."
+ },
+ {
+  "name": "anchor_H2_b",
+  "aspect_ratio": "1:1",
+  "background": "transparent",
+  "refs": [
+   "X:/front/assets/flat/H2.webp",
+   "X:/art/v19/ref/owner_xmas_graffiti.webp"
+  ],
+  "prompt": "A premium slot machine game symbol for a Christmas slot game. Art style: a bold, punchy cartoon illustration with a modern graffiti-sticker energy: thick confident black ink outlines, chunky 3D volume with a deep extruded side in a darker shade of the same colour, glossy cel shading with crisp white specular highlights and a soft cool rim light (the key light comes from the upper left), a saturated Christmas palette (candy-apple red, evergreen green, icy cyan blue, warm gold, snow white). A clean, even, thick white sticker border runs around the whole silhouette. The subject: a cheerful snowman character. Two stacked round snowballs (a big round body, a smaller round head), snow white with icy blue shading, three coal buttons, big friendly shiny eyes, a coal-dot smile and a carrot nose. A red and green striped knitted scarf round his neck with one end hanging down his side. A black top hat with a red band and a sprig of holly, tilted a little. Two twig stick arms reaching out to the sides, clear of the body, one of them raised in a wave, with little twig fingers. One single subject, centred, filling about 85 percent of the square canvas, nothing cropped at the edges. Fully transparent background, no ground shadow, no backdrop, no frame, no extra objects around it. It will be cut into parts and animated with a skeleton, so draw it with clearly separate, readable parts that do not tangle: limbs and loose pieces stand clear of the body with a little gap where possible. The first reference picture is the old snowman (same character, redraw him far richer); the second shows the bold graffiti-sticker rendering, outlines and gloss to match."
+ }
+]

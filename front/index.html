@@ -2185,7 +2185,7 @@
   .cell.unhit { animation: unhit calc(.16s * var(--tempo, 1)) cubic-bezier(.3, .7, .4, 1); }
   @keyframes unhit { from { transform: scale(1.2); } to { transform: none; } }
   .cell.explode { z-index: 3; }
-  .cell.explode:where(:not(.mo-burst)) { animation: cellExplode calc(.5s * var(--tempo, 1)) linear forwards; }   /* (.mo-burst: the script strains and blows it, from the size it is - moBurst) */
+  .cell.explode:where(:not(.mo-burst, .rigpop)) { animation: cellExplode calc(.5s * var(--tempo, 1)) linear forwards; }   /* (.mo-burst: the script strains and blows it, from the size it is - moBurst) */
   @keyframes cellExplode {
     0%   { transform: scale(1); animation-timing-function: cubic-bezier(.3,0,.4,1); }
     10%  { transform: scale(1.12, .88); animation-timing-function: cubic-bezier(.45,0,.35,1); }                /* gathers */
@@ -5200,7 +5200,7 @@ const SYM = {
   L8: { label: "QUEEN", sub: "Q",          cls: "low",  img: "assets/flat/L8.webp" },
   L9: { label: "JACK",  sub: "J",          cls: "low",  img: "assets/flat/L9.webp" },
   L10:{ label: "TEN",   sub: "10",         cls: "low",  img: "assets/flat/L10.webp" },
-  W:  { label: "WILD",  sub: "STAR",       cls: "high wstar", img: "assets/flat/W.webp" },   // (v18, 2026-12-12) the Star Wild: stands in for any paying symbol in a cluster
+  W:  { label: "WILD",  sub: "",           cls: "high wstar", img: "assets/flat/W.webp" },   // (v18, 2026-12-12) the Wild: stands in for any paying symbol in a cluster (v19, 2026-12-17: the gold WILD in a box of lights, no star)
 };
 const FLAT = {};   // the flat icon pictures, kept: the paytable, the shards of a blown-out tile and the fallback all draw them
 for (const [k, def] of Object.entries(SYM)) {   // pre-warm icon cache
@@ -9930,10 +9930,17 @@ const handlers = {
     order.forEach(([r, y], i) => {
       const go = () => {
         if (cellEls[r][y].classList.contains("sacked")) { multEls[r][y].classList.add("bare"); return; }   // already in Santa's Sack
-        burstIcon(geo[i]);   // the icon strains, then comes apart
-        if (MO_ON) moBurst(cellEls[r][y], i & 1);   // the tile strains from the size it is (lit, or on its way back) and blows at BURST_AT
+        // (v19, 2026-12-17) a symbol with a pop of its own (cut, rigged and keyed in Blender: it strains, blows on the pop's
+        // note at frame 8 = BURST_AT and is gone by frame 20) plays it and stays on its empty last frame until its cell is
+        // filled again; any other strains and comes apart as before
+        const popped = rigPlay(cellEls[r][y], "pop", { hold: true });
+        if (popped) cellEls[r][y].classList.add("rigpop");
+        else {
+          burstIcon(geo[i]);   // the icon strains, then comes apart
+          if (MO_ON) moBurst(cellEls[r][y], i & 1);   // the tile strains from the size it is (lit, or on its way back) and blows at BURST_AT
+        }
         cellEls[r][y].classList.add("explode");
-        if (REDUCED_MOTION || !geo[i]) multEls[r][y].classList.add("bare");   // nothing bursts over it: there at once
+        if (REDUCED_MOTION || !(geo[i] || popped)) multEls[r][y].classList.add("bare");   // nothing bursts over it: there at once
         else { multEls[r][y].classList.add("hush"); reveals.push(setTimeout(() => reveal(r, y), (BURST_AT + BURST_CLEAR) * tempo())); }
         // every pop its own pitch, drifting up through a run - on the blow, not as the strain starts
         const rate = .8 + Math.random() * .55 + i * .01;
@@ -9954,7 +9961,7 @@ const handlers = {
     // 2. gravity, per column
     const landers = [];   // every tile that drops: the row it lands on and its pace
     for (let r = 0; r < REELS; r++) {
-      for (let y = 0; y < ROWS; y++) { cellEls[r][y].classList.remove("explode", "tdrop"); cellEls[r][y].style.removeProperty("--fall"); }
+      for (let y = 0; y < ROWS; y++) { cellEls[r][y].classList.remove("explode", "tdrop", "rigpop"); cellEls[r][y].style.removeProperty("--fall"); }
       const goneRows = goneByReel[r];
       if (!goneRows.size) continue;                         // untouched column: nothing moves
       if (!DRUM_ON) cellEls[r][0].parentElement.classList.add("tumbling"); // clip this column's incoming tiles (the drums keep to the wells)
@@ -10017,7 +10024,7 @@ const handlers = {
     }
     await delay(500 * slowest);   // until the slowest tile has settled
     eachCell((el, r, y) => {
-      el.classList.remove("tdrop", "explode", "sacked", "sackopen");
+      el.classList.remove("tdrop", "explode", "rigpop", "sacked", "sackopen");
       for (const v of ["--fall", "--droptime", "--blur", "--bnc"]) el.style.removeProperty(v);
       multEls[r][y].classList.remove("bare");
     });
@@ -10970,6 +10977,7 @@ async function sackCollect(ev) {
   // the rope falls loose and the sack opens: gold light pours up out of it while it collects
   const sackImg = sackCell.querySelector(".ico img"), closedSrc = sackImg && sackImg.src;
   if (sackImg) sackImg.src = "assets/xmas/wfx/H1_open.webp";
+  else rigPlay(sackCell, "win");   // a rigged sack: the presents jump up and the teddy waves as it opens
   const beam = document.createElement("i"); beam.className = "sackbeam"; beam.setAttribute("aria-hidden", "true"); sackCell.appendChild(beam);
   sfx("jinglepop");
   const sr = sackCell.getBoundingClientRect(), sx = sr.left + sr.width / 2, sy = sr.top + sr.height * .3;   // into the open mouth
@@ -10977,16 +10985,18 @@ async function sackCollect(ev) {
   const cells = [];
   for (let r = 0; r < REELS; r++) for (let y = 0; y < ROWS; y++) {
     if (r === ev.reel && y === y0) continue;
-    const c = cellEls[r][y], img = c && c.querySelector(".ico img");
-    if (!img || /^(BS|ES)$/.test(img.dataset.sym || "")) continue;
-    cells.push({ c, img, d: Math.hypot(r - ev.reel, y - y0) });
+    // the symbol's own picture flies (a rigged square has none of its own, so its flat picture stands in)
+    const c = cellEls[r][y], img = c && c.querySelector(".ico img"), name = (img && img.dataset.sym) || (c && c._sym) || "";
+    const box = img || (c && (c.ico || c.querySelector(".ico"))), src = img ? img.src : (SYM[name] && SYM[name].img);
+    if (!box || !src || /^(BS|ES)$/.test(name)) continue;
+    cells.push({ c, img: box, src, d: Math.hypot(r - ev.reel, y - y0) });
   }
   cells.sort((a, b) => a.d - b.d);
-  const flights = cells.map(({ c, img, d }, i) => new Promise(done => {
+  const flights = cells.map(({ c, img, src, d }, i) => new Promise(done => {
     const at = d * 70 * tempo();
     setTimeout(() => {
       const cr = img.getBoundingClientRect(), size = cr.width;
-      const ghost = img.cloneNode(); ghost.className = "santagift sackfly"; ghost.removeAttribute("data-sym");
+      const ghost = document.createElement("img"); ghost.src = src; ghost.alt = ""; ghost.draggable = false; ghost.className = "santagift sackfly";
       Object.assign(ghost.style, { width: size + "px", height: size + "px", left: -size / 2 + "px", top: -size / 2 + "px" });
       document.body.appendChild(ghost);
       c.classList.add("sacked");
