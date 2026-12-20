@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Gnome Stash</title>
+<title>Garden Stash</title>
 <link rel="icon" href="data:,">
 <!-- (2026-12-02, owner: "these pictures took awhile to load in") the loading screen's three cards and their titles are asked for
      first of all, before any script runs: they are what the player looks at while everything else loads -->
@@ -149,7 +149,7 @@
      on every repaint of the scene) */
   #bgwall::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    /* Gnome Stash: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
+    /* Garden Stash: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
        background just slightly") - an even 8% shade over every plate and its overlays, hues kept */
     /* (2026-11-24, owner: "a subtle darken/vignette behind the reels so the grid is the focus") a soft shade pooled
        behind the board and the screen's edges let down a little - the art itself untouched */
@@ -2650,7 +2650,7 @@
      sides instead. Wider than 16:9 keeps the whole picture in view, pavement at the foot. */
   @media (max-aspect-ratio: 16/9) { :root { --wall-scale: cover; } }
   @media (max-width: 1100px) and (orientation: portrait) {
-    :root { --wall-x: 50%; }   /* Gnome Stash: the barn, centred over the board */
+    :root { --wall-x: 50%; }   /* Garden Stash: the barn, centred over the board */
     /* (2026-11-24 polish) centred in the room over the bar, not dropped onto it: on a phone the board and its logo sat
        low under a huge hayloft; now the logo stands in the loft's hay and the board over the barn doors (a bonus's
        counter or egg gauge is part of the same centred column) */
@@ -3267,7 +3267,7 @@
   html.railside .rail:has(#fsCard.on:not(.fill)) { transform: translateY(-100%) scale(min(1.5, calc(var(--side, 400) / 190))); }
   html.railside #fsCard.fill .fuelrow { flex-direction: column; align-items: flex-start; gap: 4px; }
   html.railside .ftotal { height: 84px; padding-left: 12px; }
-  /* ---------- Gnome Stash theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
+  /* ---------- Garden Stash theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
      colours - "make the back hud dark see through", "the bonus buy symbol cartoon farm themed", "when you click that
      button don't let it be able to scroll have it all one page ... very clean and aesthetic", "when you hover over the
      bonuses to buy make the border of the bonuses glow" ---------- */
@@ -3495,7 +3495,7 @@
   /* the game's logo on the fence's top rail (owner, 2026-11-21: "make this look cooler"): its own element, bobbing
      gently with a bold outline and a soft green glow, a shine sweeping across the letters every few seconds */
   .boardlogo { position: absolute; z-index: 5; left: 50%;   /* (z 5: over the fx layer - a UFO parked over a middle column no longer hides it, 2026-11-24) */ top: calc(var(--fo-t) * 100% - 4px); width: 34%; aspect-ratio: 1600 / 600;   /* (2026-12-02: the new one-line gold title - wider, so its letters are twice the size) */   /* in the clear strip above the thin frame, its bottom on the frame's top edge - never over a symbol (owner, 2026-11-21) */
-    translate: -50% -100%; pointer-events: none; animation: logoBob 3.4s ease-in-out infinite; }
+    translate: -50% -100%; pointer-events: none; }   /* (owner, 2026-12-20: "make the title not move") no bob, no pop on a win: the title stands still; only the shine crosses its letters */
   /* (perf, 2026-11-23) the outline and glow sit on the picture itself, not on the bobbing element: drawn once with it,
      not filtered again by the GPU every frame of the bob; the shine moves by transform, not background-position, so
      the logo is never repainted (it was ~60 repaints a second through each sweep) */
@@ -3515,7 +3515,6 @@
   .boardlogo i::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 300%;
     background: linear-gradient(110deg, transparent 44%, rgba(255, 255, 255, .5) 50%, transparent 56%);
     animation: logoShine 5.5s ease-in-out infinite; }
-  .board.flash .boardlogo { animation: logoPop .55s cubic-bezier(.2, 1.4, .4, 1), logoBob 3.4s ease-in-out .55s infinite; }
   @keyframes logoBob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-5%) rotate(1.2deg) scale(1.02); } }
   @keyframes logoShine { 0% { transform: translateX(-80%); } 22%, 100% { transform: translateX(13.333%); } }   /* = background-position 120% -> -20% of the old 300%-wide sheen */
   @keyframes logoPop { 0% { transform: scale(1); } 35% { transform: scale(1.14) rotate(-3deg); } 100% { transform: scale(1); } }
@@ -3714,7 +3713,7 @@
 </style>
 </head>
 <body>
-<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Gnome Stash: a mushroom house in a moonlit garden"></div></div>
+<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Garden Stash: a mushroom house in a moonlit garden"></div></div>
 <div id="camnear" class="camlayer"></div>
 
 <div id="app">
@@ -3896,7 +3895,7 @@
 // a multiplier as the player should read it: 1.25, 5, 1000 - never 5.00
 const fmtMult = v => String(+(+v).toFixed(2));
 const SYM = {   // the 18 Falcos symbols (FALCOS_DESIGN.md); the names in full are rules.js NAMES
-  // (2026-12-06) Gnome Stash's names (rules.js NAMES) - the Moo From Mars names were still showing in the win ticker
+  // (2026-12-06) Garden Stash's names (rules.js NAMES) - the Moo From Mars names were still showing in the win ticker
   H1:  { label: "GARDEN",     sub: "GNOME",       cls: "high", img: "assets/flat/H1.webp" },
   H2:  { label: "RIDING",     sub: "SNAIL",          cls: "high", img: "assets/flat/H2.webp" },
   H3:  { label: "GOLD",       sub: "BAR",       cls: "high", img: "assets/flat/H3.webp" },
@@ -4078,7 +4077,8 @@ function carryTint(r, y) {
   const c = cellEls[r][y], s = shownSym[r] && shownSym[r][y];
   const n = s && (typeof artOf === "function" ? artOf(s.name) : s.name);
   if (state.fill || !tileGeo || !/^(BS|DS|H[1-4])$/.test(n || "")) return false;
-  const st = tileStamp(n, c.offsetWidth, c.offsetHeight, tileGeo.k), cv = document.createElement("canvas");
+  const geo = tileGeo.at && tileGeo.at[r * ROWS + y];   // (perf, 2026-12-20) the cell's size as paintTiles last read it, not a fresh layout in the middle of a drop
+  const st = tileStamp(n, geo ? geo[2] : c.offsetWidth, geo ? geo[3] : c.offsetHeight, tileGeo.k), cv = document.createElement("canvas");
   cv.className = "ctile"; cv.setAttribute("aria-hidden", "true");
   cv.width = st.width; cv.height = st.height; cv.getContext("2d").drawImage(st, 0, 0);
   c.insertBefore(cv, c.firstChild);
@@ -4476,7 +4476,7 @@ function setCell(r, y, sym) {
   const wasGone = el.classList.contains("vanished");
   el.className = cellClass(sym);
   // a vanished cell (tumbleBoard) refilled: its .ico box back to full at once, not through the spotlight's .3 s fade
-  if (wasGone && el.ico) { el.ico.style.transition = "none"; void el.ico.offsetWidth; el.ico.style.transition = ""; }
+  if (wasGone && el.ico) { el.ico.style.transition = "none"; restyle(el.ico); el.ico.style.transition = ""; }   // (perf, 2026-12-20: a style flush is enough; offsetWidth laid the whole page out for every refilled cell)
   fillCell(el, sym);
   smearOn(el, sym.name);
   (shownSym[r] || (shownSym[r] = []))[y] = sym;
@@ -4927,9 +4927,16 @@ function boardFlash(kind, v = 1) {
   const b = $("board");
   if (!b || REDUCED_MOTION) return;
   const c = kind === "multi" ? heatColour(v) : kind === "fs" ? "#FFB547" : "#FF7A1A";
-  b.style.setProperty("--flash", c);
-  b.style.setProperty("--flashms", Math.round((kind === "fs" ? 1800 : kind === "multi" ? 1500 : 1200 + 250 * Math.min(4, v)) * tempo()) + "ms");
-  b.classList.remove("flash"); restyle(b); b.classList.add("flash");
+  // (perf, 2026-12-20) the flash is played on the glow itself. It used to set two variables and swap a class on the whole
+  // board with a forced restyle between (to restart the animation): on a slow phone that re-styled every cell of the board
+  // in the middle of each win, 10-25 ms at 4x CPU slowdown. Same colour, same length, same curve (frameFlash's keyframes).
+  const g = b.querySelector(".frameglow"), ms = Math.round((kind === "fs" ? 1800 : kind === "multi" ? 1500 : 1200 + 250 * Math.min(4, v)) * tempo());
+  if (!g) return;
+  g.style.setProperty("--flash", c);
+  if (g._flash) g._flash.cancel();
+  if (!g.animate) { b.style.setProperty("--flashms", ms + "ms"); b.classList.remove("flash"); restyle(b); b.classList.add("flash"); return; }
+  const E = "ease-out";
+  g._flash = g.animate([{ opacity: 0, easing: E }, { opacity: .9, offset: .12, easing: E }, { opacity: 1, offset: .26, easing: E }, { opacity: .9, offset: .4, easing: E }, { opacity: 0 }], { duration: ms });
 }
 function heatColour(v) {
   const hue = heatHue(v);
@@ -6156,7 +6163,10 @@ function setBalance(v, dir) {
     const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
     return !hit || !hit.closest(".bottom");
   };
-  setInterval(() => {
+  // (perf, 2026-12-20) the check runs just after a frame has been drawn, when the layout is clean: from a bare timer it
+  // landed in the middle of the drops' and wins' own changes and made the browser lay the page out again to answer it,
+  // five times a second (about 1.3 ms a time at 4x CPU slowdown)
+  setInterval(() => requestAnimationFrame(() => setTimeout(() => {
     const on = !screensUp() && state.balance != null && hidden();
     if (on) {
       // the label's own words, a space between them ("Balance" + its currency tag + any DEMO tag)
@@ -6166,7 +6176,7 @@ function setBalance(v, dir) {
       if (val.textContent !== V) val.textContent = V;
     }
     chip.classList.toggle("on", on);
-  }, 200);
+  })), 200);
 })();
 // The balance ticks as it counts up: the same ticking as the win screen's counter, climbing in
 // pitch as it goes. A bigger rise - measured in bets, so the same win reads the same at any
@@ -6378,7 +6388,7 @@ function setRoundWin(v, final = false) {
 
 /* ---------- sound ---------- */
 const SFX = {
-  // (2026-11-25 follow-up pass) Gnome Stash's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
+  // (2026-11-25 follow-up pass) Garden Stash's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
   // moo_<key>_1 - the version picked on the audition page (tools/audition); 2026-11-26 the owner's picks for the music, spin and
   // reels, Claude's for the rest at the owner's request
   // (tools/haydayhaul/sfx/judge_takes.py, scores in art/haydayhaul/sfx_audition/judge.json). Nothing from Falcos.
@@ -6458,7 +6468,7 @@ const SFX_SETS = {
   anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
-  // (2026-12-02) Gnome Stash's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
+  // (2026-12-02) Garden Stash's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
   mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Mean Mower: two coughs on the cord, it catches, revs and tears off
   mowerCut: ["gsg_mower_cut", 1, .34, .08],      // each cell it mows
   shovelDig: ["gsg_shovel_dig", 1, .55, .05],    // the Magic Shovel biting into the ground
@@ -6542,7 +6552,7 @@ function applyVolumes() {
   if (musicBus) musicBus.gain.value = on * vol.music / 100;
 }
 /* ---------- music ---------- */
-// Five cues (Gnome Stash, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
+// Five cues (Garden Stash, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
 // Lyria take or built by tools/music (finish.py prints these entries): the
 // base game, the bonus buy menu, the YOU WON n FREE SPINS screen, the free spins and the bonus's
 // TOTAL WIN. Every loop was cut on a beat where its end runs on like its start - lined up to the
@@ -6557,16 +6567,16 @@ function applyVolumes() {
 // game where the old loop sat, the menu under it and the bonus and its screens a little over it,
 // all well under the effects. bpm and bars give the cue's beat, so the free spins can start on one.
 const MUSIC = {
-  // (2026-12-02) Gnome Stash: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
+  // (2026-12-02) Garden Stash: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
   // free spins loop (Lyria takes cut by tools/music; each file carries 4800 frames of its own start after its end, never played)
   base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 3252705, aacStart: 5824, aacFrames: 3263488, bpm: 85.0, bars: 24, level: 0.178 },
   menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 2272421, aacStart: 5824, aacFrames: 2283520, bpm: 81.112, bars: 16, level: 0.224 },
-  // (2026-12-02) Gnome Stash: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
+  // (2026-12-02) Garden Stash: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
   // music3/intro_build.py): bars 1-3 play once, bars 4-11 go round. Its head ends exactly where the loop starts, so head = headLen.
   // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
   intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
   bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1676391, aacStart: 5824, aacFrames: 1687552, bpm: 109.95, bars: 16, level: 0.3 },
-  // (2026-12-02) Gnome Stash: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
+  // (2026-12-02) Garden Stash: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
   total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 819192, aacStart: 5824, aacFrames: 830464, bpm: 112.501, bars: 8, level: 0.33 },     // .398 until 2026-11-24
 };
 const MUSIC_RATE = 48000;
@@ -9818,7 +9828,7 @@ const STAR_SHOTS = [   // where it starts on the night plate (fractions of the p
   };
   setTimeout(next, 3000);
 })();   // re-fit once his pictures set his shape
-// ---------- Gnome Stash: the gold is alive (owner, 2026-12-03) ----------
+// ---------- Garden Stash: the gold is alive (owner, 2026-12-03) ----------
 // "make the gold look better animated on all of them" / (the cards) "make the gold look more animated". Every move here is
 // Blender's (blender/symfx_build.py -> symfx.json: "gold_glint", "gold_shine", "gold_flip"); this only chooses where and
 // when. Over the scene behind the board: a twinkle on some gold every moment or two, now and then a flare or a coin
@@ -10381,7 +10391,7 @@ function runFeatures() {
   const wrap = document.createElement("div");
   wrap.className = "features";
   wrap.setAttribute("role", "dialog");
-  wrap.setAttribute("aria-label", T("Gnome Stash"));
+  wrap.setAttribute("aria-label", T("Garden Stash"));
   const card = (pic, title, alt, extra = "") =>
     `<div class="lcard"><img class="lpic" src="assets/load/${pic}.webp" alt="" draggable="false">` +
     `<i class="lplate" aria-hidden="true"></i>${extra}` +

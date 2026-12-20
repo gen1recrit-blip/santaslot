@@ -1,4 +1,4 @@
-// Gnome Stash: the big blue gnome - the main character standing beside the board.
+// Garden Stash: the big blue gnome - the main character standing beside the board.
 // He is rigged and animated in Blender (blender/rig2_build.py: a Rigify rig with IK legs, his pictures cut into meshes
 // with automatic weights; blender/rig2_anim.py: keyed body + spring physics on hat, beard, moustache, coat and arms).
 // The bake (assets/gnome/gnome_anim2.json) holds one small matrix per bone per frame; this file skins the same meshes
@@ -132,7 +132,10 @@
     if (live || typeof PIXI === "undefined") return; live = true; host = el;
     try {
       app = new PIXI.Application();
-      await app.init({ backgroundAlpha: 0, antialias: true, autoDensity: false, resolution: 1, width: 4, height: 4, preference: "webgl" });
+      await app.init({ backgroundAlpha: 0, antialias: true, autoDensity: false, resolution: 1, width: 4, height: 4, preference: "webgl",
+          // (perf, 2026-12-20) Pixi's idle GC off: it dropped any texture not drawn for a minute from the GPU and uploaded it
+          // again the moment it was next needed - an effect's first frame after a quiet minute
+          gcActive: false, textureGCActive: false, renderableGCActive: false });
       app.ticker.stop();
       Object.assign(app.canvas.style, { position: "absolute", pointerEvents: "none", display: "block" });
       host.appendChild(app.canvas);

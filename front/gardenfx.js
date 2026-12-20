@@ -1,4 +1,4 @@
-// Gnome Stash - the garden at night, alive (owner, 2026-12-02: "make the whole background animated ... literally
+// Garden Stash - the garden at night, alive (owner, 2026-12-02: "make the whole background animated ... literally
 // everything"). It replaces Moo From Mars's scenefx.js and keeps its interface (SceneFX.start / layout / surge / react /
 // park ...), so the rest of the game talks to it unchanged.
 //
@@ -213,7 +213,10 @@
     if (live || typeof PIXI === "undefined") return; live = true; host = el;
     try {
       app = new PIXI.Application();
-      await app.init({ backgroundAlpha: 0, antialias: false, autoDensity: false, resolution: 1, width: 4, height: 4, preference: "webgl" });
+      await app.init({ backgroundAlpha: 0, antialias: false, autoDensity: false, resolution: 1, width: 4, height: 4, preference: "webgl",
+          // (perf, 2026-12-20) Pixi's idle GC off: it dropped any texture not drawn for a minute from the GPU and uploaded it
+          // again the moment it was next needed - an effect's first frame after a quiet minute
+          gcActive: false, textureGCActive: false, renderableGCActive: false });
       app.ticker.stop();
       Object.assign(app.canvas.style, { position: "absolute", left: "0", top: "0", pointerEvents: "none" });
       app.canvas.id = "scenefx"; app.canvas.setAttribute("aria-hidden", "true");

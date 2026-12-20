@@ -51,7 +51,10 @@
       if (!board) return false;
       try {
         app = new PIXI.Application();
-        await app.init({ backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: resolution(), width: 4, height: 4, preference: "webgl" });
+        await app.init({ backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: resolution(), width: 4, height: 4, preference: "webgl",
+          // (perf, 2026-12-20) Pixi's idle GC off: it dropped any texture not drawn for a minute from the GPU and uploaded it
+          // again the moment it was next needed - an effect's first frame after a quiet minute
+          gcActive: false, textureGCActive: false, renderableGCActive: false });
       } catch (e) { console.warn("board canvas unavailable:", e.message); app = null; return false; }
       app.ticker.remove(app.render, app);
       app.ticker.stop();   // the board runs its own frame loop (below): nothing of ours rides Pixi's ticker
