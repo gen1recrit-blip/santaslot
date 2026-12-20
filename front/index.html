@@ -2683,7 +2683,8 @@
      counting on the board, is pulled down into it (flyWinToHud), and it pops and counts up as it
      lands. The bar runs longer to make room for it (buildHud). */
   .hudbar { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .hudbar > .hudstat:first-child { justify-self: start; }
+  .hudbar > .hudstat:first-child { justify-self: start; align-items: flex-start; }   /* label and figure each their own width (fitHudRow measures them) */
+  #balanceLbl.nocur .cur { display: none; }
   .hudbar > .hudbet { justify-self: end; }
   .hudstat.win {
     align-items: center; justify-self: center; padding: 0 calc(26px * var(--hs, 1));
@@ -6093,16 +6094,37 @@ function fitHudRow(texts = {}) {
   const keep = { b: b.textContent, w: w.textContent };
   if (hudWidest.b != null) b.textContent = hudWidest.b;
   if (hudWidest.w != null) w.textContent = hudWidest.w;
-  b.style.fontSize = w.style.fontSize = "";
+  b.style.fontSize = w.style.fontSize = t.style.fontSize = "";
   const R = el => el.offsetLeft + el.offsetWidth, GAP = 8, px = el => parseFloat(getComputedStyle(el).fontSize);
-  const b0 = px(b);
+  const b0 = px(b), t0 = px(t);
   const small = el => { el.style.fontSize = (px(el) * .95).toFixed(2) + "px"; };
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     const g1 = ws.offsetLeft - R(b), g2 = t.offsetLeft - R(ws), wide = w.offsetWidth > ws.clientWidth * .7;
     if (g1 >= GAP && g2 >= GAP) break;
-    // the balance gives way first; the win only once the balance is down to 60%, or when it is what crowds the bet
-    if (g1 < GAP) { if (px(b) > b0 * .6 || !wide) small(b); else small(w); }
+    // the balance gives way first; then a long play figure (2026-12-20: a 1,000,000.00 GC play took the bar and left the
+    // balance a speck), down to 62%; the win only once the balance is down to 60%, or when it is what crowds the bet
+    if (g1 < GAP) {
+      if (px(b) > b0 * .78) small(b);
+      else if (px(t) > t0 * .62) small(t);
+      else if (px(b) > b0 * .6 || (!wide && px(b) > b0 * .5)) small(b);
+      else if (wide) small(w);
+      else break;
+    }
     if (g2 < GAP) { if (wide) small(w); else if (g1 >= GAP) break; }   // a long bet has its own long/vlong classes
+  }
+  // (2026-12-20) the balance's LABEL has to fit its column too: "BALANCE GC DEMO" (the currency tag and the DEMO tag of a
+  // social / demo session) is wider than the column in a narrow window, and ran under WIN. It also stretched the figure's
+  // box to its own width, so the loop above shrank the balance to a speck without ever finding a gap. Label and figure are
+  // each their own width now (.hudbar > .hudstat:first-child, align-items); once the figures have settled (the play figure
+  // moves WIN), the label closes its tracking, then steps down
+  // to 72%, and only then drops the currency tag (the figure carries the currency itself).
+  const lb = $("balanceLbl");
+  if (lb) {
+    lb.style.fontSize = lb.style.letterSpacing = ""; lb.classList.remove("nocur");
+    const over = () => ws.offsetLeft - R(lb) < GAP, l0 = px(lb);
+    if (over()) lb.style.letterSpacing = ".06em";
+    for (let i = 0; i < 12 && over() && px(lb) > l0 * .72; i++) small(lb);
+    if (over()) lb.classList.add("nocur");
   }
   b.textContent = keep.b; w.textContent = keep.w;
 }
