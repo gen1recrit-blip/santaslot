@@ -1,4 +1,4 @@
-// Gnome Gold: the big blue gnome - the main character standing beside the board.
+// Gnome Stash: the big blue gnome - the main character standing beside the board.
 // He is rigged and animated in Blender (blender/rig2_build.py: a Rigify rig with IK legs, his pictures cut into meshes
 // with automatic weights; blender/rig2_anim.py: keyed body + spring physics on hat, beard, moustache, coat and arms).
 // The bake (assets/gnome/gnome_anim2.json) holds one small matrix per bone per frame; this file skins the same meshes

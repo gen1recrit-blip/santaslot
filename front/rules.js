@@ -1,6 +1,6 @@
 /* Game rules, paytable and UI guide — the content behind the (i) button.
  *
- * Gnome Gold (DESIGN.md; the Falcos engine and math). Every number here must mirror the math's game_config.py in
+ * Gnome Stash (DESIGN.md; the Falcos engine and math). Every number here must mirror the math's game_config.py in
  * math-sdk/games/falcos once it is published; the reviewer checks wins against this page, so it must
  * never drift from the paytable the books were generated with. The paytable is ONE table (PAYS,
  * with its cluster sizes in TIERS) - update it there and the page follows. The numbers below are the
@@ -123,7 +123,7 @@ const RULES = (() => {
     const html = `
 <section>
   <h4>${t("About the game")}</h4>
-  <p>${t(`Gnome Gold is a 7-reel, 5-row video slot with cluster pays and tumbling reels. A cluster is 5 or more matching symbols touching horizontally or vertically (diagonals do not count), anywhere on the board. Every cluster pays by its symbol and size (15 or more pays the top rate), times its multiplier; then the winning symbols clear, the symbols above fall, new ones drop in, and the new board is paid again. The values below are multiples of the total bet, shown at your current bet of ${fmt(bet)}.`)}</p>
+  <p>${t(`Gnome Stash is a 7-reel, 5-row video slot with cluster pays and tumbling reels. A cluster is 5 or more matching symbols touching horizontally or vertically (diagonals do not count), anywhere on the board. Every cluster pays by its symbol and size (15 or more pays the top rate), times its multiplier; then the winning symbols clear, the symbols above fall, new ones drop in, and the new board is paid again. The values below are multiples of the total bet, shown at your current bet of ${fmt(bet)}.`)}</p>
   <div class="kvgrid">
     <div><span>RTP</span><b>${RTP}</b><small>${t("every mode")}</small></div>
     <div><span>${t("Max win")}</span><b>${x(MAX_WIN)}</b><small>${t("of the base bet, in every mode")} · ${money(MAX_WIN)}</small></div>

@@ -1,4 +1,4 @@
-/* symfx.js - the special symbols' effects (Gnome Gold).
+/* symfx.js - the special symbols' effects (Gnome Stash).
  *
  * The motion is authored in Blender (blender/symfx_build.py, scene "SymFX") and baked to assets/symfx/symfx.json:
  * for every clip, every moving piece's 2D matrix, opacity and "u" (travel along a line the game supplies) at 30 fps.

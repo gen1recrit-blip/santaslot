@@ -1,6 +1,6 @@
-# Gnome Gold
+# Gnome Stash
 
-The Stake Engine build of **Gnome Gold** (called Gnome Rush until 2026-12-02) (team `smukiez`): a 7x5 cluster slot in a moonlit garden.
+The Stake Engine build of **Gnome Stash** (called Gnome Rush until 2026-12-02 and Gnome Gold until 2026-12-20, when Engine's review asked for a new title; the engine.io slug is still `gnome-gold`) (team `smukiez`): a 7x5 cluster slot in a moonlit garden.
 This branch (`gnome-rush`) is separate from the Mr. and Mrs. Claus files on `main`.
 
 - `front/` - the game as engine.io serves it (static files, `index.html` at the top).
