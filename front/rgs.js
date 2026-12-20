@@ -240,7 +240,7 @@ const RGS = (() => {
     },
 
     /** A mode's own bet cap (gameModes[].maxBet, micro-units) or null when the RGS gives none.
-     *  0 means the mode is disabled for this player/currency (seen for every mode under XGC). */
+     *  0 means the mode has no cap of its own (sent for every mode under XGC / XSC) - it does not mean "disabled". */
     modeMaxBet(mode) {
       const modes = (state.config && state.config.gameModes) || [];
       const m = modes.find(x => x.mode === mode);

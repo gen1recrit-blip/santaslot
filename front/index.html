@@ -389,6 +389,8 @@
   .bonusintro.x { --bglow: 91, 140, 255; }
   .bonusintro.z { --bglow: 110, 240, 70; }
   .bonusintro.z .wall { background-image: var(--zombie-img); }
+  .bonusintro.z .wall::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: url("assets/scene/glow_zombie.webp") center / cover no-repeat; animation: goldPulse 3.4s ease-in-out infinite; }
   .bonusintro .bstack { position: relative; }
   .bonusintro.up .blogo { animation: bslam .72s cubic-bezier(.2, 1.2, .3, 1) .3s both, bneon 1.1s steps(1) .3s both; }
   .bonusintro.up .byou { animation: bpop .5s cubic-bezier(.2, 1.35, .3, 1) .75s both; }
@@ -3028,6 +3030,13 @@
   #bgalt { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .9s ease; pointer-events: none;
     background: #070B18 var(--alt, none) var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat; }
   #bgalt.on { opacity: 1; }
+  /* (owner, 2026-12-06: the gold should have "the same kind of animations as the other things in the game" -> a soft glow
+     pulse) the warm halo round the Blender gold (assets/scene/glow_<plate>.webp, blender/plate_edit.py), laid on the plate
+     with the plate's own size and position and breathing slowly like the garden's glowing mushrooms */
+  #bgalt .gglow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: var(--glow, none) var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat; animation: goldPulse 3.4s ease-in-out infinite; }
+  @keyframes goldPulse { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) { #bgalt .gglow, .bonusintro.z .wall::before { animation: none; opacity: .55; } }
   /* MOONLIGHT GARDEN (2026-11-24 polish): the night plate's sky is night but its farm was painted in daylight, so the land
      under the horizon is washed moonlit blue - fading in from the treeline down, the barn's roof left in the light;
      the gnome takes the same moonlight (gnomefx.js mood) and scenefx's night layer (stars, saucers, fireflies) stays
@@ -3532,6 +3541,25 @@
   .totalwin .twpops span, .totalwin .twpops span.egg { left: -2.7vmin; top: -2.7vmin; width: 5.4vmin; height: 5.4vmin; border: 0; border-radius: 0;
     background: url("assets/symfx/twmush.webp") center / contain no-repeat; }
   .totalwin .twpops span.egg { background-image: url("assets/symfx/clover.webp"); }
+  /* (owner, 2026-12-06: gold instead of the clovers and mushrooms behind the numbers, coming out naturally, never a ring;
+     then "change the drawing and animations up") the pieces are the game's own painted gold nuggets and star glints
+     (assets/symfx/gnug1, gnug2, spark). Each nugget is thrown out on its own arc and falls away (twArc), tumbling
+     (twTumble) and turning (twSpin) at its own pace; the glints twinkle on and off round the figure (twTwinkle).
+     twFlakes() gives every piece its own direction, reach, size, speed and start */
+  .totalwin .twpops span, .totalwin .twpops span.egg { left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) * -.5); border: 0; border-radius: 0;
+    opacity: 0; background: var(--img) center / contain no-repeat; will-change: translate, scale, rotate, opacity; }
+  .totalwin .twpops span.n { filter: drop-shadow(0 .3vmin .2vmin rgba(40, 20, 0, .35));
+    animation: twArc var(--t) linear var(--d) infinite, twTumble var(--tt) ease-in-out var(--d) infinite, twSpin var(--ts) linear var(--d) infinite; }
+  .totalwin .twpops span.k { translate: var(--x) var(--y); animation: twTwinkle var(--t) ease-in-out var(--d) infinite; }
+  @keyframes twArc {
+    0% { translate: 0 0; opacity: 0; animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+    6% { opacity: 1; }
+    34% { translate: var(--bx) var(--by); animation-timing-function: cubic-bezier(.55, 0, .9, .6); }
+    84% { opacity: 1; }
+    100% { translate: var(--ex) var(--ey); opacity: 0; } }
+  @keyframes twTumble { 0%, 100% { scale: 1 1; } 25% { scale: .3 1; } 50% { scale: 1 1; } 75% { scale: 1 .35; } }
+  @keyframes twSpin { to { rotate: var(--rs); } }
+  @keyframes twTwinkle { 0%, 100% { scale: 0; rotate: 0deg; opacity: 0; } 45% { scale: 1; rotate: 40deg; opacity: 1; } 60% { scale: .8; opacity: .9; } }
   /* (owner, 2026-12-02) a bonus's TOTAL WIN on the main garden: "make the total win match the background theme and same where
      it says total win" - "match kinda what the sky is like but make it readable"; "remove the hay around it". The plaque is
      a clean night-sky pill with a smooth gold rim, the rays are pale moonlight */
@@ -3867,25 +3895,25 @@
 // a multiplier as the player should read it: 1.25, 5, 1000 - never 5.00
 const fmtMult = v => String(+(+v).toFixed(2));
 const SYM = {   // the 18 Falcos symbols (FALCOS_DESIGN.md); the names in full are rules.js NAMES
-  // (2026-11-24, owner: the alien set) aliens and space on top, the farm as the five lows
-  H1:  { label: "SPACE",     sub: "COW",       cls: "high", img: "assets/flat/H1.webp" },
-  H2:  { label: "ALIEN",     sub: "",          cls: "high", img: "assets/flat/H2.webp" },
-  H3:  { label: "RAY",       sub: "GUN",       cls: "high", img: "assets/flat/H3.webp" },
-  H4:  { label: "ALIEN",     sub: "COW",       cls: "high", img: "assets/flat/H4.webp" },
-  L1:  { label: "TINFOIL",   sub: "ROOSTER",   cls: "low",  img: "assets/flat/L1.webp" },
-  L2:  { label: "SHEEP",     sub: "",          cls: "low",  img: "assets/flat/L2.webp" },
-  L3:  { label: "WHEEL",     sub: "BARROW",    cls: "low",  img: "assets/flat/L3.webp" },
-  L4:  { label: "HAY",       sub: "BALE",      cls: "low",  img: "assets/flat/L4.webp" },
-  L5:  { label: "PUMPKIN",   sub: "",          cls: "low",  img: "assets/flat/L5.webp" },
-  ZP:  { label: "PITCHFORK",   sub: "",         cls: "feat", img: "assets/flat/ZP.webp" },
-  ST:  { label: "HUNGRY", sub: "GOAT",   cls: "feat", img: "assets/flat/ST.webp" },
-  GT:  { label: "GOLDEN",    sub: "GOAT",   cls: "feat", img: "assets/flat/GT.webp" },
-  GP:  { label: "UFO",     sub: "",     cls: "feat", img: "assets/flat/GP.webp" },
-  FDG: { label: "WHITE",    sub: "EGG",     cls: "drop", img: "assets/flat/FDG.webp" },
-  FDA: { label: "BROWN",    sub: "EGG",     cls: "drop", img: "assets/flat/FDA.webp" },
-  FDR: { label: "GOLDEN",    sub: "EGG",     cls: "drop", img: "assets/flat/FDR.webp" },
-  BS:  { label: "HORSESHOE",  sub: "TOKEN",    cls: "scat",  img: "assets/flat/BS.webp" },
-  DS:  { label: "CROP", sub: "CIRCLE",   cls: "escat", img: "assets/flat/DS.webp" },
+  // (2026-12-06) Gnome Gold's names (rules.js NAMES) - the Moo From Mars names were still showing in the win ticker
+  H1:  { label: "GARDEN",     sub: "GNOME",       cls: "high", img: "assets/flat/H1.webp" },
+  H2:  { label: "RIDING",     sub: "SNAIL",          cls: "high", img: "assets/flat/H2.webp" },
+  H3:  { label: "GOLD",       sub: "BAR",       cls: "high", img: "assets/flat/H3.webp" },
+  H4:  { label: "MUSHROOM",     sub: "HOUSE",       cls: "high", img: "assets/flat/H4.webp" },
+  L1:  { label: "A",   sub: "",   cls: "low",  img: "assets/flat/L1.webp" },
+  L2:  { label: "K",     sub: "",          cls: "low",  img: "assets/flat/L2.webp" },
+  L3:  { label: "Q",     sub: "",    cls: "low",  img: "assets/flat/L3.webp" },
+  L4:  { label: "J",       sub: "",      cls: "low",  img: "assets/flat/L4.webp" },
+  L5:  { label: "10",   sub: "",          cls: "low",  img: "assets/flat/L5.webp" },
+  ZP:  { label: "MAGIC",   sub: "SHOVEL",         cls: "feat", img: "assets/flat/ZP.webp" },
+  ST:  { label: "HUNGRY", sub: "MOLE",   cls: "feat", img: "assets/flat/ST.webp" },
+  GT:  { label: "GOLDEN",    sub: "MOLE",   cls: "feat", img: "assets/flat/GT.webp" },
+  GP:  { label: "MEAN",     sub: "MOWER",     cls: "feat", img: "assets/flat/GP.webp" },
+  FDG: { label: "COPPER",    sub: "COIN",     cls: "drop", img: "assets/flat/FDG.webp" },
+  FDA: { label: "SILVER",    sub: "COIN",     cls: "drop", img: "assets/flat/FDA.webp" },
+  FDR: { label: "GOLD",    sub: "COIN",     cls: "drop", img: "assets/flat/FDR.webp" },
+  BS:  { label: "LUCKY",  sub: "CLOVER",    cls: "scat",  img: "assets/flat/BS.webp" },
+  DS:  { label: "MOONLIGHT", sub: "HOUSE",   cls: "escat", img: "assets/flat/DS.webp" },
 };
 // the id whose art (animated sheets, flat icon, win sound) a symbol on the board uses
 const artOf = name => name;
@@ -3934,8 +3962,11 @@ const $ = id => document.getElementById(id);
 const restyle = (...els) => { for (const el of els) if (el) void getComputedStyle(el).animationName; };
 const fmt = v => RGS.money(v);
 const TOUCH = matchMedia("(pointer: coarse)").matches && !matchMedia("(pointer: fine)").matches;   // phones/tablets say Tap, not Click
-// A mode's own bet cap from authenticate (gameModes[].maxBet): over it the RGS refuses the round; 0 = the mode is off (XGC)
-const modeOpen = (mode, b = bet()) => { const mx = RGS.modeMaxBet(mode); return mx === null || (mx > 0 && b <= mx); };
+// A mode's own bet cap from authenticate (gameModes[].maxBet): over it the RGS refuses the round. 0 (or less) is "no cap
+// of its own", NOT "mode off": the social currencies (XGC / XSC) send 0 for every mode, and reading it as "off" locked every
+// bonus buy on "Lower the Play" with plenty of balance (Engine review, 2026-12-19). The bet itself is still held to the
+// account's minBet..maxBet by the bet levels, and the price to the balance below.
+const modeOpen = (mode, b = bet()) => { const mx = RGS.modeMaxBet(mode); return mx === null || !(mx > 0) || b <= mx; };
 // Social casinos (Stake.us) forbid a list of gambling terms. Every player-facing string
 // goes through T(): a no-op normally, the sweeps vocabulary when the lobby says social=true.
 const SOCIAL = RGS.social;
@@ -7367,6 +7398,7 @@ const Scene = (() => {
     if (alt) return alt;
     alt = document.createElement("div");
     alt.id = "bgalt"; alt.setAttribute("aria-hidden", "true");
+    const gg = document.createElement("i"); gg.className = "gglow"; alt.appendChild(gg);
     const sign = document.createElement("div");
     sign.className = "zsign";
     alt.appendChild(sign);
@@ -7451,6 +7483,8 @@ const Scene = (() => {
     now = name;
     if (p) {
       a.style.setProperty("--alt", `url("${p.url}")`);
+      const GLOW = { zombie: "assets/scene/glow_zombie.webp", fillup: "assets/scene/glow_fillup.webp" };
+      if (GLOW[name]) a.style.setProperty("--glow", `url("${GLOW[name]}")`); else a.style.removeProperty("--glow");
       a.classList.add("on");
       if (name === "zombie") { placeSign(); flicker(); } else stopFlicker();
       a.classList.toggle("zombie", name === "zombie");
@@ -7515,7 +7549,7 @@ const handlers = {
       const chipMs = placeWinChip(w.positions, cents(w.win), m.maxWin ? 1 : mult);
       sfx("line");
       if (SYM_WIN_SFX[w.symbol]) sfx(SYM_WIN_SFX[w.symbol]);
-      const parts = [`<b>${(SYM[w.symbol] || { label: w.symbol }).label} x${size}</b>`, "cluster"];
+      const sd = SYM[w.symbol] || { label: w.symbol, sub: "" }, parts = [`<b>${sd.label}${sd.sub ? " " + sd.sub : ""} x${size}</b>`, "cluster"];
       if (m.maxWin) parts.push("<b>MAX</b>"); else if (mult > 1) parts.push(`<b>x${fmtMult(mult)}</b>`);
       parts.push(`<b>${fmt(cents(w.win))}</b>`);
       tick(parts.join(" · "));
@@ -8552,7 +8586,7 @@ async function presentRound(round, { settle = true } = {}) {
     Scene.to("nitro");
     // the NITRO SPIN splash only on the first spin after it is switched on (owner, 2026-11-17: "where it says nitro
     // spin only do that on the first one"); setActive clears nitroShown when NITRO goes off
-    if (!state.nitroShown) { state.nitroShown = true; await modeSplash(["BARN", "BLASTOFF"]); }
+    if (!state.nitroShown) { state.nitroShown = true; await modeSplash(["FULL", "BLOOM"]); }   // (2026-12-06: was the Moo From Mars "BARN BLASTOFF")
   }
   // a handler may take the events that follow it as well (pumps of one step fire together): state.evi
   state.evs = evs;
@@ -9421,6 +9455,7 @@ function assetUrls() {
   for (const n of ["logo_fillup", "logo_premium_zombie", "logo_midnight", "logo_nitro", "logo_chance"]) urls.add("assets/menu/" + n + ".webp");   // the bonus screens' and the buy menu's lettering
   for (const n of ["chance", "fillup", "premium", "nitro", "midnight"]) urls.add("assets/menu/" + n + ".webp");
   for (const n of ["plate_zombie", "plate_nitro", "plate_midnight", "plate_fillup"]) urls.add(plateUrl("assets/scene/" + n + ".webp"));
+  urls.add("assets/scene/glow_zombie.webp"); urls.add("assets/scene/glow_fillup.webp");
   // (2026-11-25) the bonus worlds' own pieces (platefx.js) come with each world after the game is up (Worlds), not here
   // a plate named in :root is the desktop one; on a phone-sized window only its _m twin is drawn
   return [...new Set([...urls].map(u => /(bonus_wall|scene\/plate_\w+?)\.webp$/.test(u) && !/_m\.webp$/.test(u) ? plateUrl(u) : u))];
@@ -10024,6 +10059,25 @@ function hudBack() {
   bar.classList.add("back");
   bar.addEventListener("animationend", () => bar.classList.remove("back"), { once: true });
 }
+// the gold behind a win's figure (owner, 2026-12-06): painted nuggets thrown out on loose arcs - every one its own angle
+// (mostly up and out), reach, size, tumble, spin and fall, its own speed and start, so nothing lines up into a ring - and
+// star glints twinkling round the figure
+function twFlakes() {
+  const low = document.documentElement.classList.contains("q-low"), n = low ? 18 : 38, k = low ? 7 : 16, R = (a, b) => a + Math.random() * (b - a);
+  let h = "";
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + R(-1.3, 1.3) * (Math.random() < .28 ? 2.3 : 1), reach = R(10, 36) * (Math.random() < .3 ? .55 : 1);
+    const bx = Math.cos(a) * reach * R(.9, 1.4), by = Math.sin(a) * reach * R(.6, 1) - R(2, 9);
+    const ex = bx * R(1.1, 1.5) + R(-6, 6), ey = by + R(24, 48);
+    h += `<span class="n" style="--img:url(assets/symfx/gnug${1 + i % 2}.webp);--s:${R(2.6, 5.6).toFixed(2)}vmin;--t:${R(2.4, 4).toFixed(2)}s;--d:${R(0, 3).toFixed(2)}s;` +
+      `--tt:${R(.55, 1.2).toFixed(2)}s;--ts:${R(1.4, 3.2).toFixed(2)}s;--rs:${Math.random() < .5 ? "" : "-"}360deg;` +
+      `--bx:${bx.toFixed(1)}vmin;--by:${by.toFixed(1)}vmin;--ex:${ex.toFixed(1)}vmin;--ey:${ey.toFixed(1)}vmin"></span>`;
+  }
+  for (let i = 0; i < k; i++)
+    h += `<span class="k" style="--img:url(assets/symfx/spark.webp);--s:${R(2.2, 5).toFixed(2)}vmin;--x:${R(-36, 36).toFixed(1)}vmin;--y:${R(-24, 20).toFixed(1)}vmin;` +
+      `--t:${R(1.1, 2.3).toFixed(2)}s;--d:${R(0, 3).toFixed(2)}s"></span>`;
+  return h;
+}
 function totalWinScreen(amount, { total = true } = {}) {
   return new Promise(resolve => {
     const wrap = document.createElement("div");
@@ -10039,7 +10093,7 @@ function totalWinScreen(amount, { total = true } = {}) {
       // "remove the way around the board of the money and make it something else" - "mushrooms and clovers") little mushrooms
       // and clovers popping outward from the figure, where the gold coins and eggs were
       `<i class="twrays" aria-hidden="true"></i>` +
-      `<i class="twpops" aria-hidden="true"><span style="--a:0deg;--d:0.00s" class="egg"></span><span style="--a:26deg;--d:0.17s" class="coin"></span><span style="--a:51deg;--d:0.34s" class="coin"></span><span style="--a:77deg;--d:0.51s" class="egg"></span><span style="--a:103deg;--d:0.68s" class="coin"></span><span style="--a:129deg;--d:0.00s" class="coin"></span><span style="--a:154deg;--d:0.17s" class="egg"></span><span style="--a:180deg;--d:0.34s" class="coin"></span><span style="--a:206deg;--d:0.51s" class="coin"></span><span style="--a:231deg;--d:0.68s" class="egg"></span><span style="--a:257deg;--d:0.00s" class="coin"></span><span style="--a:283deg;--d:0.17s" class="coin"></span><span style="--a:309deg;--d:0.34s" class="egg"></span><span style="--a:334deg;--d:0.51s" class="coin"></span></i>` +
+      `<i class="twpops" aria-hidden="true">${twFlakes()}</i>` +
       `<div class="twin">` +
         `<div class="twhead blank">` +   // every headline the popup can show, stacked, so a swap is instant
           [...WIN_TIERS.map(t => t.art), TOTAL_ART].map(art =>
