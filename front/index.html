@@ -6637,17 +6637,16 @@ function applyVolumes() {
 // game where the old loop sat, the menu under it and the bonus and its screens a little over it,
 // all well under the effects. bpm and bars give the cue's beat, so the free spins can start on one.
 const MUSIC = {
-  // (2026-12-02) Squawk Rock: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
-  // free spins loop (Lyria takes cut by tools/music; each file carries 4800 frames of its own start after its end, never played)
-  base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 3252705, aacStart: 5824, aacFrames: 3263488, bpm: 85.0, bars: 24, level: 0.178 },
-  menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 2272421, aacStart: 5824, aacFrames: 2283520, bpm: 81.112, bars: 16, level: 0.224 },
-  // (2026-12-02) Squawk Rock: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
-  // music3/intro_build.py): bars 1-3 play once, bars 4-11 go round. Its head ends exactly where the loop starts, so head = headLen.
-  // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
-  intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
-  bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1676391, aacStart: 5824, aacFrames: 1687552, bpm: 109.95, bars: 16, level: 0.3 },
-  // (2026-12-02) Squawk Rock: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
-  total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 819192, aacStart: 5824, aacFrames: 830464, bpm: 112.501, bars: 8, level: 0.33 },     // .398 until 2026-11-24
+  // (owner, 2026-12-21: "Music is still Garden Stash's ... fix") Squawk Rock's own island music, made with OpenArt and cut into
+  // loops of whole bars by tools/squawk/music_build.py (it prints these entries): a tiki lounge groove for the base game, a
+  // calm evening loop for the bonus menu, tiki drums for the YOU WON n FREE SPINS screen, an island party for the free
+  // spins and a celebration for the bonus's TOTAL WIN. Every loop is a plain loop (no head); each file carries 4800 frames
+  // of its own start after its end, never played.
+  base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 3071317, aacStart: 5824, aacFrames: 3082240, bpm: 90.02, bars: 24, level: 0.197 },
+  menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 2237980, aacStart: 5824, aacFrames: 2248704, bpm: 82.36, bars: 16, level: 0.251 },
+  intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 767680, aacStart: 5824, aacFrames: 779264, bpm: 120.05, bars: 8, level: 0.345 },
+  bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1588486, aacStart: 5824, aacFrames: 1599488, bpm: 116.035, bars: 16, level: 0.315 },
+  total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 838695, aacStart: 5824, aacFrames: 849920, bpm: 109.885, bars: 8, level: 0.379 },
 };
 const MUSIC_RATE = 48000;
 const OPUS_OK = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs="opus"'); } catch (e) { return false; } })();
@@ -7179,6 +7178,62 @@ function symFx(name, r, y, o = {}) {
   const b = cellBox(r, y), c0 = cellBox(0, 0), c1 = cellBox(1, 1);
   return SymFX.play(name, Object.assign({ host: $("fxLayer"), x: b.x + b.w / 2, y: b.y + b.h / 2, ux: c1.x - c0.x, uy: c1.y - c0.y,
     size: b.w, rate: () => 1 / tempo(), reduced: REDUCED_MOTION, lite: FX_LITE }, o));
+}
+// (owner, 2026-12-21: "Cannon at the board's edge: it still turns toward the missing cells for a moment before moving on" - fix)
+// The Coconut Cannon's clip is put together here for the cells that are really there: it turns only to those, in order
+// round the clock, and fires at each. Same motion, pieces and timing per shot as symfx.json's "cannon_fire"
+// (tools/squawk/symfx_author.py), which stays as the fallback. has(dx, dy): fire at this cell; shell(dx, dy): leave a
+// cracked golden shell on it.
+const CANNON_ORDER = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+function cannonClip(has, shell) {
+  if (!SymFX.data || !SymFX.data() || !SymFX.data().clips.cannon_fire) return "cannon_fire";
+  const R = v => Math.round(v * 1e4) / 1e4, rad = d => d * Math.PI / 180, lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  const wrap = a => ((a + 180) % 360 + 360) % 360 - 180;
+  const NAT = -14, MZ = [0.406, -0.310], PITCH = 1.08;   // where the barrel points in the picture; its muzzle from the pivot (cells)
+  const mat = (s, rot, tx, ty, al) => { const c = Math.cos(rad(rot)), sn = Math.sin(rad(rot)); return [s * c, s * sn, -s * sn, s * c, tx, ty, al].map(R); };
+  const track = (s, z, piv, f0, frames) => ({ s, z, piv, f0, k: 7, m: frames.flat() });
+  const T = CANNON_ORDER.filter(([dx, dy]) => has(dx, dy));
+  const st = T.map(([dx, dy]) => { const al = Math.atan2(dy, dx) * 180 / Math.PI; return dx < 0 ? [-1, wrap(al - (180 - NAT))] : [1, wrap(al - NAT)]; });
+  const A = T.map((_, k) => 14 + 8 * k), F = A.map(a => a + 4), L = A.map(a => a + 7);
+  const REST0 = (T.length ? L[T.length - 1] : 12) + 3, REST1 = REST0 + 5, POP = REST1 + 3, HOLD = POP + 2, NZ = POP + 7, END = HOLD + 18;
+  const state = f => {
+    if (!T.length || f < A[0]) { const t = Math.min(1, f / 12); return [1, -7 * Math.sin(Math.PI * 2 * t) * (1 - t * .3)]; }
+    let prev = [1, 0], cur = prev, s = prev;
+    for (let k = 0; k < T.length && f >= A[k]; k++) { const w = ease(Math.min(1, (f - A[k]) / 3)); cur = st[k]; s = [lerp(prev[0], cur[0], w), lerp(prev[1], cur[1], w)]; prev = cur; }
+    if (f >= REST0) { const w = ease(Math.min(1, (f - REST0) / (REST1 - REST0))); s = [lerp(cur[0], 1, w), lerp(cur[1], 0, w)]; }
+    return s;
+  };
+  const xf = (m, rot, s = 1) => { const c = Math.cos(rad(rot)), sn = Math.sin(rad(rot)); return [m * s * c, m * s * sn, -s * sn, s * c]; };
+  const zp = [];
+  for (let f = 0; f < NZ; f++) {
+    const [m, rot] = state(f); let s = 1, tx = 0, ty = 0, al = 1;
+    if (f < 12) s = 1 + .07 * Math.sin(Math.PI * f / 6) * (f < 6 ? 1 : -.6);
+    T.forEach(([dx, dy], k) => { const j = f - F[k], ln = Math.hypot(dx, dy); if (j >= 0 && j <= 2) { const kick = [.13, .07, .025][j]; tx -= dx / ln * kick; ty -= dy / ln * kick; s *= [.93, .97, 1][j]; } });
+    ty -= .12 * (1 - Math.abs(m));   // a little hop as it swings round
+    if (f >= POP) { const j = f - POP; s *= 1 + .07 * j; al = Math.max(0, 1 - j / 6); }
+    zp.push([...xf(m, rot, s), tx, ty, al].map(R));
+  }
+  const tr = [track("$ZP", 30, [.5, .55], 0, zp)], ev = { stab: 6, whirl: 12 };
+  const burst = [[.4, 1], [.75, 1], [1, .9], [1.12, .7], [1.18, .5], [1.22, .3], [1.25, .1]];
+  T.forEach(([dx, dy], k) => {
+    const tag = dx + ":" + dy, [a, b, c, d] = xf(st[k][0], st[k][1]), mx = (a * MZ[0] + c * MZ[1]) / PITCH, my = (b * MZ[0] + d * MZ[1]) / PITCH;
+    const al = Math.atan2(dy, dx) * 180 / Math.PI, ln = Math.hypot(dx, dy);
+    ev["fire:" + tag] = F[k]; ev["land:" + tag] = L[k];
+    tr.push(track("mflash", 32, [.2, .72], F[k], [[.7, 1], [1.05, .9], [.9, .35]].map(([s, o]) => mat(s, al + 32, mx, my, o))));
+    tr.push(track("gcoco", 33, [.5, .5], F[k], [0, 1, 2, 3].map(i => mat(.85 + .1 * i, 110 * i, lerp(mx, dx, i / 3), lerp(my, dy, i / 3), 1))));
+    tr.push(track("smoke", 31, [.5, .5], F[k] + 1, [0, 1, 2, 3, 4, 5, 6, 7].map(i => mat(.5 + .09 * i, 12 * i, mx + dx / ln * .03 * i, my + dy / ln * .03 * i - .015 * i, Math.max(0, .8 - i * .1)))));
+    tr.push(track("gburst", 24, [.5, .5], L[k], burst.map(([s, o], i) => mat(s, 6 * i, dx, dy, o))));
+    for (const sg of [-1, 1]) tr.push(track("gbits", 23, [.5, .5], L[k], [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => mat(.55 + .03 * i, sg * 35 * i, dx + sg * .05 * i, dy - .3 * Math.sin(Math.PI * i / 8) + .03 * i, i < 6 ? 1 : (9 - i) / 4))));
+    if (shell(dx, dy)) {
+      const hf = [];
+      for (let f = L[k] + 1; f < END; f++) { const i = f - L[k] - 1; let s = i < 4 ? [.35, .8, 1.08, 1][i] : 1, o = 1; if (f > HOLD + 5) { o = Math.max(0, 1 - (f - HOLD - 5) / 12); s *= 1 - (f - HOLD - 5) * .02; } hf.push(mat(s, 0, dx, dy + .16, o)); }
+      tr.push(track("ghalves", 10, [.5, .6], L[k] + 1, hf));
+    }
+  });
+  ev["land:0:0"] = POP; ev.hold = HOLD;
+  tr.push(track("gburst", 34, [.5, .5], POP, [[.5, 1], [.95, 1], [1.3, .9], [1.5, .7], [1.6, .5], [1.68, .3], [1.72, .1]].map(([s, o], i) => mat(s, 8 * i, 0, 0, o))));
+  for (const sg of [-1, 1]) tr.push(track("gbits", 33, [.5, .5], POP, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => mat(.7, sg * 40 * i, sg * .07 * i, -.34 * Math.sin(Math.PI * i / 8) + .03 * i, i < 6 ? 1 : (9 - i) / 4))));
+  return { n: END + 2, hold: HOLD, ev, tr };
 }
 // One Lava Flow's show, start to end (several in one step run together). (owner, 2026-12-20: "have the lava multiplier
 // go to the top of column. then have lava continue to spill from where it's already falling from on the symbol and have
@@ -7797,7 +7852,7 @@ const handlers = {
       // at each one. No more gold balls") symfx "cannon_fire": it swings to each of the cells round it in turn and fires; the
       // golden coconut bursts on the cell, what it hit breaks there and then, and a cracked golden shell lies on every cell
       // it cleared until the multipliers are on. Pieces tagged d: (the shells) only on cells whose symbol goes; n: on all.
-      const fx = symFx("cannon_fire", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => (t[0] === "d" ? dirt : mine).has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
+      const fx = symFx(cannonClip((dx, dy) => mine.has(dx + ":" + dy), (dx, dy) => dirt.has(dx + ":" + dy)), zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => (t[0] === "d" ? dirt : mine).has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
       setCell(zr, zy, { name: "X" });   // (the clip's own cannon, in the same pose, takes its place)
       fx.at("stab").then(() => { Cam.punch(me, .4); });
       for (const k of mine) {
@@ -8359,7 +8414,7 @@ const handlers = {
     const stays = (r, y) => !!(state.fill && state.fill[r] && state.fill[r][y]) && !(r === zr && y === zy) && !buried.has(r + "," + y);
     const mine = new Set(area.filter(([r, y]) => !stays(r, y)).map(([r, y]) => (r - zr) + ":" + (y - zy)));
     let clearing = false;
-    const fx = symFx("cannon_fire", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
+    const fx = symFx(cannonClip((dx, dy) => mine.has(dx + ":" + dy), (dx, dy) => mine.has(dx + ":" + dy)), zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
     setCell(zr, zy, { name: "X" });
     for (const k of mine) {
       if (k === "0:0") continue;

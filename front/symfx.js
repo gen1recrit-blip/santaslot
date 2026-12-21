@@ -53,7 +53,7 @@
 
   function play(name, o) {
     o = o || {};
-    const clip = data && data.clips[name];
+    const clip = name && typeof name === "object" ? name : data && data.clips[name];   // a clip by name, or one the game put together itself (cannonClip)
     const waits = {}, hit = new Set();
     let ended = false, doneRes;
     const done = new Promise(r => { doneRes = r; });
