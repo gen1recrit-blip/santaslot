@@ -3,6 +3,12 @@
 Branch `squawk-rock`: a 7x5 cluster slot on Garden Stash's engine code and math (team `smukiez`, engine.io slug `squawk-rock`).
 The math files in `math/` are Garden Stash's, unchanged (math v1 on engine.io).
 
+### 2026-12-21: after the fix list
+- Music: five new island loops (base, menu, bonus intro, bonus, total win) made with OpenArt; nothing from Garden Stash is left in the music.
+- Loading card "Hot Features" redrawn with the new cannon (golden coconut loaded).
+- Coconut Cannon: its clip is built at run time for the cells that exist (`cannonClip` in index.html), so at the board's edge it no longer turns toward missing cells.
+- Parrot: every background clip was remade from a beak-shut picture. He stands with a slow sway (beak shut), sips, fans himself with a wing, and flies to the bar and back after putting his drink down on the sand (two wings, no hand). The old dance clip is gone. `bonus_wall.webp` shows the shut beak too.
+
 ## Front end, 2026-12-20 fix list (owner's 25 items)
 What the player sees:
 - Background: the volcano's lava, smoke, torches and clouds move (the approved loop). On a wide screen the parrot stands on the

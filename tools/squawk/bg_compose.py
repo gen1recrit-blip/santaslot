@@ -6,7 +6,7 @@ spot most of the time)."""
 import cv2, numpy as np, subprocess, sys, os
 W, H = 1920, 1080
 V3 = '/mnt/user-data/outputs/squawk/background_loop_v3.mp4'
-SRC = '/home/claude/work/fix/vid'; OUT = '/home/claude/work/fix/bg'
+SRC = '/home/claude/work/fix/vid2'; OUT = '/home/claude/work/fix/bg2'
 
 def frames(path):
     cap = cv2.VideoCapture(path); out = []
@@ -18,7 +18,13 @@ def frames(path):
 
 v3 = frames(V3); print('v3', len(v3), flush=True)
 fly = frames(f'{SRC}/fly.mp4')
-plate = np.median(np.stack(fly[::6]), axis=0).astype(np.uint8)
+# Clean plate: in this flying clip he first stands his drink on the sand, so the plate is the middle value over
+# the frames where he is away (92..212), and the patch of sand where the drink stands is taken from the idle clip
+# (he never covers it there). That keeps the drink in the picture while he is in the air.
+plate = np.median(np.stack(fly[92:213:3]), axis=0).astype(np.uint8)
+_idle = frames(f'{SRC}/idle.mp4'); _sand = np.median(np.stack(_idle[::8]), axis=0).astype(np.uint8); del _idle
+_m = np.zeros((H, W), np.float32); cv2.ellipse(_m, (1520, 962), (92, 96), 0, 0, 360, 1.0, -1); _m = cv2.GaussianBlur(_m, (0, 0), 9)[..., None]
+plate = (_sand.astype(np.float32) * _m + plate.astype(np.float32) * (1 - _m)).astype(np.uint8)
 cv2.imwrite(f'{OUT}/plate.png', plate)
 k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)); k9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
 
@@ -52,7 +58,7 @@ def build(name, src, pad=0):
         o = (f.astype(np.float32) * a3 + b.astype(np.float32) * (1 - a3)).astype(np.uint8)
         enc.stdin.write(o.tobytes())
         if name == 'idle' and i in (0, 60): cv2.imwrite(f'{OUT}/chk_{name}_{i}.jpg', o); cv2.imwrite(f'{OUT}/chk_{name}_{i}_a.jpg', (a * 255).astype(np.uint8))
-        if name == 'fly' and i in (70, 110, 150): cv2.imwrite(f'{OUT}/chk_{name}_{i}.jpg', o); cv2.imwrite(f'{OUT}/chk_{name}_{i}_a.jpg', (a * 255).astype(np.uint8))
+        if name == 'fly' and i in (30, 60, 110, 150, 250): cv2.imwrite(f'{OUT}/chk_{name}_{i}.jpg', o); cv2.imwrite(f'{OUT}/chk_{name}_{i}_a.jpg', (a * 255).astype(np.uint8))
     enc.stdin.close(); enc.wait()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/parrot_{name}.mp4', '-vf', 'scale=1280:720:flags=lanczos', '-an', '-c:v', 'libx264',
                     '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-g', '48', f'{OUT}/parrot_{name}_720.mp4'])

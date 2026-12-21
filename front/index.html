@@ -3755,8 +3755,10 @@
     A.addEventListener("playing", function () { A.classList.add("on"); setTimeout(function () { A.classList.remove("first"); }, 700); }, { once: true });
     if (small) { B.remove(); A.loop = true; A.src = "assets/scene/beach_loop_m.mp4"; }
     else {
-      // what he does next: two rounds of standing, then one of his moves, in turn
-      var acts = ["sip", "wing", "dance", "fly"], step = 0, ai = 0;
+      // what he does next: two rounds of standing (a slow tipsy sway, beak shut), then one of his moves, in turn.
+      // Owner, 2026-12-21: "the bird is still moving his mouth to much like hes talking" - every clip keeps the beak
+      // shut now (the old dance went: he laughed in it), and he puts the drink down before he flies
+      var acts = ["sip", "wing", "fly"], step = 0, ai = 0;
       var pick = function () { step++; return step % 3 ? "idle" : acts[ai++ % acts.length]; };
       A.src = url("idle"); B.src = url(pick()); B.load();
       var swap = function () {
