@@ -8887,7 +8887,7 @@ async function presentRound(round, { settle = true } = {}) {
     Scene.to("nitro");
     // the NITRO SPIN splash only on the first spin after it is switched on (owner, 2026-11-17: "where it says nitro
     // spin only do that on the first one"); setActive clears nitroShown when NITRO goes off
-    if (!state.nitroShown) { state.nitroShown = true; await modeSplash(["FULL", "BLOOM"]); }   // (2026-12-06: was the Moo From Mars "BARN BLASTOFF")
+    if (!state.nitroShown) { state.nitroShown = true; await modeSplash(["LAVA", "SURGE"]); }   // (2026-12-21: was Garden Stash's "FULL BLOOM")
   }
   // a handler may take the events that follow it as well (pumps of one step fire together): state.evi
   state.evs = evs;
@@ -9495,7 +9495,7 @@ function refreshBet() {
   if (st) {
     st.classList.toggle("boost", boost);
     const lbl = st.querySelector(".lbl");
-    if (lbl) lbl.textContent = act === "nitro" ? T("Blastoff") : act === "chance" ? T("Encounter") : T("Bet");
+    if (lbl) lbl.textContent = act === "nitro" ? T("Lava Surge") : act === "chance" ? T("Happy Hour") : T("Bet");   // (2026-12-21: were "Blastoff" / "Encounter" from Moo From Mars)
   }
   paintActive();
   if (!REPLAY) rememberBet();
