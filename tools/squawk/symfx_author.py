@@ -64,14 +64,7 @@ SW_ = GS['w'] / SPR['lstream']['w']; HWM = GS['w'] / 2 / UYS + 0.04
 tr.append(track('lstream', 22, [0.5, 1.0], 37, [mat(SW_, 0, GS['cx'] / UYS, front(f) - 0.3, 1.0, sy=1.0) for f in range(37, 99)], mask=[-HWM, 0.02, HWM, 4.5]))
 tr.append(track('lhead', 23, [0.5, 1.0], 37, [mat(SW_ * 0.8 + 0.03 * math.sin(f * 1.3), 0, GS['cx'] / UYS, (f - 41) / 4 + 0.14, 1.0, sy=SW_ * 0.8 - 0.03 * math.sin(f * 1.3)) for f in range(37, 67)], mask=[-0.5, -0.5, 0.5, 4.5]))
 for y in range(5):
-    f0 = 41 + 4 * y; d0 = 86 + 2 * y; frs = []
-    for f in range(f0, d0 + 8):
-        i = f - f0
-        if i < 5: s_ = (0.2, 0.62, 0.98, 1.07, 1.02)[i]; a_ = 1.0
-        elif f < d0: s_ = 1 + 0.016 * math.sin((f + 3 * y) * 0.7); a_ = 1.0
-        else: j = (f - d0) / 7; s_ = 1 - 0.75 * j * j; a_ = max(0, 1 - j * j)
-        frs.append(mat(s_, 0, 0, y, a_))
-    tr.append(track('lpool', 18, [0.5, 0.5], f0, frs))
+    f0 = 41 + 4 * y     # (owner, 2026-12-20: "the cell gets like this rocky lava pit behind the lava pour could you remove that": no pools, only the pour)
     tr.append(track('lsplash', 24, [0.5, 0.85], f0 - 1, [mat(0.45 + 0.11 * i, 0, 0, y + 0.3, 1.0 if i < 4 else max(0, 1 - (i - 3) / 4)) for i in range(8)]))
     for sgn in (-1, 1):
         n = 2 * y + (0 if sgn < 0 else 1); frs = []
