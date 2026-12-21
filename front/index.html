@@ -3727,7 +3727,13 @@
 <body>
 <div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Squawk Rock: a tiki bar under a volcano at sunset"><video id="bgvid" class="bgv" muted playsinline preload="auto" aria-hidden="true"></video><video id="bgvid2" class="bgv" muted playsinline preload="auto" aria-hidden="true"></video></div>
 <style>.bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--wall-x, 50%) var(--wall-y, 50%); opacity: 0; }
-  .bgv.on { opacity: 1; } .bgv.first { transition: opacity .6s; }</style>
+  .bgv.on { opacity: 1; } .bgv.first { transition: opacity .6s; }
+  /* the parrot's reactions: a small clip of him laid over the spot where he stands, its left and top edges faded out so
+     it melts into the beach video playing underneath */
+  .bgr { position: absolute; opacity: 0; transition: opacity .16s linear; pointer-events: none; object-fit: fill;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 13.6%), linear-gradient(to bottom, transparent 0, #000 12.9%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 13.6%), linear-gradient(to bottom, transparent 0, #000 12.9%); mask-composite: intersect; }
+  .bgr.on { opacity: 1; }</style>
 <script>
 // Squawk Rock (2026-12-20 fix list): the beach moves - video laid exactly over #bgwall's still picture (same cover fit).
 // Every clip is the same six-second volcano loop (lava running, smoke, torches, clouds) with the parrot doing one thing
@@ -3760,29 +3766,77 @@
       // shut now (the old dance went: he laughed in it), and he puts the drink down before he flies
       var acts = ["sip", "wing", "fly"], step = 0, ai = 0;
       var pick = function () { step++; return step % 3 ? "idle" : acts[ai++ % acts.length]; };
-      A.src = url("idle"); B.src = url(pick()); B.load();
+      var setClip = function (v, n) { v._n = n; v.src = url(n); v.load(); };
+      A._n = "idle"; A.src = url("idle"); setClip(B, pick());
       var swap = function () {
         if (dead) return;
         var old = cur; cur = nxt; nxt = old;
-        var show = function () { cur.classList.add("on"); old.classList.remove("on"); old.src = url(pick()); old.load(); };
+        var show = function () { cur.classList.add("on"); old.classList.remove("on"); setClip(old, pick()); };
         cur.addEventListener("playing", show, { once: true });
         if (wantPlay && !document.hidden) play(cur);
       };
       A.addEventListener("ended", swap); B.addEventListener("ended", swap);
       // a clip that fails to load is skipped: the one showing simply plays again
-      var redo = function (e) { if (e.target === nxt) { nxt.src = url("idle"); nxt.load(); } };
+      var redo = function (e) { if (e.target === nxt) setClip(nxt, "idle"); };
       A.addEventListener("error", redo); B.addEventListener("error", redo);
+
+      // His reactions (owner, 2026-12-21: "giving dead spins a bit more life ... lets do this"): three short OpenArt clips of
+      // him - lean: two pearls are down and he leans in to watch; slump: the third never came; toast: a round that paid -
+      // laid over the spot where he stands while the beach video carries on underneath, so the lava and clouds never jump.
+      // His beak is shut in every frame of all three (checked frame by frame, tools/squawk/beakstrip.py). They only show
+      // what has just happened on the board; nothing here hints at what the next spin will do. Only while he stands there:
+      // not while he flies, not under a bonus background, not on a phone or the low tier (none of this code runs there).
+      var RX = 1260, RY = 380, RW = 660, RH = 700;      // the clip's place in the 1920 x 1080 beach picture (tools/squawk/react_compose.py)
+      var R = [document.createElement("video"), document.createElement("video")], ri = 0, rOn = null, rLast = {}, blobs = {};
+      R.forEach(function (v) { v.className = "bgr"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true; v.preload = "auto"; B.after(v); });
+      var place = function () {       // the same fit as the beach video (object-fit: cover), so the clip lands on him exactly
+        var box = A.parentNode, W = box.clientWidth, H = box.clientHeight, s = Math.max(W / 1920, H / 1080);
+        var op = String(getComputedStyle(A).objectPosition || "50% 50%").split(" "), px = parseFloat(op[0]) / 100, py = parseFloat(op.length > 1 ? op[1] : op[0]) / 100;
+        if (!(px >= 0 && px <= 1)) px = .5; if (!(py >= 0 && py <= 1)) py = .5;
+        var ox = (W - 1920 * s) * px, oy = (H - 1080 * s) * py;
+        R.forEach(function (v) { v.style.left = (ox + RX * s) + "px"; v.style.top = (oy + RY * s) + "px"; v.style.width = (RW * s) + "px"; v.style.height = (RH * s) + "px"; });
+      };
+      place(); addEventListener("resize", place);
+      var rfile = function (n) { return "assets/scene/react_" + n + (big ? "" : "_720") + ".mp4"; };
+      // fetched once, a few seconds in, so a reaction starts the moment it is called for
+      setTimeout(function () { ["lean", "slump", "toast"].forEach(function (n) {
+        try { fetch(rfile(n)).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b && !dead) blobs[n] = URL.createObjectURL(b); }).catch(function () {}); } catch (e) { /* played from the file instead */ }
+      }); }, 5000);
+      var stopReact = function () { R.forEach(function (v) { v.classList.remove("on"); try { v.pause(); } catch (e) {} }); rOn = null; };
+      var react = function (n) {
+        if (dead || !wantPlay || document.hidden || cur._n === "fly" || !cur.classList.contains("on")) return;
+        var now = performance.now();
+        if (n === "toast" && (rOn || now - (rLast.toast || 0) < 12000 || now - Math.max(rLast.lean || 0, rLast.slump || 0) < 3500)) return;   // a toast never cuts in, and not twice in a row
+        if (n === rOn) return;
+        rLast[n] = now; rOn = n;
+        var v = R[ri = 1 - ri], other = R[1 - ri], shown = false;
+        var done = function () { v.classList.remove("on"); if (rOn === n) rOn = null; };
+        v.onplaying = function () { if (shown || rOn !== n) return; shown = true; v.classList.add("on"); other.classList.remove("on"); };
+        v.onended = done; v.onerror = done;
+        v.src = blobs[n] || rfile(n); play(v);
+      };
+      window.__parrot = function (kind) {
+        try {
+          if (kind === "dead") {       // a run of spins that paid nothing: his next move is a sip
+            if (!dead && wantPlay && cur._n !== "sip" && nxt._n !== "sip" && nxt.paused) setClip(nxt, "sip");
+            return;
+          }
+          var n = { lean: "lean", lose: "slump", toast: "toast", big_win: "toast", bonus: "toast" }[kind];
+          if (n) react(n);
+        } catch (e) { /* he just keeps standing */ }
+      };
+      window.__parrotStop = stopReact;
     }
     var go = function () { if (!dead && wantPlay && !document.hidden) play(cur); };
     go(); addEventListener("pointerdown", go, { once: true }); addEventListener("keydown", go, { once: true });
-    window.__bgPlay = function (on) { if (dead) return; wantPlay = !!on; if (wantPlay && !document.hidden) play(cur); else cur.pause(); };
+    window.__bgPlay = function (on) { if (dead) return; wantPlay = !!on; if (wantPlay && !document.hidden) play(cur); else { cur.pause(); if (window.__parrotStop) __parrotStop(); } };
     document.addEventListener("visibilitychange", function () {
       var av = document.getElementById("altvid");
       if (document.hidden) { if (!dead) cur.pause(); if (av) av.pause(); }
       else if (av) play(av); else go();
     });
     // the quality tier can drop to low after start (quality.js): the videos go, the still pictures stay
-    new MutationObserver(function () { if (document.documentElement.classList.contains("q-low")) { dead = true; A.remove(); B.remove(); var av = document.getElementById("altvid"); if (av) av.remove(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { if (document.documentElement.classList.contains("q-low")) { dead = true; A.remove(); B.remove(); [].forEach.call(document.querySelectorAll(".bgr"), function (v) { v.remove(); }); var av = document.getElementById("altvid"); if (av) av.remove(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   } catch (e) { /* the still picture is underneath */ }
 })();
 </script></div>
@@ -6043,6 +6097,8 @@ async function renderReveal(ev) {
   const onCrewLeader = () => {
     if (++crewDown !== 2) return;
     goldReels.forEach(el => { el.classList.add("antic"); anticOn(el); });
+    // the drum roll and the parrot's lean start here too, on the second pearl, for the same reason (owner, 2026-12-21)
+    if (!state.skip) { if (window.SpecialFX && SpecialFX.anticSound) SpecialFX.anticSound(); if (window.__parrot) __parrot("lean"); }
     // and the board leans in for the wait, reaching full size as the last held icon lands
     boardZoom(true, goldReels, revealMs - (performance.now() - revealStart) - 250 * t);
   };
@@ -6538,7 +6594,7 @@ const SFX_SETS = {
   // Falcos (soft and short, mixed under the music: FALCOS_DESIGN.md "Sound"; levels from the -26 LUFS masters)
   // (2026-11-24 final pass) each symbol's own win sound, generated (tools/haydayhaul/sfx/make_wins2.py), 2-3 takes each
   winParrot: ["sq_win_parrot", 1, .5, .1], winTiki: ["sq_win_tiki", 1, .5, .08], winDrink: ["sq_win_drink", 1, .5, .08], winTorch: ["sq_win_torch", 1, .55, .08],
-  anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
+  anticRiser: ["sq_tease_roll", 1, .45, .03],    // two pearls down and a column held back: an island drum roll, bongos and log drums speeding up (OpenArt; specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
   // (2026-12-02) Squawk Rock's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
@@ -7736,8 +7792,9 @@ const handlers = {
     if (ev.gameType === "basegame" && !state.bonus) musicTo("base");
     await renderReveal(ev);
     // the near miss is over once the board is down: the scatters stop breathing fast (2026-11-24 bug hunt: they kept
-    // the 2.6x pulse on the resting board, and through every later free spin of a bonus); a skip also cuts the riser
-    if (window.SpecialFX) SpecialFX.anticipation(false, state.skip);
+    // the 2.6x pulse on the resting board, and through every later free spin of a bonus); the drum roll stops with the
+    // last column, hit or miss (a roll still going over the settled board would promise something that is not coming)
+    if (window.SpecialFX) SpecialFX.anticipation(false, true);
     paintGrid();
     await delay(150);
   },
@@ -8827,6 +8884,12 @@ async function presentRound(round, { settle = true } = {}) {
   if (state.anticipated && !state.bonusHit) charReact("lose");
 
   const win = state.roundPayout;
+  // the parrot (owner, 2026-12-21): a toast for a round that paid twice the bet or more; after six rounds in a row that
+  // paid nothing his next move is a sip. Both only look back at what happened - never a hint that a win is coming.
+  if (window.__parrot) {
+    if (win > 0) { deadRun = 0; if (mult >= 2) __parrot("toast"); }
+    else if (++deadRun >= 6) { deadRun = 0; __parrot("dead"); }
+  }
   state.skip = false;
   $("spinBtn").classList.remove("armed");   // the reels are done: back to black
   spinArrows.stop();                        // and the arrows come to rest upright
@@ -9435,7 +9498,8 @@ function charVoice(kind) {
   voiceAt = now;
   setTimeout(() => sfx(lines[Math.floor(Math.random() * lines.length)]), 260);
 }
-let charReact = kind => { if (window.GnomeFX) GnomeFX.react(kind); if (window.PlateFX) PlateFX.react(kind); if (window.SceneFX && SceneFX.react) SceneFX.react(kind); charVoice(kind); }, charEnter = () => {}, charExit = () => {};   // the gnome (gnomefx.js)
+let deadRun = 0;   // rounds in a row that paid nothing (the parrot's sip)
+let charReact = kind => { if (window.__parrot) __parrot(kind); if (window.GnomeFX) GnomeFX.react(kind); if (window.PlateFX) PlateFX.react(kind); if (window.SceneFX && SceneFX.react) SceneFX.react(kind); charVoice(kind); }, charEnter = () => {}, charExit = () => {};   // the gnome (gnomefx.js)
 const charsLoaded = Promise.resolve([]);
 
 /* ---------- fit to screen ---------- */

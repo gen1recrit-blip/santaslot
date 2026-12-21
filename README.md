@@ -9,6 +9,12 @@ The math files in `math/` are Garden Stash's, unchanged (math v1 on engine.io).
 - Coconut Cannon: its clip is built at run time for the cells that exist (`cannonClip` in index.html), so at the board's edge it no longer turns toward missing cells.
 - Parrot: every background clip was remade from a beak-shut picture. He stands with a slow sway (beak shut), sips, fans himself with a wing, and flies to the bar and back after putting his drink down on the sand (two wings, no hand). The old dance clip is gone. `bonus_wall.webp` shows the shut beak too.
 
+### 2026-12-21: the parrot reacts to the game
+- Three OpenArt clips (Wan 2.7, with an open beak forbidden outright; every frame checked with `tools/squawk/beakstrip.py`): `react_lean` when the second pearl lands, `react_slump` when the tease misses, `react_toast` for a round that paid twice the bet or more, a big win, or a bonus. They are small clips laid over the spot where he stands (`.bgr` videos, `__parrot` in index.html; built by `tools/squawk/react_compose.py`), so the beach video underneath never jumps.
+- After six rounds in a row that paid nothing, his next move is the sip.
+- The tease's sound is an island drum roll (`sq_tease_roll`); it and the lean start on the second pearl and the roll stops with the last column.
+- Desktop and wide windows only, like the parrot himself. Nothing here hints at what the next spin will do.
+
 ## Front end, 2026-12-20 fix list (owner's 25 items)
 What the player sees:
 - Background: the volcano's lava, smoke, torches and clouds move (the approved loop). On a wide screen the parrot stands on the

@@ -278,10 +278,15 @@
   let riser = null;
   function anticipation(on, cut = false) {
     pulseMul = on ? SFX_CONFIG.anticipation.pulseMul : 1;
-    if (on && SFX_CONFIG.anticipation.sound && window.gameSfx) riser = window.gameSfx(SFX_CONFIG.anticipation.sound, 400) || null;
     if (!on && cut && riser) { try { riser.stop(); } catch (e) { /* already over */ } }
     if (!on) riser = null;
     if (live.size) wake();
+  }
+
+  // The tease's sound (Squawk Rock: an island drum roll) starts when the second pearl is down (index.html, onCrewLeader),
+  // not at the top of the reveal: a roll over an empty board would give the tease away before a pearl had landed.
+  function anticSound() {
+    if (!riser && SFX_CONFIG.anticipation.sound && window.gameSfx) riser = window.gameSfx(SFX_CONFIG.anticipation.sound, 0) || null;
   }
 
   function trigger(cellsList) {
@@ -343,7 +348,7 @@
     if (typeof setCell === "function") setCell(r, y, { name: "BS" });
     await wait(300); scan();
     land(r, y); await wait(1600);
-    anticipation(true); await wait(2400); anticipation(false);
+    anticipation(true); anticSound(); await wait(2400); anticipation(false);
     trigger([cellEls[r][y]]); await wait(1400);
     return "demo done";
   }
@@ -378,5 +383,5 @@
 
   // QA only: step the effects by hand and draw the board (a hidden browser tab runs no animation frames)
   const qaFrame = ms => { step(performance.now()); if (window.BoardGL && BoardGL.app) BoardGL.app.render(); return ms; };
-  window.SpecialFX = { debug, qaFrame, warm, win, land, landEl, anticipation, trigger, demo, scan, config: SFX_CONFIG };
+  window.SpecialFX = { debug, qaFrame, warm, win, land, landEl, anticipation, anticSound, trigger, demo, scan, config: SFX_CONFIG };
 })();
