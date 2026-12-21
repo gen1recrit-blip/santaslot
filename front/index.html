@@ -149,7 +149,7 @@
      on every repaint of the scene) */
   #bgwall::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    /* Garden Stash: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
+    /* Squawk Rock: the sunny barn stays bright; the whole scene a touch darker (owner, 2026-11-23: "darken the
        background just slightly") - an even 8% shade over every plate and its overlays, hues kept */
     /* (2026-11-24, owner: "a subtle darken/vignette behind the reels so the grid is the focus") a soft shade pooled
        behind the board and the screen's edges let down a little - the art itself untouched */
@@ -412,7 +412,7 @@
   }
   .bonusintro.up .brays { opacity: 1; transition-delay: 1s; }
   @keyframes braysTurn { to { rotate: 360deg; } }
-  .bonusintro.x .bfs { text-shadow: 0 .09em 0 #2B1A10, 0 0 24px rgba(91, 140, 255, .7); }   /* MOONLIGHT GARDEN: a night-blue glow round the same yellow */
+  .bonusintro.x .bfs { text-shadow: 0 .09em 0 #2B1A10, 0 0 24px rgba(91, 140, 255, .7); }   /* MIDNIGHT ERUPTION: a night-blue glow round the same yellow */
   @media (prefers-reduced-motion: reduce) {
     .bonusintro, .bonusintro .wall, .bonusintro .inner { transition: none !important; animation: none !important; }
     .bonusintro .blogo, .bonusintro .byou, .bonusintro .bnum, .bonusintro .bfig, .bonusintro .bfs, .bonusintro .bhow, .bonusintro .brays { animation: none !important; }
@@ -1951,7 +1951,7 @@
      goes it springs back up past its place and settles. On `translate`, so nothing it carries
      on transform is touched; the bar can't be used while it is away or on its way back. */
   .bottom.away { animation: hudDrop .55s forwards; pointer-events: none; }
-  /* (owner, 2026-12-03, of the TOTAL WIN screen with Lucky Clover on: "whats this under in click to continue") the bar
+  /* (owner, 2026-12-03, of the TOTAL WIN screen with White Pearl on: "whats this under in click to continue") the bar
      drops just far enough to clear ITSELF; the pill that rides above it (.actpill) was left peeking over the window's
      bottom edge on a small window. It goes out with the bar and comes back with it. */
   .bottom.away .actpill { opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
@@ -2650,7 +2650,7 @@
      sides instead. Wider than 16:9 keeps the whole picture in view, pavement at the foot. */
   @media (max-aspect-ratio: 16/9) { :root { --wall-scale: cover; } }
   @media (max-width: 1100px) and (orientation: portrait) {
-    :root { --wall-x: 50%; }   /* Garden Stash: the barn, centred over the board */
+    :root { --wall-x: 50%; }   /* Squawk Rock: the barn, centred over the board */
     /* (2026-11-24 polish) centred in the room over the bar, not dropped onto it: on a phone the board and its logo sat
        low under a huge hayloft; now the logo stands in the loft's hay and the board over the barn doors (a bonus's
        counter or egg gauge is part of the same centred column) */
@@ -3038,7 +3038,7 @@
     background: var(--glow, none) var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat; animation: goldPulse 3.4s ease-in-out infinite; }
   @keyframes goldPulse { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
   @media (prefers-reduced-motion: reduce) { #bgalt .gglow, .bonusintro.z .wall::before { animation: none; opacity: .55; } }
-  /* MOONLIGHT GARDEN (2026-11-24 polish): the night plate's sky is night but its farm was painted in daylight, so the land
+  /* MIDNIGHT ERUPTION (2026-11-24 polish): the night plate's sky is night but its farm was painted in daylight, so the land
      under the horizon is washed moonlit blue - fading in from the treeline down, the barn's roof left in the light;
      the gnome takes the same moonlight (gnomefx.js mood) and scenefx's night layer (stars, saucers, fireflies) stays
      bright over it */
@@ -3067,7 +3067,7 @@
   .modesplash { position: fixed; inset: 0; z-index: 57; display: grid; place-items: center; pointer-events: none; }
   .modesplash img { width: min(70vw, 900px); height: auto; filter: drop-shadow(0 0 30px rgba(91, 140, 255, .9)); animation: splashIn calc(1.4s * var(--tempo, 1)) cubic-bezier(.2, .9, .3, 1.2) both; }
   @keyframes splashIn { 0% { opacity: 0; scale: .4; } 25% { opacity: 1; scale: 1.06; } 75% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.15; } }
-  /* FULL BLOOM's built lettering (modeSplash): Fredoka, a thick ink outline drawn behind the fill (paint-order), a
+  /* LAVA SURGE's built lettering (modeSplash): Fredoka, a thick ink outline drawn behind the fill (paint-order), a
      stacked 3D edge and a warm glow from text-shadow (drawn once; only transform and opacity animate) */
   .modesplash.words { --T: var(--tempo, 1); }
   .modesplash .msscrim { position: absolute; inset: 0; background: radial-gradient(ellipse 62vmax 42vmax at 50% 50%, rgba(10, 5, 20, .8), rgba(10, 5, 20, .35) 60%, rgba(10, 5, 20, 0) 85%);
@@ -3267,7 +3267,7 @@
   html.railside .rail:has(#fsCard.on:not(.fill)) { transform: translateY(-100%) scale(min(1.5, calc(var(--side, 400) / 190))); }
   html.railside #fsCard.fill .fuelrow { flex-direction: column; align-items: flex-start; gap: 4px; }
   html.railside .ftotal { height: 84px; padding-left: 12px; }
-  /* ---------- Garden Stash theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
+  /* ---------- Squawk Rock theme (owner, 2026-11-20): the Falcos HUD, Bonus Buy and intro kept as they are, in farm
      colours - "make the back hud dark see through", "the bonus buy symbol cartoon farm themed", "when you click that
      button don't let it be able to scroll have it all one page ... very clean and aesthetic", "when you hover over the
      bonuses to buy make the border of the bonuses glow" ---------- */
@@ -3282,7 +3282,7 @@
   .gnomebox { position: absolute; z-index: 7; pointer-events: none; aspect-ratio: 256 / 481; right: 28px; bottom: calc(100% - 150px); height: 340px; }   /* further in, so he is whole on screen (2026-11-22) */
   html.railside .gnomebox { right: auto; left: calc(100% - 18px); bottom: -58px; height: 96%; }   /* taller and bigger, feet below the board, further right (owner, 2026-11-22, twice) */
   .gnomebox canvas { position: absolute; display: block; }   /* room for hops and arms (gnomefx.js PAD_*) */
-  /* the spins / MUSHROOM VILLAGE rail sits up by the top of the glass on a wide screen, out of the gnome's way */
+  /* the spins / PEARL DIVE rail sits up by the top of the glass on a wide screen, out of the gnome's way */
   html.railside .rail { top: calc(12px + var(--rfrh) * var(--fo-t)); transform: scale(calc(min(1, var(--side, 400) / 370) * var(--rk, 1))); transform-origin: 0 0; }   /* --rk: fitRail() */
   html.railside .rail:has(#fsCard.on:not(.fill)) { transform: scale(calc(min(1.5, var(--side, 400) / 190) * var(--rk, 1))); }
   /* the bonus counter, the gauge and the total stand at the LEFT of the board on a wide screen, so the gnome has the
@@ -3320,7 +3320,7 @@
   #bonusWrap .bshop #bonusBetDown, #bonusWrap .bshop #bonusBetUp, #bonusWrap .bshopx { background: #C8261E; border: 3px solid #2B1A10; box-shadow: 2px 3px 0 #2B1A10; }
   #bonusWrap .bshop #bonusBetDown:hover:not(:disabled), #bonusWrap .bshop #bonusBetUp:hover:not(:disabled) { background: #E04A3A; border-color: #2B1A10; }
   #bonusWrap .bshopbar { border-top: 2px solid rgba(232, 184, 74, .35); }
-  /* a phone (2026-11-24 polish): the wide cards' words ran out over their art (FULL BLOOM's "Stays on until you turn it
+  /* a phone (2026-11-24 polish): the wide cards' words ran out over their art (LAVA SURGE's "Stays on until you turn it
      off" across the barn) - the text column is narrower and its dark ground runs further before it fades, and the art
      starts further right */
   @media (max-width: 760px) {
@@ -3418,7 +3418,7 @@
   #fsCard { --ru: 1; }
   #fsCard.fill .fuelrow, html.railside #fsCard.fill .fuelrow { flex-direction: column; align-items: center; gap: 0; width: calc(318px * var(--ru)); padding: 0; border: 0; background: none; box-shadow: none; }
   /* (owner, 2026-12-02: "fix the free spins to look like the free spins in the other bonus like the 7/10 make it say 1/3
-     and remove the lanterns") MUSHROOM VILLAGE counts its spins on the free spins plate, like the other bonuses. (Later the
+     and remove the lanterns") PEARL DIVE counts its spins on the free spins plate, like the other bonuses. (Later the
      same day: it counts the spins REMAINING - 3 / 3, 2 / 3, 1 / 3, back to 3 / 3 when something lands - see gaugeShow.)
      The three lanterns on their vine are gone. The plate sits over the coin total's plaque, both sized in --ru. */
   #fsCard.on.fill { display: flex; flex-direction: column; align-items: center; gap: calc(16px * var(--ru)); }
@@ -3713,7 +3713,26 @@
 </style>
 </head>
 <body>
-<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Garden Stash: a mushroom house in a moonlit garden"></div></div>
+<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Squawk Rock: a tiki bar under a volcano at sunset"><video id="bgvid" muted loop playsinline preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--wall-x,50%) var(--wall-y,50%);opacity:0;transition:opacity .6s"></video></div>
+<script>
+// Squawk Rock (2026-12-20): the beach moves - a looping video laid exactly over #bgwall's still picture (same cover fit).
+// Desktop: lava, torches, palms and the parrot sipping his drink. Phones and small windows: the same beach without the parrot.
+// Low quality tier or reduced motion: no video, the still picture stays.
+(function () {
+  try {
+    var v = document.getElementById("bgvid"); if (!v) return;
+    var low = document.documentElement.classList.contains("q-low") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (low) { v.remove(); return; }
+    var q = new URLSearchParams(location.search);
+    var small = matchMedia("(max-width: 900px) and (max-height: 1000px), (max-height: 500px), (max-aspect-ratio: 3/4)").matches || /^mobile$/i.test(q.get("device") || "");
+    v.src = small ? "assets/scene/beach_loop_m.mp4" : "assets/scene/beach_loop.mp4";
+    v.addEventListener("playing", function () { v.style.opacity = "1"; }, { once: true });
+    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    go(); addEventListener("pointerdown", go, { once: true }); addEventListener("keydown", go, { once: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else go(); });
+  } catch (e) { /* the still picture is underneath */ }
+})();
+</script></div>
 <div id="camnear" class="camlayer"></div>
 
 <div id="app">
@@ -3895,25 +3914,25 @@
 // a multiplier as the player should read it: 1.25, 5, 1000 - never 5.00
 const fmtMult = v => String(+(+v).toFixed(2));
 const SYM = {   // the 18 Falcos symbols (FALCOS_DESIGN.md); the names in full are rules.js NAMES
-  // (2026-12-06) Garden Stash's names (rules.js NAMES) - the Moo From Mars names were still showing in the win ticker
-  H1:  { label: "GARDEN",     sub: "GNOME",       cls: "high", img: "assets/flat/H1.webp" },
-  H2:  { label: "RIDING",     sub: "SNAIL",          cls: "high", img: "assets/flat/H2.webp" },
-  H3:  { label: "GOLD",       sub: "BAR",       cls: "high", img: "assets/flat/H3.webp" },
-  H4:  { label: "MUSHROOM",     sub: "HOUSE",       cls: "high", img: "assets/flat/H4.webp" },
+  // (2026-12-06) Squawk Rock's names (rules.js NAMES) - the Moo From Mars names were still showing in the win ticker
+  H1:  { label: "PARTY", sub: "PARROT",       cls: "high", img: "assets/flat/H1.webp" },
+  H2:  { label: "TIKI", sub: "MASK",          cls: "high", img: "assets/flat/H2.webp" },
+  H3:  { label: "COCONUT", sub: "DRINK",       cls: "high", img: "assets/flat/H3.webp" },
+  H4:  { label: "TIKI", sub: "TORCH",       cls: "high", img: "assets/flat/H4.webp" },
   L1:  { label: "A",   sub: "",   cls: "low",  img: "assets/flat/L1.webp" },
   L2:  { label: "K",     sub: "",          cls: "low",  img: "assets/flat/L2.webp" },
   L3:  { label: "Q",     sub: "",    cls: "low",  img: "assets/flat/L3.webp" },
   L4:  { label: "J",       sub: "",      cls: "low",  img: "assets/flat/L4.webp" },
   L5:  { label: "10",   sub: "",          cls: "low",  img: "assets/flat/L5.webp" },
-  ZP:  { label: "MAGIC",   sub: "SHOVEL",         cls: "feat", img: "assets/flat/ZP.webp" },
-  ST:  { label: "HUNGRY", sub: "MOLE",   cls: "feat", img: "assets/flat/ST.webp" },
-  GT:  { label: "GOLDEN",    sub: "MOLE",   cls: "feat", img: "assets/flat/GT.webp" },
-  GP:  { label: "MEAN",     sub: "MOWER",     cls: "feat", img: "assets/flat/GP.webp" },
-  FDG: { label: "COPPER",    sub: "COIN",     cls: "drop", img: "assets/flat/FDG.webp" },
-  FDA: { label: "SILVER",    sub: "COIN",     cls: "drop", img: "assets/flat/FDA.webp" },
-  FDR: { label: "GOLD",    sub: "COIN",     cls: "drop", img: "assets/flat/FDR.webp" },
-  BS:  { label: "LUCKY",  sub: "CLOVER",    cls: "scat",  img: "assets/flat/BS.webp" },
-  DS:  { label: "MOONLIGHT", sub: "HOUSE",   cls: "escat", img: "assets/flat/DS.webp" },
+  ZP:  { label: "COCONUT", sub: "CANNON",         cls: "feat", img: "assets/flat/ZP.webp" },
+  ST:  { label: "HERMIT", sub: "CRAB",   cls: "feat", img: "assets/flat/ST.webp" },
+  GT:  { label: "GOLDEN", sub: "CRAB",   cls: "feat", img: "assets/flat/GT.webp" },
+  GP:  { label: "LAVA", sub: "FLOW",     cls: "feat", img: "assets/flat/GP.webp" },
+  FDG: { label: "GOLDEN", sub: "PEARL",     cls: "drop", img: "assets/flat/FDG.webp" },
+  FDA: { label: "GOLDEN", sub: "PEARL",     cls: "drop", img: "assets/flat/FDA.webp" },
+  FDR: { label: "GOLDEN", sub: "PEARL",     cls: "drop", img: "assets/flat/FDR.webp" },
+  BS:  { label: "WHITE", sub: "PEARL",    cls: "scat",  img: "assets/flat/BS.webp" },
+  DS:  { label: "BLACK", sub: "PEARL",   cls: "escat", img: "assets/flat/DS.webp" },
 };
 // the id whose art (animated sheets, flat icon, win sound) a symbol on the board uses
 const artOf = name => name;
@@ -3931,7 +3950,7 @@ const REELS = 7, ROWS = 5;   // the 7x5 cluster board; the events pad every reel
 const MODE_COST = { base: 1, chance: 3, fillup: 100, premium: 300, nitro: 500, midnight: 500 };   // replaced from the RGS's gameModes at boot
 // Falcos's bet modes (FALCOS_DESIGN.md "Bet modes") as the player reads them, by the math's mode key.
 const MODE_NAMES = {
-  base: "Base game", chance: "LUCKY CLOVER spin", fillup: "MUSHROOM VILLAGE", premium: "GARDEN PARTY", nitro: "FULL BLOOM", midnight: "MOONLIGHT GARDEN",
+  base: "Base game", chance: "HAPPY HOUR spin", fillup: "PEARL DIVE", premium: "BEACH LUAU", nitro: "LAVA SURGE", midnight: "MIDNIGHT ERUPTION",
 };
 
 const state = {
@@ -4118,7 +4137,7 @@ function tileStamp(kind, w, h, k) {
   if (!fuel && !/^(BS|DS)$/.test(kind)) {
     // (owner, 2026-11-24: "B: no frames") a plain cell has no tile of its own any more - the board's dark plate is the
     // backing, and each symbol keeps just its soft shadow pooled under its middle so it still sits on the board. The
-    // bonus tokens keep their gold tile (below), and MUSHROOM VILLAGE its egg windows.
+    // bonus tokens keep their gold tile (below), and PEARL DIVE its egg windows.
     const sh = g.createRadialGradient(w / 2, h * .74, 0, w / 2, h * .74, w * .46);
     sh.addColorStop(0, "rgba(0,0,0,.3)"); sh.addColorStop(1, "rgba(0,0,0,0)");
     g.translate(w / 2, h * .74); g.scale(1, .42); g.translate(-w / 2, -h * .74);
@@ -4657,7 +4676,7 @@ function loadSymFrames() {
     SYMF.density = symWantDensity();
     SYMF.k = symHoldScale();
     SYMF.hb = symBudgetScale(man);
-    // (2026-11-25, loading) the eggs (FDA, FDG, FDR - MUSHROOM VILLAGE's alone, 7.8 MB of the 31) come with that world, after
+    // (2026-11-25, loading) the eggs (FDA, FDG, FDR - PEARL DIVE's alone, 7.8 MB of the 31) come with that world, after
     // the game is up (Worlds), not before the first spin
     const ids = Object.keys(man.symbols).filter(id => !LATE_SYMS.test(id));
     SYMF.later = () => SYMF._later || (SYMF._later = (async () => {
@@ -5910,8 +5929,8 @@ function dropReel(r, ev, wait, inExtra = 0, onCrewLeader = null, slow = 1, pre =
 
 // Which reels a near miss holds (2026-11-24 polish). The book's anticipation holds every reel after the one where the
 // tokens reach two; a reel is kept here only if the reels from it on could still change the bonus the spin gives
-// (one token a reel at most, of either kind; Horseshoe BS / Crop Circle DS, the rules' order: 3+ DS MOONLIGHT GARDEN, 4+
-// BS GARDEN PARTY, a mixed 3+ MOONLIGHT GARDEN, exactly 3 BS MUSHROOM VILLAGE). The kept reels count 1, 2, 3 ... again.
+// (one token a reel at most, of either kind; Horseshoe BS / Crop Circle DS, the rules' order: 3+ DS MIDNIGHT ERUPTION, 4+
+// BS BEACH LUAU, a mixed 3+ MIDNIGHT ERUPTION, exactly 3 BS PEARL DIVE). The kept reels count 1, 2, 3 ... again.
 // Display only: the board, and so the round, is the book's.
 function anticReach(ev) {
   const book = ev.anticipation || [];
@@ -6388,7 +6407,7 @@ function setRoundWin(v, final = false) {
 
 /* ---------- sound ---------- */
 const SFX = {
-  // (2026-11-25 follow-up pass) Garden Stash's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
+  // (2026-11-25 follow-up pass) Squawk Rock's own sounds (tools/haydayhaul/sfx/make_moo_set.py): every file the game plays is
   // moo_<key>_1 - the version picked on the audition page (tools/audition); 2026-11-26 the owner's picks for the music, spin and
   // reels, Claude's for the rest at the owner's request
   // (tools/haydayhaul/sfx/judge_takes.py, scores in art/haydayhaul/sfx_audition/judge.json). Nothing from Falcos.
@@ -6468,11 +6487,11 @@ const SFX_SETS = {
   anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
-  // (2026-12-02) Garden Stash's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
-  mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Mean Mower: two coughs on the cord, it catches, revs and tears off
+  // (2026-12-02) Squawk Rock's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
+  mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Lava Flow: two coughs on the cord, it catches, revs and tears off
   mowerCut: ["gsg_mower_cut", 1, .34, .08],      // each cell it mows
-  shovelDig: ["gsg_shovel_dig", 1, .55, .05],    // the Magic Shovel biting into the ground
-  shovelLand: ["gsg_shovel_land", 1, .45, .06],  // a Magic Shovel landing on the board
+  shovelDig: ["gsg_shovel_dig", 1, .55, .05],    // the Coconut Cannon biting into the ground
+  shovelLand: ["gsg_shovel_land", 1, .45, .06],  // a Coconut Cannon landing on the board
   dirtThud: ["gsg_dirt_thud", 1, .42, .1],       // a heap of soil landing on a cell
   moleDig: ["gsg_mole_dig", 1, .5, .08],         // a mole going under
   molePop: ["gsg_mole_pop", 1, .46, .1],         // ...and popping up through a fresh molehill
@@ -6552,7 +6571,7 @@ function applyVolumes() {
   if (musicBus) musicBus.gain.value = on * vol.music / 100;
 }
 /* ---------- music ---------- */
-// Five cues (Garden Stash, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
+// Five cues (Squawk Rock, 2026-12-02: all five are the owner's picks from the sound review - see the table), each cut from a
 // Lyria take or built by tools/music (finish.py prints these entries): the
 // base game, the bonus buy menu, the YOU WON n FREE SPINS screen, the free spins and the bonus's
 // TOTAL WIN. Every loop was cut on a beat where its end runs on like its start - lined up to the
@@ -6567,16 +6586,16 @@ function applyVolumes() {
 // game where the old loop sat, the menu under it and the bonus and its screens a little over it,
 // all well under the effects. bpm and bars give the cue's beat, so the free spins can start on one.
 const MUSIC = {
-  // (2026-12-02) Garden Stash: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
+  // (2026-12-02) Squawk Rock: the owner's picks on round 3 of the sound review page - the lo-fi base and menu loops and the disco-funk
   // free spins loop (Lyria takes cut by tools/music; each file carries 4800 frames of its own start after its end, never played)
   base:  { ogg: "assets/music_base.ogg", aac: "assets/music_base.aac", frames: 3252705, aacStart: 5824, aacFrames: 3263488, bpm: 85.0, bars: 24, level: 0.178 },
   menu:  { ogg: "assets/music_menu.ogg", aac: "assets/music_menu.aac", frames: 2272421, aacStart: 5824, aacFrames: 2283520, bpm: 81.112, bars: 16, level: 0.224 },
-  // (2026-12-02) Garden Stash: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
+  // (2026-12-02) Squawk Rock: the garden intro the owner passed on the sound review page (sfx make_v2.py, laid out by
   // music3/intro_build.py): bars 1-3 play once, bars 4-11 go round. Its head ends exactly where the loop starts, so head = headLen.
   // Both files carry 4800 frames of the loop's own start after its end (never played; it gives the codec real sound on both sides of the join).
   intro: { ogg: "assets/music_intro.ogg", aac: "assets/music_intro.aac", frames: 756759, head: 283785, headLen: 283785, aacStart: 5824, aacFrames: 1051648, bpm: 121.782, bars: 8, level: 0.316 },
   bonus: { ogg: "assets/music_bonus.ogg", aac: "assets/music_bonus.aac", frames: 1676391, aacStart: 5824, aacFrames: 1687552, bpm: 109.95, bars: 16, level: 0.3 },
-  // (2026-12-02) Garden Stash: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
+  // (2026-12-02) Squawk Rock: the owner's pick on round 4 - a smooth disco-funk loop with no head: it fades in as the free spins loop fades out
   total: { ogg: "assets/music_total.ogg", aac: "assets/music_total.aac", frames: 819192, aacStart: 5824, aacFrames: 830464, bpm: 112.501, bars: 8, level: 0.33 },     // .398 until 2026-11-24
 };
 const MUSIC_RATE = 48000;
@@ -7079,7 +7098,7 @@ function symFx(name, r, y, o = {}) {
   return SymFX.play(name, Object.assign({ host: $("fxLayer"), x: b.x + b.w / 2, y: b.y + b.h / 2, ux: c1.x - c0.x, uy: c1.y - c0.y,
     size: b.w, rate: () => 1 / tempo(), reduced: REDUCED_MOTION, lite: FX_LITE }, o));
 }
-// One Mean Mower's show, start to end (several in one step run together). (owner, 2026-12-02: "remove how the
+// One Lava Flow's show, start to end (several in one step run together). (owner, 2026-12-02: "remove how the
 // lawnmower is like the ufo. i want a whole new thing for that. nothing ufo related. make it related to the theme")
 // It crouches on its cell and leaps to the top of its column, revs - rattling, rearing back, smoke puffing - and
 // charges down the column mowing every cell: clippings fly out both sides and a strip of fresh-cut grass is left on
@@ -7114,8 +7133,8 @@ async function pumpShow(ev) {
     Cam.quake(1);
     if (window.SceneFX) SceneFX.surge();
     sparkBurst($("fxLayer"), { x: (col.x + col.w / 2) / $("board").offsetWidth, y: .5, n: 34, reach: 1.6, colors: ["#FFF6D0", "#8FE04A", "#FFD23C", "#ffffff"] });
-    tick(`<b>MOWER MAX</b> — the whole column is MAX`);
-  } else tick(`<b>MOWER x${ev.mult}</b> on reel ${r + 1}`);
+    tick(`<b>LAVA MAX</b> — the whole column is MAX`);
+  } else tick(`<b>LAVA x${ev.mult}</b> on reel ${r + 1}`);
   await hold(full ? 900 : 560);
   // every cell in the column takes it, then the column's paying symbols burn
   flashCells(Array.from({ length: ROWS }, (_, y) => [r, y]), g.c);
@@ -7234,9 +7253,9 @@ function fitRail() {
   fitGnome();   // the gnome keeps clear of it
 }
 // (owner, 2026-12-02: "i want it to say 3 / 3 spins remaining, 2 / 3 spins remaining, 1 / 3 spin remaining, then it will go
-// back up to 3 / 3 spins remaining every time a token comes out") MUSHROOM VILLAGE's plate counts the spins that REMAIN,
+// back up to 3 / 3 spins remaining every time a token comes out") PEARL DIVE's plate counts the spins that REMAIN,
 // the one in play included, out of the 3 a landing sets them back to: the number drops as a spin comes up empty
-// (fillUpLand settles it), returns to 3 / 3 when something lands, and a Lucky Clover's 5 spins make both sides bigger
+// (fillUpLand settles it), returns to 3 / 3 when something lands, and a White Pearl's 5 spins make both sides bigger
 // (8 / 8) until the next reset. Display only: the spins themselves are the book's (the gauge events).
 // Returns true when the number shown went down.
 function gaugeShow(fuel, reason) {
@@ -7325,7 +7344,7 @@ function countBadge(r, y, from, to, ms) {
 // neon numerals (the events' numbers: boardTotal, win)
 async function fillSummary(ev) {
   const why = ev.reason === "full" ? T("Board full") : ev.reason === "wincap" ? T("Max win") : T("No spins left");
-  const el = fxEl("fillsum", null, `<img class="fslogo" src="assets/menu/logo_fillup.webp" alt="MUSHROOM VILLAGE" draggable="false">` +
+  const el = fxEl("fillsum", null, `<img class="fslogo" src="assets/menu/logo_fillup.webp" alt="PEARL DIVE" draggable="false">` +
     `<div class="fswhy">${why}</div><div class="fsmult">x${fmtMult(Math.min(ev.boardTotal, RULES.MAX_WIN))}</div><div class="fswin fsmoney" aria-label="${T("Coin total")}"></div>`);
   const money = el.querySelector(".fsmoney"), to = cents(ev.win);
   // a long figure (a big bet's egg total) is shrunk to the panel's width rather than cut off (2026-11-24 polish)
@@ -7421,7 +7440,7 @@ const Scene = (() => {
   const PLATES = { zombie: { url: plateUrl("assets/scene/plate_zombie.webp"), wash: "rgba(90, 255, 70, .55)" },
                    midnight: { url: plateUrl("assets/scene/plate_midnight.webp"), wash: "rgba(140, 110, 255, .6)" },
                    nitro: { url: plateUrl("assets/scene/plate_nitro.webp"), wash: "rgba(70, 120, 255, .6)" },
-                   // MUSHROOM VILLAGE's own sunny garden (2026-11-24 big update: "a new background in the same art style as the cow abduction")
+                   // PEARL DIVE's own sunny garden (2026-11-24 big update: "a new background in the same art style as the cow abduction")
                    fillup: { url: plateUrl("assets/scene/plate_fillup.webp"), wash: "rgba(255, 214, 120, .55)" } };
   let alt = null, now = "normal", zcfg = null;
   const zTimers = new Set();
@@ -7490,7 +7509,7 @@ const Scene = (() => {
   addEventListener("resize", () => { if (now === "zombie") placeSign(); });
   async function to(name) {
     if (name === now) return;
-    if (window.GnomeFX && GnomeFX.mood) GnomeFX.mood(name);   // the gnome: moonlit in the MOONLIGHT GARDEN night (gnomefx.js)
+    if (window.GnomeFX && GnomeFX.mood) GnomeFX.mood(name);   // the gnome: moonlit in the MIDNIGHT ERUPTION night (gnomefx.js)
     // back to the normal farm: straight back, no colour wipe (owner, 2026-11-22: "after the bonus the screen like canves
     // blue in can you remove that and just have it go back to the normal screen")
     if (!PLATES[name]) {
@@ -7529,7 +7548,7 @@ const Scene = (() => {
   return { to, get now() { return now; } };
 })();
 
-// FULL BLOOM's opening lettering (2026-11-24 big update, owner: "the lettering that appears when the bonus first
+// LAVA SURGE's opening lettering (2026-11-24 big update, owner: "the lettering that appears when the bonus first
 // starts looks bad. Redesign it: bold, clean, readable, styled to the game (thick outline, slight 3D or glow, bouncy
 // entrance)"): the words built in the game's own face, every letter dropping in on a bounce one after another, a thick
 // ink outline, a stacked 3D edge and a warm glow, over a short dark scrim; then the whole word blasts off upward on a
@@ -7608,7 +7627,7 @@ const handlers = {
       clearFx();
       $("board").classList.add("spotlight");
       boardFlash("multi", 512);
-      tick(`<b>FULL BLOOM</b> — every cell preloaded`);
+      tick(`<b>LAVA SURGE</b> — every cell preloaded`);
       for (let r = 0; r < REELS; r++) {
         for (let y = 0; y < ROWS; y++) setMult(r, y, grid[r][y]);
         sfxGap("multDouble", 50);
@@ -7632,7 +7651,7 @@ const handlers = {
       // every pump of this step goes together: take the ones that follow straight on
       const group = [ev];
       while (state.evs[state.evi + 1] && state.evs[state.evi + 1].type === "featureFire" && state.evs[state.evi + 1].kind === "pump" && state.evs[state.evi + 1].step === ev.step) group.push(state.evs[++state.evi]);
-      if (group.length > 1) tick(`<b>${group.length} MEAN MOWERS</b>`);
+      if (group.length > 1) tick(`<b>${group.length} LAVA FLOWS</b>`);
       const shows = await Promise.all(group.map((g, i) => hold(i * 140).then(() => pumpShow(g))));
       const last = group[group.length - 1];
       state.grid = (last.gridMults || state.grid).map(col => col.slice());
@@ -7681,7 +7700,7 @@ const handlers = {
       if (REDUCED_MOTION) await hold(380);
       await fx.at("whirl");
       boardFlash("multi", 16);
-      tick(`<b>MAGIC SHOVEL</b> — 3x3 dug up`);
+      tick(`<b>COCONUT CANNON</b> — 3x3 blasted`);
       // another shovel inside this 3x3 doesn't break (its cell doubles like the rest; the math keeps it out of
       // `burned`): no dirt lands on it, it flashes and digs its own 3x3 next
       const tough = (ev.cells || []).filter(p => !isMe(p) && isZP(p));
@@ -7709,7 +7728,7 @@ const handlers = {
       rigPlay(me, "hit");
       sfx(gold ? "goldScratch" : "scratch");
       const name = gold ? "EVERY SYMBOL" : ev.target ? (SYM[ev.target] || { label: ev.target }).label : "NOTHING LEFT";
-      tick(`<b>${gold ? "GOLDEN MOLE" : "HUNGRY MOLE"}</b> — eats ${name}`);
+      tick(`<b>${gold ? "GOLDEN CRAB" : "HERMIT CRAB"}</b> — eats ${name}`);
       const hits = (ev.cells || []).map(rc);
       if (gold) boardFlash("fs");
       flashCells(hits, gold ? "#FFC93A" : "#7CFF3A");
@@ -7731,7 +7750,7 @@ const handlers = {
         // pushing up where it went in - and tunnels: a bump of soil runs to the next symbol, a fresh molehill bursts
         // up there, the mole pops out of it, snaps the symbol up and drops back as the hill sinks behind it.
         // After the last one it jumps right out, wriggles with a full belly and dives back in for good. Every hill
-        // is gone again by the end. The Golden Mole does the whole board, faster.
+        // is gone again by the end. The Golden Crab does the whole board, faster.
         const img = (SYM[gold ? "GT" : "ST"] || {}).img;
         const step = Math.max(120, Math.min(340, 1900 / route.length));
         const dive = symFx("mole_dive", mr, my, { sym: img, rate: () => 1.3 / tempo() });
@@ -7931,7 +7950,7 @@ const handlers = {
     charReact("bonus");
     if (window.SceneFX) SceneFX.surge();
     sfx("bonusTrigger"); duckFor(2400);
-    tick(`<b>${ev.symbol === "DS" ? "MOONLIGHT GARDEN" : "GARDEN PARTY"}</b> — ${ev.totalFs} free spins`);
+    tick(`<b>${ev.symbol === "DS" ? "MIDNIGHT ERUPTION" : "BEACH LUAU"}</b> — ${ev.totalFs} free spins`);
     await hold(1400);
   },
 
@@ -8012,9 +8031,9 @@ const handlers = {
     if (ev.reason === "use") {
       const left = ev.fuel + 1;   // the count on the plate: this spin included
       if (dropped) sfx("gaugeTick");
-      tick(`<b>MUSHROOM VILLAGE</b> — ${left} spin${left === 1 ? "" : "s"} remaining`);
+      tick(`<b>PEARL DIVE</b> — ${left} spin${left === 1 ? "" : "s"} remaining`);
       await hold(dropped ? 170 : 70);   // (the number only moves here after a spin that landed something with more than 3 left)
-    } else if (ev.reason === "retrigger") {   // a Lucky Clover's 5 spins (fillUpRetrigger) added to the run
+    } else if (ev.reason === "retrigger") {   // a White Pearl's 5 spins (fillUpRetrigger) added to the run
       sfx("gaugeRefill"); gaugeFlash();
       await hold(300);
     } else if (ev.reason === "refill") {
@@ -8129,7 +8148,7 @@ const handlers = {
     fillSet(r, y0, null);   // (the clip's own mower, in the same place, takes over: its cell is empty from here)
     sfx("mowerRev");
     fx.at("hold").then(() => fx.finish());   // the cut grass goes as soon as it has run off
-    tick(`<b>MOWER x${ev.mult}</b> — reel ${r + 1}`);
+    tick(`<b>LAVA x${ev.mult}</b> — reel ${r + 1}`);
     if (REDUCED_MOTION) await hold(150);
     await fx.at("go");
     requestAnimationFrame(() => glow.classList.add("on"));
@@ -8159,7 +8178,7 @@ const handlers = {
     const me = [ev.reel, ev.row - 1], cell = at(ev);
     rigPlay(cell, "hit");
     if (ev.removed) {
-      tick(`<b>${ev.kind === "gold" ? "GOLDEN MOLE" : "HUNGRY MOLE"}</b> — nothing to eat`);
+      tick(`<b>${ev.kind === "gold" ? "GOLDEN CRAB" : "HERMIT CRAB"}</b> — nothing to eat`);
       const ms = winClipMs([cell], "burn") || 300;
       rigPlay(cell, "burn");
       await hold(Math.min(ms, 600));
@@ -8181,11 +8200,11 @@ const handlers = {
       if (!REDUCED_MOTION) { const sw = fxEl("goldsweep", cellsBox([[0, 0], [REELS - 1, ROWS - 1]])); setTimeout(() => sw.remove(), 1000 * tempo()); }
       boardFlash("fs");
       sfx("goldScratch");
-      tick(`<b>GOLDEN MOLE</b> sweeps up every coin on the board — ${list.length} coin${list.length === 1 ? "" : "s"}` +
+      tick(`<b>GOLDEN CRAB</b> sweeps up every pearl on the board — ${list.length} pearl${list.length === 1 ? "" : "s"}` +
         (shared.length ? ` (${shared.length} shared)` : ""));
     } else {
       sfx("scratch");
-      tick(`<b>HUNGRY MOLE</b> gobbles up ${list.length} coin${list.length === 1 ? "" : "s"}` +
+      tick(`<b>HERMIT CRAB</b> gobbles up ${list.length} pearl${list.length === 1 ? "" : "s"}` +
         (shared.length ? ` — ${shared.length === 1 ? "a coin" : shared.length + " coins"} shared` : ""));
     }
     if (shared.length) flashCells(shared.map(rc), "#FFFFFF");
@@ -8240,7 +8259,7 @@ const handlers = {
     }
     if (REDUCED_MOTION) await hold(380);
     await fx.at("whirl");
-    tick(`<b>MAGIC SHOVEL</b> — ${(ev.burned || []).length} coin${(ev.burned || []).length === 1 ? "" : "s"} buried`);
+    tick(`<b>COCONUT CANNON</b> — ${(ev.burned || []).length} pearl${(ev.burned || []).length === 1 ? "" : "s"} blasted`);
     await fx.at("hold");
     clearing = true; fx.finish();   // the dirt goes as soon as the last heap has landed (owner, 2026-12-02)
     await fx.done;
@@ -8254,7 +8273,7 @@ const handlers = {
   async fillUpEnd(ev) {
     // the summary: every drop and collector left lights up in turn, then the total
     const left = [...(ev.drops || []), ...(ev.collectors || [])];
-    tick(`<b>MUSHROOM VILLAGE</b> — ${ev.reason === "full" ? "board full" : ev.reason === "wincap" ? "max win" : "out of spins"}`);
+    tick(`<b>PEARL DIVE</b> — ${ev.reason === "full" ? "board full" : ev.reason === "wincap" ? "max win" : "out of spins"}`);
     for (const [i, p] of left.entries()) {
       const c = at(p);
       rigPlay(c, "hit"); bumpBadge(...rc(p));
@@ -8273,7 +8292,7 @@ const handlers = {
     paintFsWin();
     musicTo("total", .8);
     // (owner, 2026-12-02: "make the background like the main background in the main part of the game") the bonus's scene gives
-    // way to the main garden as its total comes up (FULL BLOOM keeps its own garden, as it does after the bonus)
+    // way to the main garden as its total comes up (LAVA SURGE keeps its own garden, as it does after the bonus)
     if (Scene.now !== "normal" && state.mode !== "nitro") Scene.to("normal");
     await totalWinScreen(cents(ev.amount), { total: true });
     bonusOver();
@@ -8614,7 +8633,7 @@ async function presentRound(round, { settle = true } = {}) {
   state.grid = emptyGrid(); state.max = new Set(); paintGrid();
   if ((round.mode || state.mode) === "nitro") {   // NITRO SPIN: the street race, and its logo on the first spin
     await worldGate("nitro");
-    holdBurst(true);    // FULL BLOOM's own TOTAL WIN screen (from 10x): held while the mode is on
+    holdBurst(true);    // LAVA SURGE's own TOTAL WIN screen (from 10x): held while the mode is on
     Scene.to("nitro");
     // the NITRO SPIN splash only on the first spin after it is switched on (owner, 2026-11-17: "where it says nitro
     // spin only do that on the first one"); setActive clears nitroShown when NITRO goes off
@@ -8662,7 +8681,7 @@ async function presentRound(round, { settle = true } = {}) {
     // centre on the icons while they rain down, and the lettering pops in above it at each mark
     // it passes (BIG -> MEGA -> XTREME, the same marks the bonus uses). It holds a moment and
     // gives the board back on its own. Smaller wins have had their say on the clusters.
-    // FULL BLOOM (nitro): its total win screen from 10x the bet (owner, 2026-11-24 big update: "only show the total
+    // LAVA SURGE (nitro): its total win screen from 10x the bet (owner, 2026-11-24 big update: "only show the total
     // win screen if the bonus total is 10x the bet or more. Under 10x, skip the big screen but still clearly show the
     // final win amount in the win display" - it was 100x since 2026-11-22). Under it, the HUD's WIN and the ticker carry it.
     const popAt = (round.mode || state.mode) === "nitro" ? 10 : OVER_BOARD_AT;
@@ -8688,11 +8707,11 @@ async function presentRound(round, { settle = true } = {}) {
 // The menu's cards (2026-11-10), by the math's mode keys. wide: the two special spins on top; the rest tall.
 // PLAY (green) buys a bonus; ACTIVATE (amber) turns a special spin on until it is turned off.
 const BUYS = [
-  { mode: "chance", wide: true, art: "chance", logo: "logo_chance", title: "LUCKY CLOVER", desc: "Every spin with about 2.2x the chance of triggering a bonus. Stays on until you turn it off", btn: "Activate", acc: "#B6FF7A" },
-  { mode: "nitro", wide: true, art: "nitro", logo: "logo_nitro", title: "FULL BLOOM", desc: "Every cell preloaded from x16 to x2048 on each spin. Stays on until you turn it off", btn: "Activate", acc: "#FF7A1A" },
-  { mode: "fillup", art: "fillup", logo: "logo_fillup", title: "MUSHROOM VILLAGE", desc: "Collect sticky Coins - 3 spins, back to 3 whenever something lands", btn: "Play", acc: "#F5C518" },
-  { mode: "premium", art: "premium", logo: "logo_premium_zombie", title: "GARDEN PARTY", desc: "The garden throws a party: 10 free spins with sticky multipliers", btn: "Play", acc: "#7CFF3A" },
-  { mode: "midnight", art: "midnight", logo: "logo_midnight", title: "MOONLIGHT GARDEN", desc: "10 free spins with every cell starting at x4, sticky multipliers", btn: "Play", acc: "#5BE0FF" },
+  { mode: "chance", wide: true, art: "chance", logo: "logo_chance", title: "HAPPY HOUR", desc: "Every spin with about 2.2x the chance of triggering a bonus. Stays on until you turn it off", btn: "Activate", acc: "#B6FF7A" },
+  { mode: "nitro", wide: true, art: "nitro", logo: "logo_nitro", title: "LAVA SURGE", desc: "Every cell preloaded from x16 to x2048 on each spin. Stays on until you turn it off", btn: "Activate", acc: "#FF7A1A" },
+  { mode: "fillup", art: "fillup", logo: "logo_fillup", title: "PEARL DIVE", desc: "Collect sticky Golden Pearls - 3 spins, back to 3 whenever something lands", btn: "Play", acc: "#F5C518" },
+  { mode: "premium", art: "premium", logo: "logo_premium_zombie", title: "BEACH LUAU", desc: "A luau on the beach: 10 free spins with sticky multipliers", btn: "Play", acc: "#7CFF3A" },
+  { mode: "midnight", art: "midnight", logo: "logo_midnight", title: "MIDNIGHT ERUPTION", desc: "10 free spins with every cell starting at x4, sticky multipliers", btn: "Play", acc: "#5BE0FF" },
 ];
 // The ACTIVATE spins stay on (owner, 2026-11-10: "you dont have to go back and activate it every time"): once
 // confirmed, every press of Spin (Space, autoplay) plays that mode at its price until it is turned off - on its card
@@ -9828,7 +9847,7 @@ const STAR_SHOTS = [   // where it starts on the night plate (fractions of the p
   };
   setTimeout(next, 3000);
 })();   // re-fit once his pictures set his shape
-// ---------- Garden Stash: the gold is alive (owner, 2026-12-03) ----------
+// ---------- Squawk Rock: the gold is alive (owner, 2026-12-03) ----------
 // "make the gold look better animated on all of them" / (the cards) "make the gold look more animated". Every move here is
 // Blender's (blender/symfx_build.py -> symfx.json: "gold_glint", "gold_shine", "gold_flip"); this only chooses where and
 // when. Over the scene behind the board: a twinkle on some gold every moment or two, now and then a flare or a coin
@@ -10065,7 +10084,7 @@ const WIN_TIERS = (() => {
     { at: at[0] ?? 10,  art: "big_win.webp",       label: "Big win",     sfx: "winBig" },
     { at: at[1] ?? 25,  art: "mega_win.webp",      label: "Mega win",    sfx: "winMega" },
     { at: at[2] ?? 50,  art: "xtreme_win.webp",    label: "Epic win",    sfx: "winEpic" },   // the file keeps its old name; the art reads EPIC WIN
-    { at: at[3] ?? 100, art: "mootastic_win.webp", label: "Gnome-tastic",  sfx: "winMoo" },   // (2026-11-25) each tier its own flourish
+    { at: at[3] ?? 100, art: "mootastic_win.webp", label: "Squawk-tastic",  sfx: "winMoo" },   // (2026-11-25) each tier its own flourish
   ];
 })();
 const OVER_BOARD_AT = 10;   // a spin has to pay MORE than this many times the bet for the popup
@@ -10226,7 +10245,7 @@ function totalWinScreen(amount, { total = true } = {}) {
     };
     const head = wrap.querySelector(".twhead");   // the lettering and, for a tier, its splash
     const perBet = bet() > 0 ? amount / bet() : 0;
-    // A bought or boosted round is measured against what it cost (2026-11-24 polish: a $100 MUSHROOM VILLAGE paying $53.90
+    // A bought or boosted round is measured against what it cost (2026-11-24 polish: a $100 PEARL DIVE paying $53.90
     // played MEGA WIN): no BIG / MEGA / EPIC until the win is more than the round's price (MODE_COST x bet); the
     // figure itself, and a bonus's TOTAL WIN, still show whatever it paid. The marks stay in multiples of the bet.
     const cost = (MODE_COST[state.mode] || 1) * bet();
@@ -10391,7 +10410,7 @@ function runFeatures() {
   const wrap = document.createElement("div");
   wrap.className = "features";
   wrap.setAttribute("role", "dialog");
-  wrap.setAttribute("aria-label", T("Garden Stash"));
+  wrap.setAttribute("aria-label", T("Squawk Rock"));
   const card = (pic, title, alt, extra = "") =>
     `<div class="lcard"><img class="lpic" src="assets/load/${pic}.webp" alt="" draggable="false">` +
     `<i class="lplate" aria-hidden="true"></i>${extra}` +
@@ -10455,16 +10474,16 @@ introDone.then(() => setTimeout(releaseGonePics, 1500));   // its plates are gon
 // Skip quicken animations, they never skip a screen - though Space and Enter count as one.
 // The three bonuses' screens: the lettering, the name and the lines on how it plays (FALCOS_DESIGN.md).
 const BONUS_KINDS = {
-  fillup: { name: "MUSHROOM VILLAGE", logo: "assets/menu/logo_fillup.webp", x: false, noSpins: true,
+  fillup: { name: "PEARL DIVE", logo: "assets/menu/logo_fillup.webp", x: false, noSpins: true,
     how: [`<b>Coins</b> stick where they land - copper, silver and gold, landing worth up to <b>x500</b> each - and turn silver, then gold, as they grow.`,
-          `You start with <b>3</b> coins on the board and <b>3</b> spins - the gauge shows how many are left. Every spin uses one; anything new landing sets it back to 3, and a <b>Lucky Clover</b> adds <b>5</b> more. The bonus ends when no spins are left or the board is full.`,
-          `Hungry Moles stay once they land and gobble up the coins next to them <b>every spin</b>. A Golden Mole sweeps up <b>every coin on the board</b> on the spin it lands, then stays. A coin next to two moles counts for both; Mean Mowers multiply coins and moles. At the end you win every coin left and every mole's total.`] },
-  premium: { name: "GARDEN PARTY", logo: "assets/menu/logo_premium_zombie.webp", x: false, z: true,
+          `You start with <b>3</b> pearls on the board and <b>3</b> spins - the gauge shows how many are left. Every spin uses one; anything new landing sets it back to 3, and a <b>White Pearl</b> adds <b>5</b> more. The bonus ends when no spins are left or the board is full.`,
+          `Hermit Crabs stay once they land and gobble up the pearls next to them <b>every spin</b>. A Golden Crab sweeps up <b>every pearl on the board</b> on the spin it lands, then stays. A pearl next to two moles counts for both; Lava Flows multiply pearls and moles. At the end you win every pearl left and every mole's total.`] },
+  premium: { name: "BEACH LUAU", logo: "assets/menu/logo_premium_zombie.webp", x: false, z: true,
     how: [`The whole garden is celebrating. Every cell has its own multiplier, doubling each time a win or a feature hits it, up to <b>x2048</b>.`,
-          `In here the cells keep their multipliers for the whole bonus: a cell that reached <b>x8</b> keeps it into the next spin and keeps growing. <b>3</b> or more Lucky Clovers at the end of a spin add <b>5</b> free spins.`] },
-  midnight: { name: "MOONLIGHT GARDEN", logo: "assets/menu/logo_midnight.webp", x: true,
+          `In here the cells keep their multipliers for the whole bonus: a cell that reached <b>x8</b> keeps it into the next spin and keeps growing. <b>3</b> or more White Pearls at the end of a spin add <b>5</b> free spins.`] },
+  midnight: { name: "MIDNIGHT ERUPTION", logo: "assets/menu/logo_midnight.webp", x: true,
     how: [`Sticky cell multipliers for the whole bonus, every cell starting at <b>x4</b> and doubling up to <b>x2048</b>.`,
-          `Mean Mowers land far more often - and any cluster that includes a <b>MAX</b> cell pays the max win. <b>3</b> or more Lucky Clovers at the end of a spin add <b>5</b> free spins. The biggest bonus in the game.`] },
+          `Lava Flows land far more often - and any cluster that includes a <b>MAX</b> cell pays the max win. <b>3</b> or more White Pearls at the end of a spin add <b>5</b> free spins. The biggest bonus in the game.`] },
 };
 function bonusIntroHow(kind) {
   return `<p><strong>${T("How it works")}</strong></p>` + BONUS_KINDS[kind].how.map(l => `<p>${T(l)}</p>`).join("");
