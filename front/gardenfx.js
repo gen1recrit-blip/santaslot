@@ -210,6 +210,7 @@
     app.render();
   }
   async function start(el) {
+    return;   // Squawk Rock (2026-12-20): the garden overlay is off; the beach picture (CSS --wall-img) shows on its own until the beach gets its own effects
     if (live || typeof PIXI === "undefined") return; live = true; host = el;
     try {
       app = new PIXI.Application();
@@ -228,5 +229,5 @@
     } catch (e) { console.warn("garden scene unavailable:", e.message); }
   }
   const surge = () => { surgeT = 1; };
-  window.SceneFX = { start, layout, surge, react() { surge(); }, park(on) { parked = !!on; if (app) app.canvas.style.visibility = on ? "hidden" : ""; }, abduct() {}, episode() {}, FAULTS: {}, config: GARDEN_CONFIG, get qa() { return null; } };
+  window.SceneFX = { start, layout() { if (app) layout(); }, surge, react() { surge(); }, park(on) { parked = !!on; if (app) app.canvas.style.visibility = on ? "hidden" : ""; }, abduct() {}, episode() {}, FAULTS: {}, config: GARDEN_CONFIG, get qa() { return null; } };
 })();

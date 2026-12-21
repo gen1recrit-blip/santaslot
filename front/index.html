@@ -3972,7 +3972,7 @@ const modeOpen = (mode, b = bet()) => { const mx = RGS.modeMaxBet(mode); return 
 const SOCIAL = RGS.social;
 // (owner, 2026-12-02: "remove the gnome from the mobile game") a phone never has the gnome - he is not loaded, drawn or
 // animated there (the operator's device=mobile, or the device test in quality.js); a phone-shaped window hides him too
-const NO_GNOME = /^mobile$/i.test(new URLSearchParams(location.search).get("device") || "") || !!(window.GAME_QUALITY && GAME_QUALITY.info && GAME_QUALITY.info.phone);
+const NO_GNOME = true ||   /* Squawk Rock (2026-12-20): no garden gnome; the parrot is painted into the desktop background until he is animated */ /^mobile$/i.test(new URLSearchParams(location.search).get("device") || "") || !!(window.GAME_QUALITY && GAME_QUALITY.info && GAME_QUALITY.info.phone);
 if (NO_GNOME) document.documentElement.classList.add("nognome");
 // (2026-11-24, Stake review) the launch's lang and device: the game is English-only, so the page says so whatever lang
 // asks (nothing is half-translated); device=mobile is a hint only - the layout follows the real screen either way.
