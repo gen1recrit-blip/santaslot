@@ -390,7 +390,7 @@
   .bonusintro.z { --bglow: 110, 240, 70; }
   .bonusintro.z .wall { background-image: var(--zombie-img); }
   .bonusintro.z .wall::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
-    background: url("assets/scene/glow_zombie.webp") center / cover no-repeat; animation: goldPulse 3.4s ease-in-out infinite; }
+    background: none; }
   .bonusintro .bstack { position: relative; }
   .bonusintro.up .blogo { animation: bslam .72s cubic-bezier(.2, 1.2, .3, 1) .3s both, bneon 1.1s steps(1) .3s both; }
   .bonusintro.up .byou { animation: bpop .5s cubic-bezier(.2, 1.35, .3, 1) .75s both; }
@@ -7507,13 +7507,31 @@ const Scene = (() => {
     for (const name of Object.keys(zcfg)) { const f = SceneFX.FAULTS[name.replace(/^z/, "")]; if (f) zLater(rand(800, f.gap[0]), () => fault(name)); }
   }
   addEventListener("resize", () => { if (now === "zombie") placeSign(); });
+  // Squawk Rock (2026-12-20): a bonus background moves too - its looping video laid over the plate picture, inside #bgalt.
+  // Low quality tier or reduced motion: no video, the picture stays. Leaving the bonus removes it once the plate has faded.
+  function plateVid(a, name) {
+    const old = document.getElementById("altvid");
+    if (!a) { if (old) setTimeout(() => old.remove(), 1000); return; }
+    if (old) old.remove();
+    if (REDUCED_MOTION || document.documentElement.classList.contains("q-low")) return;
+    try {
+      const v = document.createElement("video");
+      v.id = "altvid"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--wall-x,50%) var(--wall-y,50%);opacity:0;transition:opacity .6s;pointer-events:none";
+      v.src = `assets/scene/plate_${name}${SMALL_PLATES ? "_m" : ""}.mp4`;
+      v.addEventListener("playing", () => { v.style.opacity = "1"; }, { once: true });
+      v.addEventListener("error", () => v.remove(), { once: true });
+      a.prepend(v);
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* the plate picture is underneath */ }
+  }
   async function to(name) {
     if (name === now) return;
     if (window.GnomeFX && GnomeFX.mood) GnomeFX.mood(name);   // the gnome: moonlit in the MIDNIGHT ERUPTION night (gnomefx.js)
     // back to the normal farm: straight back, no colour wipe (owner, 2026-11-22: "after the bonus the screen like canves
     // blue in can you remove that and just have it go back to the normal screen")
     if (!PLATES[name]) {
-      el().classList.remove("on", "zombie", "midnight"); stopFlicker(); now = name;
+      el().classList.remove("on", "zombie", "midnight"); stopFlicker(); now = name; plateVid(null);
       // once it has faded out, the bonus plate is let go (perf, 2026-11-23: a 14 MB decoded plate kept attached under
       // the farm kept being re-decoded); the next bonus sets its own again
       setTimeout(() => { if (!PLATES[now] && alt) alt.style.removeProperty("--alt"); }, 1000);
@@ -7534,10 +7552,11 @@ const Scene = (() => {
     now = name;
     if (p) {
       a.style.setProperty("--alt", `url("${p.url}")`);
-      const GLOW = { zombie: "assets/scene/glow_zombie.webp", fillup: "assets/scene/glow_fillup.webp" };
+      const GLOW = {};   // Squawk Rock: the garden's gold glows are gone
       if (GLOW[name]) a.style.setProperty("--glow", `url("${GLOW[name]}")`); else a.style.removeProperty("--glow");
       a.classList.add("on");
-      if (name === "zombie") { placeSign(); flicker(); } else stopFlicker();
+      stopFlicker();   // Squawk Rock: no flickering sign on the luau plate
+      plateVid(a, name);
       a.classList.toggle("zombie", name === "zombie");
       a.classList.toggle("midnight", name === "midnight");
     } else {
@@ -9506,7 +9525,7 @@ function assetUrls() {
   for (const n of ["logo_fillup", "logo_premium_zombie", "logo_midnight", "logo_nitro", "logo_chance"]) urls.add("assets/menu/" + n + ".webp");   // the bonus screens' and the buy menu's lettering
   for (const n of ["chance", "fillup", "premium", "nitro", "midnight"]) urls.add("assets/menu/" + n + ".webp");
   for (const n of ["plate_zombie", "plate_nitro", "plate_midnight", "plate_fillup"]) urls.add(plateUrl("assets/scene/" + n + ".webp"));
-  urls.add("assets/scene/glow_zombie.webp"); urls.add("assets/scene/glow_fillup.webp");
+  /* Squawk Rock: no gold-glow overlays */
   // (2026-11-25) the bonus worlds' own pieces (platefx.js) come with each world after the game is up (Worlds), not here
   // a plate named in :root is the desktop one; on a phone-sized window only its _m twin is drawn
   return [...new Set([...urls].map(u => /(bonus_wall|scene\/plate_\w+?)\.webp$/.test(u) && !/_m\.webp$/.test(u) ? plateUrl(u) : u))];
