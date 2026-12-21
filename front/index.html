@@ -13,6 +13,7 @@
 <link rel="preload" as="image" href="assets/load/title_bonus.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/load/title_features.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/load/title_max.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/load/title_bonus_hot.webp"><link rel="preload" as="image" href="assets/load/title_features_hot.webp"><link rel="preload" as="image" href="assets/load/title_max_hot.webp">
 <script src="quality.js"></script>   <!-- the device's quality tier, on <html> before anything is drawn (window.GAME_QUALITY) -->
 <style>
   :root {
@@ -499,7 +500,27 @@
     display: block; width: var(--lw); height: auto; filter: drop-shadow(0 10px 22px rgba(0,0,0,.75));
     translate: var(--tx, 0) var(--ty, 0); rotate: var(--tr, 0deg); scale: var(--ts, 1);
   }
+  .totalwin.erupt .twrays, .totalwin.erupt .twpops { display: none; }   /* the eruption takes their place */
   .totalwin .twlogo.on { visibility: visible; }
+
+  /* Lava-rock lettering (owner, 2026-12-21: "make the letters shine how the A-10 shine when they get a line pay"):
+     every headline has a second picture of its cracks alone, white-hot (*_hot.webp, tools/squawk/wordart_layers.py),
+     laid exactly over it. A wave of heat runs through it left to right, then the cracks keep glowing and breathing. */
+  @keyframes lavaHeat {
+    0%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: .9; }
+    50%  { -webkit-mask-position: 0% 0; mask-position: 0% 0; opacity: .9; }
+    75%  { -webkit-mask-position: 0% 0; mask-position: 0% 0; opacity: .55; }
+    100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; opacity: .9; }
+  }
+  .totalwin .twhead img.twlogo.twhot, .lcard .ltitle.lhot {
+    filter: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.4) 0 38%, #000 46% 54%, rgba(0,0,0,.4) 62% 100%);
+    mask-image: linear-gradient(90deg, rgba(0,0,0,.4) 0 38%, #000 46% 54%, rgba(0,0,0,.4) 62% 100%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .totalwin .twhead img.twlogo.twhot.on { animation: lavaHeat 2.4s linear .35s infinite; }
+  .lcard .ltitle.lhot { z-index: 3; animation: lavaHeat 2.4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .totalwin .twhead img.twlogo.twhot.on, .lcard .ltitle.lhot { animation: none; opacity: .5; } }
   /* a bonus's TOTAL WIN on the scene alone (owner, 2026-11-10): the board, its frame and the spins counter fade out */
   .stage, .rail { transition: opacity .35s ease; }
   html.twclear .stage, html.twclear .rail { opacity: 0; pointer-events: none; }   /* the gnome too (owner, 2026-11-22: "dont put the gnome in the total win") */
@@ -664,7 +685,9 @@
   .lcard .lpic { position: absolute; z-index: 1; left: 7%; width: 86%; top: 5%; height: 65.5%; object-fit: cover; border-radius: 5.5% / 3.6%;
     border: 3px solid #2B1A10; box-shadow: 0 0 0 3px #F2C14E, 0 0 0 6px #2B1A10; box-sizing: border-box; }
   .lcard .lplate { position: absolute; z-index: 1; left: 7%; right: 7%; top: 74%; height: 21%; border-radius: 14% / 26%;
-    background: #FFF6E0; border: 3px solid #2B1A10; box-shadow: inset 0 -5px 0 rgba(201, 154, 91, .45); }
+    /* (2026-12-21) a molten-orange plate under the dark lava-rock titles, so they read */
+    background: radial-gradient(ellipse at 50% 45%, #FFD27A 0%, #FFA640 60%, #E06A1E 100%); border: 3px solid #2B1A10;
+    box-shadow: inset 0 0 0 2px rgba(255, 240, 200, .5), inset 0 -5px 0 rgba(150, 50, 10, .35); }
   .lcard .ltitle { position: absolute; z-index: 2; left: 8%; right: 8%; top: 74.5%; height: 20%; width: 84%; object-fit: contain; pointer-events: none;
                    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
   .lcard .lmax { position: absolute; z-index: 2; left: 10%; right: 10%; bottom: 32%; height: 8%; display: flex; justify-content: center; align-items: flex-end;
@@ -3557,20 +3580,10 @@
   /* (owner, 2026-12-02) a bonus's TOTAL WIN on the main garden: "make the total win match the background theme and same where
      it says total win" - "match kinda what the sky is like but make it readable"; "remove the hay around it". The plaque is
      a clean night-sky pill with a smooth gold rim, the rays are pale moonlight */
-  .totalwin.bt .twamount::before { inset: calc(var(--nh) * .05) 0; border: calc(var(--nh) * .085) solid transparent; border-image: none; border-radius: 999px; animation: none;
-    background:
-      radial-gradient(circle at 9% 34%, rgba(255, 246, 210, .95) 0 .014em, transparent .022em) padding-box, radial-gradient(circle at 17% 76%, rgba(255, 246, 210, .7) 0 .01em, transparent .018em) padding-box,
-      radial-gradient(circle at 27% 22%, rgba(255, 246, 210, .8) 0 .011em, transparent .019em) padding-box, radial-gradient(circle at 38% 84%, rgba(255, 246, 210, .9) 0 .013em, transparent .021em) padding-box,
-      radial-gradient(circle at 46% 14%, rgba(255, 246, 210, .65) 0 .009em, transparent .017em) padding-box, radial-gradient(circle at 57% 80%, rgba(255, 246, 210, .75) 0 .011em, transparent .019em) padding-box,
-      radial-gradient(circle at 66% 20%, rgba(255, 246, 210, .95) 0 .014em, transparent .022em) padding-box, radial-gradient(circle at 74% 70%, rgba(255, 246, 210, .6) 0 .009em, transparent .017em) padding-box,
-      radial-gradient(circle at 84% 30%, rgba(255, 246, 210, .85) 0 .012em, transparent .02em) padding-box, radial-gradient(circle at 92% 62%, rgba(255, 246, 210, .9) 0 .013em, transparent .021em) padding-box,
-      linear-gradient(180deg, #252C7A 0%, #171B56 55%, #0E1034 100%) padding-box,
-      linear-gradient(180deg, #FFF2BE 0%, #FFD661 42%, #E9A332 100%) border-box;
-    font-size: var(--nh);
-    box-shadow: 0 0 0 calc(var(--nh) * .035) #10123A, inset 0 0 0 calc(var(--nh) * .03) #10123A, inset 0 calc(var(--nh) * .09) calc(var(--nh) * .14) rgba(130, 150, 255, .2); }
+  /* (2026-12-21) the bonus total stands on the same lava-rock plate as a spin's win (total_bg.webp): the night-sky pill is gone */
   .totalwin.bt .twrays { background: repeating-conic-gradient(from 0deg, rgba(196, 212, 255, .16) 0 7deg, rgba(255, 244, 200, .07) 7deg 11deg, transparent 11deg 20deg); }
   .totalwin.bt .twcont { -webkit-text-stroke-color: #10123A; text-shadow: 0 3px 0 rgba(16, 18, 58, .85); }
-  .totalwin.bt .twamount .sym { -webkit-text-stroke-color: #10123A; color: #FFF0B8; text-shadow: 0 3px 0 #10123A; }
+  .totalwin.bt .twamount .sym { -webkit-text-stroke-color: #2B1206; color: #FFD48A; text-shadow: 0 3px 0 #2B1206; }
   /* the Hungry Goat hopping from symbol to symbol (featureFire scratch/gold) */
   .goathop { position: absolute; z-index: 9; pointer-events: none; transition: left var(--hs, 200ms) ease-in-out, top var(--hs, 200ms) ease-in-out; }
   .goathop img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .45)); }
@@ -9741,7 +9754,7 @@ function assetUrls() {
   for (const n of ["0","1","2","3","4","5","6","7","8","9","dot","comma","x","dollar"]) { urls.add("assets/num/" + n + ".webp"); urls.add("assets/num_n/" + n + ".webp"); }
   // the win screen's lettering, named rather than read off WIN_TIERS: that list is declared
   // further down the file than this screen runs
-  for (const n of ["total_win", "total_win_n", "big_win", "mega_win", "xtreme_win", "mootastic_win"]) urls.add("assets/" + n + ".webp");
+  for (const n of ["total_win", "total_win_n", "big_win", "mega_win", "xtreme_win", "mootastic_win"]) { urls.add("assets/" + n + ".webp"); urls.add("assets/" + n + "_hot.webp"); }
   for (const n of ["logo_fillup", "logo_premium_zombie", "logo_midnight", "logo_nitro", "logo_chance"]) urls.add("assets/menu/" + n + ".webp");   // the bonus screens' and the buy menu's lettering
   for (const n of ["chance", "fillup", "premium", "nitro", "midnight"]) urls.add("assets/menu/" + n + ".webp");
   for (const n of ["plate_zombie", "plate_nitro", "plate_midnight", "plate_fillup"]) urls.add(plateUrl("assets/scene/" + n + ".webp"));
@@ -10179,7 +10192,8 @@ function headFx(wrap, head, lvl) {
   // the payoff (owner, 2026-11-13: "make the win animations for dopamine"): a burst of gold coins fountaining up and
   // flipping, confetti and sparkles, behind the headline, once each time a tier lands - a burst, not a rain (owner,
   // 2026-11-10: "remove all the things falling behind it")
-  if (WINBURST) spriteFx(wrap, "winburst", { cls: "twburst", before: wrap.querySelector(".twin"), fadeIn: 120, fadeOut: 380 });
+  // (the eruption behind a bonus's TOTAL WIN brings its own coins)
+  if (WINBURST && !wrap.classList.contains("erupt")) spriteFx(wrap, "winburst", { cls: "twburst", before: wrap.querySelector(".twin"), fadeIn: 120, fadeOut: 380 });
   const twin = wrap.querySelector(".twin"), flash = wrap.querySelector(".twflash");
   twin.style.setProperty("--knock", f.knock);
   twin.classList.remove("knock"); restyle(twin); twin.classList.add("knock");
@@ -10247,6 +10261,30 @@ function twFlakes() {
       `--t:${R(1.1, 2.3).toFixed(2)}s;--d:${R(0, 3).toFixed(2)}s"></span>`;
   return h;
 }
+// The eruption behind a bonus's TOTAL WIN (owner, 2026-12-21). Returns { end } or null (low tier, reduced motion, no scene).
+function eruptScene() {
+  try {
+    if (REDUCED_MOTION || document.documentElement.classList.contains("q-low")) return null;
+    const wall = document.getElementById("bgwall"); if (!wall) return null;
+    const big = Math.max(innerWidth, innerHeight) * (window.devicePixelRatio || 1) >= 1700;
+    const v = document.createElement("video");
+    v.className = "erupt"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true;
+    v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--wall-x,50%) var(--wall-y,50%);opacity:0;transition:opacity .35s ease;pointer-events:none";
+    v.src = "assets/scene/erupt" + (big ? "" : "_720") + ".mp4";
+    let gone = false;
+    const end = () => {
+      if (gone) return; gone = true;
+      v.style.opacity = "0"; setTimeout(() => v.remove(), 450);
+      if (window.__bgPlay) __bgPlay(true);
+    };
+    v.addEventListener("playing", () => { if (!gone) { v.style.opacity = "1"; if (window.__bgPlay) setTimeout(() => { if (!gone) __bgPlay(false); }, 400); } }, { once: true });
+    v.addEventListener("ended", () => { v.style.transition = "opacity .8s ease"; end(); }, { once: true });
+    v.addEventListener("error", end, { once: true });
+    wall.appendChild(v);
+    const p = v.play(); if (p && p.catch) p.catch(end);
+    return { end };
+  } catch (e) { return null; }
+}
 function totalWinScreen(amount, { total = true } = {}) {
   return new Promise(resolve => {
     const wrap = document.createElement("div");
@@ -10266,7 +10304,10 @@ function totalWinScreen(amount, { total = true } = {}) {
       `<div class="twin">` +
         `<div class="twhead blank">` +   // every headline the popup can show, stacked, so a swap is instant
           [...WIN_TIERS.map(t => t.art), TOTAL_ART].map(art =>
-            `<img class="twlogo" data-art="${art}" src="assets/${art}" alt="" draggable="false">`).join("") +
+            `<img class="twlogo" data-art="${art}" src="assets/${art}" alt="" draggable="false">` +
+            // its lava cracks heating up (owner, 2026-12-21: "make the letters shine how the A-10 shine"): the same
+            // headline's cracks alone, white-hot, laid over it and swept by a wave of heat (.twhot)
+            `<img class="twlogo twhot" data-art="${art}" src="assets/${art.replace(".webp", "_hot.webp")}" alt="" aria-hidden="true" draggable="false">`).join("") +
           `<i class="twsheen" aria-hidden="true"></i>` +   // the band of light across the lettering
         `</div>` +
         `<div class="twamount"><div class="twfig">${numeralRow(fmt(0), NUMS)}</div></div>` +
@@ -10297,6 +10338,11 @@ function totalWinScreen(amount, { total = true } = {}) {
     // nothing rains behind it any more (owner, 2026-11-10: "remove all the things falling behind it"), and a
     // bonus's TOTAL WIN stands on the scene alone: the board and its counter fade out under it (html.twclear)
     if (total) document.documentElement.classList.add("twclear");
+    // (owner, 2026-12-21) a bonus's TOTAL WIN: the volcano erupts behind it - lava and gold coins - while the parrot puts
+    // his drink down and cheers (assets/scene/erupt.mp4, OpenArt; tools/squawk/erupt_compose.py). It plays once over the
+    // beach video, then fades back to it. The rays and the little pops give way to it.
+    const erupt = total ? eruptScene() : null;
+    if (erupt) wrap.classList.add("erupt");
     const step = (ms, fn) => setTimeout(fn, REDUCED_MOTION ? 0 : ms);
     let phase = 0;   // 0 coming up, 1 up and holding, 2 leaving
     let settled = REDUCED_MOTION, done2 = false;   // the count has landed; the second screen is up
@@ -10332,6 +10378,7 @@ function totalWinScreen(amount, { total = true } = {}) {
       removeEventListener("resize", centre);
       if (refit) refit.disconnect();
       document.documentElement.classList.remove("twclear");   // the board comes back as the screen goes
+      if (erupt) erupt.end();
       wrap.classList.remove("up");             // the lettering and the sweep fade out
       step(150, hudBack);                      // and the bar springs back as they go
       if ($("fsCard").classList.contains("on")) $("fsCard").classList.add("leaving");   // the bonus's counter drops away with them
@@ -10359,7 +10406,7 @@ function totalWinScreen(amount, { total = true } = {}) {
     const logos = [...wrap.querySelectorAll(".twlogo")];
     for (const l of logos) l.decode().catch(() => { /* shown as soon as it has loaded, then */ });
     const showArt = (art, label) => {
-      for (const l of logos) { const on = l.dataset.art === art; l.classList.toggle("on", on); l.alt = on ? label : ""; }
+      for (const l of logos) { const on = l.dataset.art === art; l.classList.toggle("on", on); l.alt = on && !l.classList.contains("twhot") ? label : ""; }
     };
     const head = wrap.querySelector(".twhead");   // the lettering and, for a tier, its splash
     const perBet = bet() > 0 ? amount / bet() : 0;
@@ -10532,7 +10579,8 @@ function runFeatures() {
   const card = (pic, title, alt, extra = "") =>
     `<div class="lcard"><img class="lpic" src="assets/load/${pic}.webp" alt="" draggable="false">` +
     `<i class="lplate" aria-hidden="true"></i>${extra}` +
-    `<img class="ltitle" src="assets/load/${title}.webp" alt="${T(alt)}" draggable="false"></div>`;
+    `<img class="ltitle" src="assets/load/${title}.webp" alt="${T(alt)}" draggable="false">` +
+    `<img class="ltitle lhot" src="assets/load/${title}_hot.webp" alt="" aria-hidden="true" draggable="false"></div>`;
   wrap.innerHTML =
     `<div class="lcards">` +
       card("bonus", "title_bonus", "Big bonuses") +

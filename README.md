@@ -15,6 +15,12 @@ The math files in `math/` are Garden Stash's, unchanged (math v1 on engine.io).
 - The tease's sound is an island drum roll (`sq_tease_roll`); it and the lean start on the second pearl and the roll stops with the last column.
 - Desktop and wide windows only, like the parrot himself. Nothing here hints at what the next spin will do.
 
+### 2026-12-21: lava-rock lettering and the eruption
+- Win banners (BIG / MEGA / EPIC / SQUAWK-TASTIC! / TOTAL WIN), mode names, loading-card titles and the win numbers redrawn with OpenArt in the logo's lava rock (`tools/squawk/wordart_layers.py`). Each banner and loading title has a `*_hot.webp` of its cracks alone, swept by a wave of heat (CSS `lavaHeat`), like the A-10 symbols on a win.
+- The amount plate (`total_bg.webp`) is lava rock for spin wins and bonus totals alike.
+- A bonus's TOTAL WIN: the volcano erupts behind it (`scene/erupt.mp4`, OpenArt; `tools/squawk/erupt_compose.py`) while the parrot cheers; the rays and coin burst give way to it.
+- Loading-card title plates are molten orange so the dark letters read.
+
 ## Front end, 2026-12-20 fix list (owner's 25 items)
 What the player sees:
 - Background: the volcano's lava, smoke, torches and clouds move (the approved loop). On a wide screen the parrot stands on the
