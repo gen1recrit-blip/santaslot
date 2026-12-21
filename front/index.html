@@ -3725,11 +3725,16 @@
     if (low) { v.remove(); return; }
     var q = new URLSearchParams(location.search);
     var small = matchMedia("(max-width: 900px) and (max-height: 1000px), (max-height: 500px), (max-aspect-ratio: 3/4)").matches || /^mobile$/i.test(q.get("device") || "");
-    v.src = small ? "assets/scene/beach_loop_m.mp4" : "assets/scene/beach_loop.mp4";
+    var big = Math.max(innerWidth, innerHeight) * (window.devicePixelRatio || 1) >= 1700;   // a 1080p video only where it can be seen
+    v.src = small ? "assets/scene/beach_loop_m.mp4" : big ? "assets/scene/beach_loop.mp4" : "assets/scene/beach_loop_720.mp4";
+    v.disablePictureInPicture = true;
     v.addEventListener("playing", function () { v.style.opacity = "1"; }, { once: true });
     var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     go(); addEventListener("pointerdown", go, { once: true }); addEventListener("keydown", go, { once: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) v.pause(); else go(); });
+    window.__bgPlay = function (on) { if (!v.isConnected) return; if (on && !document.hidden) go(); else v.pause(); };
+    document.addEventListener("visibilitychange", function () { var av = document.getElementById("altvid"); if (document.hidden) { v.pause(); if (av) av.pause(); } else if (av) { var p = av.play(); if (p && p.catch) p.catch(function () {}); } else go(); });
+    // the quality tier can drop to low after start (quality.js): the videos go, the still pictures stay
+    new MutationObserver(function () { if (document.documentElement.classList.contains("q-low")) { v.remove(); var av = document.getElementById("altvid"); if (av) av.remove(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   } catch (e) { /* the still picture is underneath */ }
 })();
 </script></div>
@@ -3906,7 +3911,7 @@
 <script src="platefx.js"></script>   <!-- the bonus worlds' animation: stars, glows, saucers, the alien cow (2026-11-24) -->
 <script src="boardgl.js"></script>
 <script src="specialfx.js"></script>
-<script src="gnomefx.js"></script>
+<!-- Squawk Rock: no gnome, gnomefx.js is not loaded -->
 <script src="symfx.js"></script>   <!-- the special symbols' effects, baked from Blender (blender/symfx_build.py) -->
 <script>
 "use strict";
@@ -7511,14 +7516,17 @@ const Scene = (() => {
   // Low quality tier or reduced motion: no video, the picture stays. Leaving the bonus removes it once the plate has faded.
   function plateVid(a, name) {
     const old = document.getElementById("altvid");
-    if (!a) { if (old) setTimeout(() => old.remove(), 1000); return; }
+    if (!a) { if (old) setTimeout(() => old.remove(), 1000); if (window.__bgPlay) __bgPlay(true); return; }
     if (old) old.remove();
     if (REDUCED_MOTION || document.documentElement.classList.contains("q-low")) return;
     try {
       const v = document.createElement("video");
       v.id = "altvid"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
       v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--wall-x,50%) var(--wall-y,50%);opacity:0;transition:opacity .6s;pointer-events:none";
-      v.src = `assets/scene/plate_${name}${SMALL_PLATES ? "_m" : ""}.mp4`;
+      const big = Math.max(innerWidth, innerHeight) * (window.devicePixelRatio || 1) >= 1700;
+      v.src = `assets/scene/plate_${name}${SMALL_PLATES || !big ? "_m" : ""}.mp4`; v.disablePictureInPicture = true;
+      // the beach video is hidden under the bonus background: stop decoding it until the bonus is over
+      v.addEventListener("playing", () => { if (window.__bgPlay) __bgPlay(false); }, { once: true });
       v.addEventListener("playing", () => { v.style.opacity = "1"; }, { once: true });
       v.addEventListener("error", () => v.remove(), { once: true });
       a.prepend(v);
@@ -9608,7 +9616,7 @@ async function worldGate(kind) {
   if (Worlds.isReady(kind)) return;
   const w = document.createElement("div");
   w.className = "worldwait"; w.setAttribute("role", "status");
-  w.innerHTML = `<div class="wwufo"><img src="assets/flat/BS.webp" alt="" draggable="false"></div><b>${T("Off to the garden\u2026")}</b>`;
+  w.innerHTML = `<div class="wwufo"><img src="assets/flat/BS.webp" alt="" draggable="false"></div><b>${T("Off to the island\u2026")}</b>`;
   document.body.appendChild(w);
   requestAnimationFrame(() => w.classList.add("on"));
   const t0 = performance.now();
@@ -9847,6 +9855,7 @@ const STAR_SHOTS = [   // where it starts on the night plate (fractions of the p
   [.27, .07, 35, 6.5], [.80, .10, 155, 9], [.40, .10, 150, 5.5], [.64, .09, 30, 11], [.44, .27, 12, 7], [.74, .20, 160, 8.5], [.30, .18, 25, 6],
 ];
 (function skyStars() {
+  return;   // Squawk Rock: the garden's shooting stars are off (their sky mask was the garden's)
   const wall = $("bgwall");
   if (REDUCED_MOTION || !window.SymFX || !wall) return;
   const host = document.createElement("div");
@@ -9888,6 +9897,7 @@ const CARD_GOLD = {    // the gold on the cards' pictures (fractions of each pic
   "menu/chance": [[.808, .846, .11, .1]], "menu/fillup": [[.204, .726, .12, .05]], "menu/premium": [[.752, .645, .11, .044]], "menu/midnight": [[.80, .70, .11, .06]], "menu/nitro": [[.634, .755, .095, .09]],
 };
 (function goldLife() {
+  return;   // Squawk Rock: the garden's gold twinkles and jumping coins are off (their positions were the garden's)
   const wall = $("bgwall");
   if (REDUCED_MOTION || !window.SymFX || !wall) return;
   const host = document.createElement("div");
