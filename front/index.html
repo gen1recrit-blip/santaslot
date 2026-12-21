@@ -3781,12 +3781,16 @@
       A.addEventListener("error", redo); B.addEventListener("error", redo);
 
       // His reactions (owner, 2026-12-21: "giving dead spins a bit more life ... lets do this"): three short OpenArt clips of
-      // him - lean: two pearls are down and he leans in to watch; slump: the third never came; toast: a round that paid -
+      // him - lean: two pearls are down and he leans in to watch; slump: the third never came; toast: a round that paid;
+      // party: a big win or a bonus - he puts the drink down and cheers with both wings, no hand, his beak open in one
+      // held grin, not flapping (owner, 2026-12-21: "the bird is
+      // allowed to have facial exspressions. just dont have him moving his mouth so much") -
       // laid over the spot where he stands while the beach video carries on underneath, so the lava and clouds never jump.
-      // His beak is shut in every frame of all three (checked frame by frame, tools/squawk/beakstrip.py). They only show
+      // His beak is shut in every frame of the first three (checked frame by frame, tools/squawk/beakstrip.py). They only show
       // what has just happened on the board; nothing here hints at what the next spin will do. Only while he stands there:
       // not while he flies, not under a bonus background, not on a phone or the low tier (none of this code runs there).
-      var RX = 1260, RY = 380, RW = 660, RH = 700;      // the clip's place in the 1920 x 1080 beach picture (tools/squawk/react_compose.py)
+      // each clip's place in the 1920 x 1080 beach picture (tools/squawk/react_compose.py): the party reaches higher
+      var REG0 = [1260, 380, 660, 700], REG = { party: [1260, 300, 660, 780] };
       var R = [document.createElement("video"), document.createElement("video")], ri = 0, rOn = null, rLast = {}, blobs = {};
       R.forEach(function (v) { v.className = "bgr"; v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true; v.preload = "auto"; B.after(v); });
       var place = function () {       // the same fit as the beach video (object-fit: cover), so the clip lands on him exactly
@@ -3794,12 +3798,12 @@
         var op = String(getComputedStyle(A).objectPosition || "50% 50%").split(" "), px = parseFloat(op[0]) / 100, py = parseFloat(op.length > 1 ? op[1] : op[0]) / 100;
         if (!(px >= 0 && px <= 1)) px = .5; if (!(py >= 0 && py <= 1)) py = .5;
         var ox = (W - 1920 * s) * px, oy = (H - 1080 * s) * py;
-        R.forEach(function (v) { v.style.left = (ox + RX * s) + "px"; v.style.top = (oy + RY * s) + "px"; v.style.width = (RW * s) + "px"; v.style.height = (RH * s) + "px"; });
+        R.forEach(function (v) { var g = v._g || REG0; v.style.left = (ox + g[0] * s) + "px"; v.style.top = (oy + g[1] * s) + "px"; v.style.width = (g[2] * s) + "px"; v.style.height = (g[3] * s) + "px"; });
       };
       place(); addEventListener("resize", place);
       var rfile = function (n) { return "assets/scene/react_" + n + (big ? "" : "_720") + ".mp4"; };
       // fetched once, a few seconds in, so a reaction starts the moment it is called for
-      setTimeout(function () { ["lean", "slump", "toast"].forEach(function (n) {
+      setTimeout(function () { ["lean", "slump", "toast", "party"].forEach(function (n) {
         try { fetch(rfile(n)).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b && !dead) blobs[n] = URL.createObjectURL(b); }).catch(function () {}); } catch (e) { /* played from the file instead */ }
       }); }, 5000);
       var stopReact = function () { R.forEach(function (v) { v.classList.remove("on"); try { v.pause(); } catch (e) {} }); rOn = null; };
@@ -3813,6 +3817,7 @@
         var done = function () { v.classList.remove("on"); if (rOn === n) rOn = null; };
         v.onplaying = function () { if (shown || rOn !== n) return; shown = true; v.classList.add("on"); other.classList.remove("on"); };
         v.onended = done; v.onerror = done;
+        v._g = REG[n] || REG0; place();
         v.src = blobs[n] || rfile(n); play(v);
       };
       window.__parrot = function (kind) {
@@ -3821,7 +3826,7 @@
             if (!dead && wantPlay && cur._n !== "sip" && nxt._n !== "sip" && nxt.paused) setClip(nxt, "sip");
             return;
           }
-          var n = { lean: "lean", lose: "slump", toast: "toast", big_win: "toast", bonus: "toast" }[kind];
+          var n = { lean: "lean", lose: "slump", toast: "toast", big_win: "party", bonus: "party" }[kind];
           if (n) react(n);
         } catch (e) { /* he just keeps standing */ }
       };

@@ -19,11 +19,13 @@ def frames(path):
 v3 = frames(V3); print('v3', len(v3), flush=True)
 fly = frames(f'{SRC}/fly.mp4')
 # Clean plate: in this flying clip he first stands his drink on the sand, so the plate is the middle value over
-# the frames where he is away (92..212), and the patch of sand where the drink stands is taken from the idle clip
-# (he never covers it there). That keeps the drink in the picture while he is in the air.
+# the frames where he is away (92..212), and the patch of sand where the drink stands comes from the earlier clean
+# plate (the same picture with nobody and nothing on that sand). 2026-12-21: that patch was first taken from the
+# standing clip, whose picture has his left foot's toes in it - so the toes counted as background and were cut off
+# in every clip (owner: "his left foot is cut off"). Fixed here.
 plate = np.median(np.stack(fly[92:213:3]), axis=0).astype(np.uint8)
-_idle = frames(f'{SRC}/idle.mp4'); _sand = np.median(np.stack(_idle[::8]), axis=0).astype(np.uint8); del _idle
-_m = np.zeros((H, W), np.float32); cv2.ellipse(_m, (1520, 962), (92, 96), 0, 0, 360, 1.0, -1); _m = cv2.GaussianBlur(_m, (0, 0), 9)[..., None]
+_sand = cv2.imread('/home/claude/work/fix/bg/plate.png')
+_m = np.zeros((H, W), np.float32); cv2.ellipse(_m, (1522, 962), (104, 100), 0, 0, 360, 1.0, -1); _m = cv2.GaussianBlur(_m, (0, 0), 9)[..., None]
 plate = (_sand.astype(np.float32) * _m + plate.astype(np.float32) * (1 - _m)).astype(np.uint8)
 cv2.imwrite(f'{OUT}/plate.png', plate)
 k3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)); k9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
