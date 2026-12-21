@@ -3742,7 +3742,10 @@
     var low = document.documentElement.classList.contains("q-low") || matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (low) { A.remove(); B.remove(); return; }
     var q = new URLSearchParams(location.search);
-    var small = matchMedia("(max-width: 900px) and (max-height: 1000px), (max-height: 500px), (max-aspect-ratio: 3/4)").matches || /^mobile$/i.test(q.get("device") || "");
+    // the parrot stands at the right of the beach, clear of the board only when the window is wide: any wide window
+    // gets him (owner, 2026-12-20: "where is the bird" - a 700 px wide preview had none); a phone never does
+    var mob = /^mobile$/i.test(q.get("device") || "") || matchMedia("(pointer: coarse) and (max-height: 520px), (pointer: coarse) and (max-width: 520px)").matches;
+    var small = mob || !(innerWidth / innerHeight >= 1.6 && innerWidth >= 560);
     var big = Math.max(innerWidth, innerHeight) * (window.devicePixelRatio || 1) >= 1700;   // a 1080p video only where it can be seen
     var cur = A, nxt = B, dead = false, wantPlay = true;
     var url = function (n) { return "assets/scene/parrot_" + n + (big ? "" : "_720") + ".mp4"; };

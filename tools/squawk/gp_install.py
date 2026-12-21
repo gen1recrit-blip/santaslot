@@ -8,6 +8,17 @@ F = '/home/claude/santaslot/front'; X = '/home/claude/work/fix'
 c = trim(key_green(src), 0); h, w = c.shape[:2]; np.save(X + '/out/gp_rgba.npy', c); a = c[..., 3] > 128
 xs = np.where(a[int(h * 0.975)])[0]; f = (xs.max() - xs.min()) / w; cx = (xs.max() + xs.min()) / 2 / w
 k = 1.15 * w / max(w, h); json.dump({'w': round(k * f, 4), 'cx': round((cx - 0.5) * k, 4)}, open(X + '/out/gp_stream.json', 'w')); print('stream', round(f, 3), 'of symbol =', round(k * f, 3), 'cells')
+# the same picture for the pour's clip, its stream fading out toward the bottom so the moving stream under it takes over
+# with no edge (owner, 2026-12-20: "make the lava connect to the other lava more smoothly")
+S = 368; sc = S / max(w, h); im = cv2.resize(c, (round(w * sc), round(h * sc)), interpolation=cv2.INTER_AREA).astype(np.float32)
+ih, iw = im.shape[:2]; yy = np.arange(ih)[:, None] / ih; xx = np.arange(iw)[None, :] / iw
+fade = np.clip((0.985 - yy) / 0.30, 0, 1); fade = fade * fade * (3 - 2 * fade)
+inside = np.clip((f / 2 + 0.035 - np.abs(xx - cx)) / 0.02, 0, 1)
+im[..., 3] *= 1 - inside * (1 - fade)
+cv_ = np.zeros((S, S, 4), np.float32); cv_[(S - ih) // 2:(S - ih) // 2 + ih, (S - iw) // 2:(S - iw) // 2 + iw] = im
+Image.fromarray(cv_.clip(0, 255).astype(np.uint8)).save(X + '/out/symfx/lavasym.webp', quality=92, method=6)
+shutil.copy(X + '/out/symfx/lavasym.webp', F + '/assets/symfx/')
+sp = json.load(open(X + '/out/symfx/_sprites.json')); sp['lavasym'] = {'w': 1.15, 'h': 1.15}; json.dump(sp, open(X + '/out/symfx/_sprites.json', 'w'), indent=1)
 subprocess.run(['python3', X + '/tools/symbol_sheets_bake2.py', 'GP'], check=True, stdout=subprocess.DEVNULL)
 new = json.load(open(X + '/symout/new_sheets.json'))['GP']
 for d in new:

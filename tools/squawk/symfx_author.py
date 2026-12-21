@@ -46,7 +46,7 @@ for f in range(N):
         g = [lerp(x0, x1, w) for x0, x1 in zip([a, b, c, d, tx, ty + 0.5, 1.0, 0], g)]
         if f >= 97: g[6] = max(0, 1 - (f - 96) / 7); g[0] *= 1 + (f - 96) * .02; g[3] *= 1 + (f - 96) * .02
         fr.append([R(v) for v in g])
-tr = [track('$GP', 40, [0.5, 0.5], 0, fr)]
+tr = [track('lavasym', 40, [0.5, 0.5], 0, fr)]   # the symbol's own picture, its pour fading into the stream below
 for t in oc['mower']['tr']:
     if t['s'] == 'smoke' and t['f0'] < 30: tr.append(dict(t))                 # its puffs of smoke as it lands
 # (owner, 2026-12-20, second design: "i dont like how this looks come up with a new design for it") a thick cartoon stream
@@ -61,7 +61,7 @@ def front(f):                                    # where the front of the pour i
     t = (f - 84) / 14; return 6.38 + (SLEN + 0.2) * t * t
 GS = json.load(open('/home/claude/work/fix/out/gp_stream.json'))        # how wide the stream is on the symbol itself (cells): the pour is that wide
 SW_ = GS['w'] / SPR['lstream']['w']; HWM = GS['w'] / 2 / UYS + 0.04
-tr.append(track('lstream', 22, [0.5, 1.0], 37, [mat(SW_, 0, GS['cx'] / UYS, front(f) - 0.3, 1.0, sy=1.0) for f in range(37, 99)], mask=[-HWM, 0.1, HWM, 4.5]))
+tr.append(track('lstream', 22, [0.5, 1.0], 37, [mat(SW_, 0, GS['cx'] / UYS, front(f) - 0.3, 1.0, sy=1.0) for f in range(37, 99)], mask=[-HWM, 0.02, HWM, 4.5]))
 tr.append(track('lhead', 23, [0.5, 1.0], 37, [mat(SW_ * 0.8 + 0.03 * math.sin(f * 1.3), 0, GS['cx'] / UYS, (f - 41) / 4 + 0.14, 1.0, sy=SW_ * 0.8 - 0.03 * math.sin(f * 1.3)) for f in range(37, 67)], mask=[-0.5, -0.5, 0.5, 4.5]))
 for y in range(5):
     f0 = 41 + 4 * y; d0 = 86 + 2 * y; frs = []
