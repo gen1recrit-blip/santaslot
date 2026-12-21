@@ -1,3 +1,12 @@
+# Squawk Rock (work in progress)
+
+Branch `squawk-rock`: a new game being built on Garden Stash's front end and math (team `smukiez`, engine.io slug `squawk-rock`).
+State on 2026-12-20: only the nine paying symbols (H1-H4, L1-L5: sheets, manifest entries, flat icons) and the page title are Squawk Rock.
+Everything else, including the special symbols, scenes, character, sounds, rules text and the math files, is still Garden Stash, unchanged.
+Test build only: not published, not submitted for review.
+
+---
+
 # Garden Stash
 
 The Stake Engine build of **Garden Stash** (called Gnome Rush until 2026-12-02 and Gnome Gold until 2026-12-20, when Engine's review asked for a new title; Gnome Stash for an hour that night; the engine.io slug is `garden-stash`) (team `smukiez`): a 7x5 cluster slot in a moonlit garden.
