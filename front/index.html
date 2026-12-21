@@ -680,8 +680,13 @@
   /* the card (owner, 2026-11-21: "make these look better"): drawn in code like the board's thin frame - a barn-red card
      with a dark-brown outline, the picture in a slim gold-edged window at full brightness (the old card_frame picture
      laid a dark film over it), the title on a cream plate */
-  .lcard::before { content: ""; position: absolute; inset: 0; border-radius: 8% / 5.3%; background: #C8261E;
-    border: 4px solid #2B1A10; box-shadow: inset 0 5px 0 rgba(255, 255, 255, .18), inset 0 -6px 0 rgba(0, 0, 0, .18); }
+  /* (owner, 2026-12-21: "the red outline isnt doing it for me") dark basalt with a glowing lava edge that breathes */
+  .lcard::before { content: ""; position: absolute; inset: 0; border-radius: 8% / 5.3%;
+    background: radial-gradient(ellipse at 50% 30%, #3A2A24 0%, #221612 60%, #140C09 100%); border: 4px solid #1A0C06;
+    box-shadow: inset 0 0 0 3px #FF8A1E, inset 0 0 18px 4px rgba(255, 110, 20, .75), 0 0 18px 2px rgba(255, 100, 20, .55);
+    animation: lcardGlow 2.6s ease-in-out infinite; }
+  @keyframes lcardGlow { 50% { box-shadow: inset 0 0 0 3px #FFB040, inset 0 0 26px 7px rgba(255, 140, 30, .9), 0 0 28px 5px rgba(255, 120, 30, .75); } }
+  @media (prefers-reduced-motion: reduce) { .lcard::before { animation: none; } }
   .lcard .lpic { position: absolute; z-index: 1; left: 7%; width: 86%; top: 5%; height: 65.5%; object-fit: cover; border-radius: 5.5% / 3.6%;
     border: 3px solid #2B1A10; box-shadow: 0 0 0 3px #F2C14E, 0 0 0 6px #2B1A10; box-sizing: border-box; }
   .lcard .lplate { position: absolute; z-index: 1; left: 7%; right: 7%; top: 74%; height: 21%; border-radius: 14% / 26%;
