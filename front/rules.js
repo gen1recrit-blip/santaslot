@@ -49,19 +49,29 @@ const RULES = (() => {
   // Restricted phrase -> replacement, from Stake's jurisdiction-requirements table. Longer
   // phrases first so "buy bonus" is swapped before "buy" gets a chance at it.
   const SWEEPS = [
+    ["be awarded to player's accounts", "appear in player's accounts"],
     ["pay table", "win table"], ["paytable", "win table"], ["payouts", "wins"], ["payout", "win"],
-    ["buying", "getting"], ["gambling", "play"],
+    ["buying", "playing"], ["gambling", "play"],
     ["buy bonus", "get bonus"], ["bonus buy", "bonus"], ["total bet", "total play"],
-    ["at the cost of", "for"], ["cost of", "can be played for"], ["pays out", "wins"],
-    ["paid out", "won"], ["pay out", "win"], ["win feature", "play feature"],
-    ["place your bets", "come and play"], ["betting", "playing"], ["bets", "plays"], ["bet", "play"],
-    ["bought", "instantly triggered"], ["buy", "get"], ["purchase", "play"],
-    ["cash", "coins"], ["money", "coins"], ["currency", "token"], ["credit", "balance"],
-    ["wager", "play"], ["gamble", "play"], ["stake", "play amount"],
+    ["at the cost of", "for"], ["cost of", "can be played for"], ["pays out", "won"],
+    ["paid out", "win"], ["pay out", "win"], ["win feature", "play feature"],
+    ["place your bets", "come and play"], ["betting", "playing"],
+    ["rebets", "respins"], ["rebet", "respin"], ["bets", "plays"], ["bet", "play"],
+    ["bought", "instantly triggered"], ["buys", "plays"], ["buy", "play"],
+    ["purchases", "plays"], ["purchased", "played"], ["purchase", "play"],
+    ["cash", "coins"], ["money", "coins"], ["currencies", "tokens"], ["currency", "token"], ["credits", "coins"], ["credit", "coins"],
+    ["wagering", "playing"], ["wagered", "played"], ["wagers", "plays"], ["wager", "play"], ["gamble", "play"],
+    ["stakes", "play amounts"], ["stake", "play amount"],
+    ["deposits", "get coins"], ["deposit", "get coins"], ["withdrawals", "redemptions"], ["withdrawal", "redemption"], ["withdraws", "redeems"], ["withdraw", "redeem"],
+    ["payers", "winners"], ["payer", "winner"],
     ["pays", "wins"], ["paid", "won"], ["paying", "winning"], ["pay", "win"], ["costs", "is played for"], ["cost", "amount"],
     // (2026-11-24, Stake review: money-flavoured words that were still shown in social mode)
     ["before anything is charged", "before anything starts"], ["total charge", "total amount"], ["charged", "played"],
-    ["prices", "amounts"], ["price", "amount"], ["winnings", "wins"],
+    ["prices", "amounts"], ["price", "amount"],
+    // (2026-12-21, owner pasted Stake Engine's social-mode table and the required disclaimer) the table above now carries
+    // every phrase on it with the replacement it names (buy -> play, credit -> coins, rebet, payer, deposit, withdraw);
+    // "winnings" is no longer swapped: it is not on the table, and its only use is the required disclaimer, which must
+    // read word for word in every mode ("Winnings are settled according to the amount received...").
   ];
   // Each replacement word borrows the case of the word it replaces ("Buy Bonus" -> "Get
   // Bonus", "BET" -> "PLAY"), so headings and buttons keep their look.
