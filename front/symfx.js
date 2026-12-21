@@ -1,11 +1,11 @@
-/* symfx.js - the special symbols' effects (Garden Stash).
+/* symfx.js - the special symbols' effects (Squawk Rock).
  *
  * The motion is authored in Blender (blender/symfx_build.py, scene "SymFX") and baked to assets/symfx/symfx.json:
  * for every clip, every moving piece's 2D matrix, opacity and "u" (travel along a line the game supplies) at 30 fps.
  * This file only plays that data back - it adds no motion of its own and nothing random, so a clip looks the same
  * every time it runs (a replay is identical).
  *
- *   const fx = SymFX.play("shovel", { host, x, y, ux, uy, size, sym, symSize, to, only, flip, rate, reduced });
+ *   const fx = SymFX.play("cannon_fire", { host, x, y, ux, uy, size, sym, symSize, to, only, flip, rate, reduced });
  *   await fx.at("stab");      // an event the clip marks (the frame it happens on)
  *   fx.finish();              // a clip with a hold waits there, its pieces staying on the board, until this
  *   await fx.done;            // everything it added has been taken away again
@@ -88,7 +88,7 @@
     let loose = 0;
     for (const t of clip.tr) {
       if (t.tag && o.only && !o.only(t.tag)) continue;
-      if (o.lite && /^(blade\d|petal|pebble|smoke|gnug\d|gcoin\d?)$/.test(t.s) && (loose++ & 1)) continue;
+      if (o.lite && /^(lavadrop\d|smoke|sclump\d|gbits|spark)$/.test(t.s) && (loose++ & 1)) continue;
       tracks.push({ t, el: null, box: null, n: t.m.length / t.k, gone: false });
     }
     const make = tk => {
@@ -105,6 +105,7 @@
         box.className = "sfxmask";
         const m = t.mask;
         box.style.cssText = `left:${m[0] * ux}px;top:${m[1] * uy}px;width:${(m[2] - m[0]) * ux}px;height:${(m[3] - m[1]) * uy}px;z-index:${t.z}`;
+        if (t.rad) box.style.borderRadius = (t.rad * size) + "px";   // (the lava's column: rounded like the cells)
         left -= m[0] * ux; top -= m[1] * uy;
         box.appendChild(img);
       } else img.style.zIndex = t.z;

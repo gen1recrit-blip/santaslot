@@ -1,9 +1,29 @@
 # Squawk Rock (work in progress)
 
-Branch `squawk-rock`: a new game being built on Garden Stash's front end and math (team `smukiez`, engine.io slug `squawk-rock`).
-State on 2026-12-20: only the nine paying symbols (H1-H4, L1-L5: sheets, manifest entries, flat icons) and the page title are Squawk Rock.
-Everything else, including the special symbols, scenes, character, sounds, rules text and the math files, is still Garden Stash, unchanged.
-Test build only: not published, not submitted for review.
+Branch `squawk-rock`: a 7x5 cluster slot on Garden Stash's engine code and math (team `smukiez`, engine.io slug `squawk-rock`).
+The math files in `math/` are Garden Stash's, unchanged (math v1 on engine.io).
+
+## Front end, 2026-12-20 fix list (owner's 25 items)
+What the player sees:
+- Background: the volcano's lava, smoke, torches and clouds move (the approved loop). On a wide screen the parrot stands on the
+  right and, in turn, sips, stretches a wing, dances, and flies across behind the board and back; his beak stays shut otherwise.
+  Phones: the same beach, no parrot.
+- Board: a skinny lava rock frame with bamboo ties at the corners (no flowers, no mask); the cells sit on dark volcanic rock.
+- Lava Flow: hops to the top of its column, a cartoon stream pours down, each cell floods with a pool of lava in turn, the
+  multiplier stands on a lava rock slab, then the lava drains and the cells are back with their multipliers. No grass.
+- Coconut Cannon: redrawn with a golden coconut loaded and nothing under it. It turns to each cell round it, one at a time, and
+  fires a golden coconut; cracked golden shells lie on the cells it cleared until the multipliers are on.
+- Crabs: new sand. Torch: no white round the flame.
+- Bonus Buy: new pictures for Pearl Dive, Beach Luau, Midnight Eruption and Lava Surge, a lava rock panel, a new button.
+  Title redrawn with no hat or feather. HUD: same shape, lava colours.
+- Sound: lava bubbling under every scene with the volcano; water and a far-off whale in Pearl Dive; a bonfire and small waves in
+  Beach Luau; the parrot, tiki mask, coconut drink and torch each have their own win sound (A, K, Q, J, 10 keep the break only);
+  new cannon, lava and crab sounds.
+Removed: the garden's effect sprites and sounds, the gnome-era scene scripts (gardenfx.js, platefx.js), shooting stars, gold
+twinkles, the garden cloud layer.
+All new art and sound was made with OpenArt; `tools/squawk/` holds the scripts that cut, key and encode it, and a local
+stand-in for the RGS used only for testing (`mock_rgs.py`, `matrix.py` - never part of `front/`).
+Music is still Garden Stash's. Nothing has been submitted for review.
 
 ---
 

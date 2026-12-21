@@ -262,13 +262,9 @@
   /* (a still glow, not an animated filter: a filter on the board would re-rasterise its WebGL canvas every frame on a phone) */
   /* (2026-11-25) on the reel window's own backing, not the board's box: that box takes in the logo strip too, so its ring
      drew a stray lime rectangle round more than the frame. Soft only, no hard line; it spreads out past the frame band. */
-  body:has(#fsCard.on) #board .boardplate { box-shadow: inset 0 0 40px rgba(0, 0, 0, .75), 0 0 34px 16px rgba(124, 255, 58, .32), 0 0 80px 34px rgba(176, 124, 255, .26); }
+  body:has(#fsCard.on) #board .boardplate { box-shadow: inset 0 0 40px rgba(0, 0, 0, .75), 0 0 34px 16px rgba(255, 138, 42, .30), 0 0 80px 34px rgba(255, 80, 30, .22); }
   /* the UFO's beam-up on the way into a bonus (ufoBeamUp) */
-  /* the shooting stars: over the night plates, but cut to the sky itself - the plate's sky as a mask (sky_alpha.webp, laid
-     exactly as the plate is), so a star passes behind the house, the flowers and the moon, never over them */
-  #skyfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
-    -webkit-mask: url("assets/scene/sky_alpha.webp") var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat;
-    mask: url("assets/scene/sky_alpha.webp") var(--wall-x, 50%) var(--wall-y, 50%) / var(--wall-scale) no-repeat; }
+  #skyfx { display: none; }
   /* (owner, 2026-12-03) the gold's own life over the scene - goldLife(): twinkles, flares and jumping coins on the gold
      lying about; all of it Blender's clips (symfx.js), set down on the plate */
   #goldfx { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
@@ -687,7 +683,7 @@
     border: 3px solid #2B1A10; box-shadow: 0 0 0 5px #C8261E, 0 0 0 8px #2B1A10, inset 0 0 0 3px #F2C14E, 0 8px 0 3px rgba(43, 26, 16, .35); }
   .lbar .lbfuel { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px; transition: width .35s ease-out;
     background: linear-gradient(180deg, rgba(255, 255, 255, .45) 0 22%, transparent 22%),
-                repeating-linear-gradient(115deg, #7CFF3A 0 14px, #A8FF6E 14px 28px);
+                repeating-linear-gradient(115deg, #FF8A2A 0 14px, #FFC06A 14px 28px);
     background-size: 100% 100%, 64px 100%; animation: lbStripes .9s linear infinite; }
   @keyframes lbStripes { to { background-position: 0 0, 64px 0; } }
   .lbar .lbufo { position: absolute; z-index: 4; left: 0; top: 50%; height: 260%; aspect-ratio: 1; translate: -50% -78%; pointer-events: none;
@@ -1216,7 +1212,7 @@
     left: calc(var(--bpx) - 14px); right: calc(var(--bpx) - 14px); top: calc(var(--bpt) - 14px); bottom: calc(var(--bpb) - 14px);
     /* (2026-11-24 big update, owner: "too many symbols are yellow/orange on brown tiles, so the board looks muddy") a deep
        space indigo instead of barn-wood brown: the warm low-pays (hay, pumpkin, rooster) stand off it, and it is Mars's sky */
-    background: radial-gradient(ellipse at 50% 28%, #2C2656, #15112C 68%), #15112C;
+    background: radial-gradient(ellipse at 50% 26%, #3B222A, #1B0F14 70%), #1B0F14;   /* (owner, 2026-12-20: "the dark blue behind the cells: a colour that matches the background") dark volcanic rock, warm like the sunset over it */
     box-shadow: inset 0 0 40px rgba(0, 0, 0, .75);
   }
   /* the reel window's glass (owner, 2026-11-12: "a glossy glass overlay effect to the reel window"): over the symbols
@@ -1246,8 +1242,10 @@
      tools/falcos/compress_assets.py, its opening in frame_sq.json -> --fo-*): it fills the board's box, whose
      padding is its bands, so its opening sits 6px round the icon grid; the grid's own shape stretches it a
      few percent at most. */
+  /* (owner, 2026-12-20: the skinny lava rock border) the picture is a little wider and taller than the board's box: its
+     stone bars lie on the box's bands, and its bamboo ties poke out past the corners (2.1% each side, 2.8% below) */
   #paintframe {
-    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    position: absolute; left: -2.1%; top: 0; width: 104.2%; height: 102.8%;
     z-index: 3; pointer-events: none; user-select: none;
     translate: var(--fx, 0px) var(--fy, 0px); rotate: var(--fr, 0deg); scale: var(--fsx, 1) var(--fsy, 1);
   }
@@ -2892,7 +2890,7 @@
      (#fsCard.fill). Everything that moves does so on transform/opacity. */
   /* one plain colour behind the fuel windows (owner, 2026-11-17: "mke the background a 1 color there is some sort of
      design going on in the background"): the painted backing (fillup/backing.webp) is retired */
-  #board.fillup .boardplate { background: #2A1A0C; box-shadow: none; }
+  #board.fillup .boardplate { background: radial-gradient(ellipse at 50% 20%, #164556, #0B2630 72%); box-shadow: none; }   /* PEARL DIVE: deep water */
   #board.fillup .multlayer { display: none; }
   .cell.fspin::before { content: ""; position: absolute; inset: 8%; border-radius: 16%; pointer-events: none;
     background: radial-gradient(closest-side, rgba(255, 190, 80, .45), transparent); animation: fspin calc(.35s * var(--tempo, 1)) ease-out both; }
@@ -3053,10 +3051,6 @@
      the far one slower and fainter for depth */
   #bgalt .zclouds { position: absolute; overflow: hidden; display: none; mix-blend-mode: screen; opacity: .85;
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%); }
-  #bgalt.zombie .zclouds { display: block; }
-  #bgalt .zclouds i { position: absolute; left: 0; top: 0; width: 200%; height: 100%; will-change: transform;
-    background: url("assets/scene/clouds_zombie.webp") 0 0 / 50% 100% repeat-x; animation: cloudDrift 90s linear infinite; }
-  #bgalt .zclouds i.far { top: -12%; height: 90%; opacity: .55; animation-duration: 170s; animation-delay: -63s; }
   @keyframes cloudDrift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { #bgalt .zclouds i { animation: none; } }
   .scenewipe { position: fixed; inset: 0; z-index: 57; pointer-events: none; opacity: 0;
@@ -3472,19 +3466,19 @@
   @keyframes grainFall { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 85% { opacity: 1; }
     100% { transform: translateY(calc(var(--fall, 1) * 100cqh)) rotate(var(--gr, 180deg)); opacity: 0; } }
   .grainfall { container-type: size; }
-  .harvestsign { position: absolute; z-index: 8; pointer-events: none; translate: -50% -50%;
+  .lavasign { position: absolute; z-index: 8; pointer-events: none; translate: -50% -50%;
     animation: signSlam calc(.42s * var(--tempo, 1)) cubic-bezier(.2, 1.4, .35, 1) both; }
-  .harvestsign b { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 24px 14px;
+  .lavasign b { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 24px 14px;
     font-family: "Fredoka", var(--num); font-weight: 700; font-size: 32px; letter-spacing: .06em; line-height: 1; color: #fff;
-    -webkit-text-stroke: 7px #2B1A10; paint-order: stroke fill; white-space: nowrap;
-    background: repeating-linear-gradient(180deg, #C98A4B 0 11px, #B97A3D 11px 13px); border: 4px solid #2B1A10; border-radius: 12px;
-    box-shadow: inset 0 0 0 3px var(--c, #FFD23C), 0 6px 0 #2B1A10, 0 0 22px var(--c, #FFD23C); rotate: -4deg; }
-  .harvestsign b em { font-style: normal; font-size: 62px; color: var(--c, #FFD23C); }
-  .harvestsign.fulltank b { font-size: 42px; color: #FFE58A; }
-  .harvestsign.out { animation: signOut calc(.3s * var(--tempo, 1)) ease-in both; }
+    -webkit-text-stroke: 7px #160B0F; paint-order: stroke fill; white-space: nowrap;
+    background: radial-gradient(ellipse at 30% 20%, #5A3A42, #2A161C 75%); border: 4px solid #160B0F; border-radius: 16px;
+    box-shadow: inset 0 0 0 3px var(--c, #FF8A2A), inset 0 -10px 18px rgba(255, 96, 24, .28), 0 6px 0 #160B0F, 0 0 26px var(--c, #FF8A2A); rotate: -3deg; }   /* a slab of lava rock, its rim glowing */
+  .lavasign b em { font-style: normal; font-size: 62px; color: var(--c, #FFD23C); }
+  .lavasign.fulltank b { font-size: 42px; color: #FFE58A; }
+  .lavasign.out { animation: signOut calc(.3s * var(--tempo, 1)) ease-in both; }
   @keyframes signSlam { 0% { scale: 2.4; opacity: 0; } 60% { scale: .92; opacity: 1; } 100% { scale: 1; opacity: 1; } }
   @keyframes signOut { to { scale: .5; opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .grainfall { display: none; } .harvestsign, .harvestsign.out { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .grainfall { display: none; } .lavasign, .lavasign.out { animation: none; } }
   /* the bonus tokens' pulsing halo (syncTokenHalos) */
   .tokenhalo { position: absolute; pointer-events: none; border-radius: 18%;
     background: radial-gradient(closest-side, rgba(255, 214, 80, .75), rgba(255, 180, 40, .28) 60%, transparent);
@@ -3494,7 +3488,7 @@
   @media (prefers-reduced-motion: reduce) { .tokenhalo { animation: none; opacity: .8; } }
   /* the game's logo on the fence's top rail (owner, 2026-11-21: "make this look cooler"): its own element, bobbing
      gently with a bold outline and a soft green glow, a shine sweeping across the letters every few seconds */
-  .boardlogo { position: absolute; z-index: 5; left: 50%;   /* (z 5: over the fx layer - a UFO parked over a middle column no longer hides it, 2026-11-24) */ top: calc(var(--fo-t) * 100% - 4px); width: 34%; aspect-ratio: 1600 / 600;   /* (2026-12-02: the new one-line gold title - wider, so its letters are twice the size) */   /* in the clear strip above the thin frame, its bottom on the frame's top edge - never over a symbol (owner, 2026-11-21) */
+  .boardlogo { position: absolute; z-index: 5; left: 50%;   /* (z 5: over the fx layer - a UFO parked over a middle column no longer hides it, 2026-11-24) */ top: calc(var(--fo-t) * 100% - var(--frw) * var(--fo-l) + 5px); width: 34%; aspect-ratio: 1600 / 600;   /* (2026-12-20) standing on the lava rock bar */   /* (2026-12-02: the new one-line gold title - wider, so its letters are twice the size) */   /* in the clear strip above the thin frame, its bottom on the frame's top edge - never over a symbol (owner, 2026-11-21) */
     translate: -50% -100%; pointer-events: none; }   /* (owner, 2026-12-20: "make the title not move") no bob, no pop on a win: the title stands still; only the shine crosses its letters */
   /* (perf, 2026-11-23) the outline and glow sit on the picture itself, not on the bobbing element: drawn once with it,
      not filtered again by the GPU every frame of the bob; the shine moves by transform, not background-position, so
@@ -3508,7 +3502,7 @@
        screen with no spare height (a 3:4 tablet, 600x800, 540x720) its top ran off the screen. The board now keeps the
        title's own height clear above it: 72% of the frame wide x 600/1600, less the frame's top band it stands in and
        the page's 64px, plus room for its bob. The fit-to-screen scale counts it, so the title is always whole. */
-    .board { margin-top: calc(var(--frw) * .27 - var(--frh) * var(--fo-t) - 20px); } }
+    .board { margin-top: calc(var(--frw) * .295 - var(--frh) * var(--fo-t) - 20px); } }
   html.nognome #gnome { display: none !important; }
   .boardlogo i { position: absolute; inset: 0; overflow: hidden;
     -webkit-mask: url(assets/logo.webp) center / 100% 100% no-repeat; mask: url(assets/logo.webp) center / 100% 100% no-repeat; }
@@ -3539,11 +3533,11 @@
   @media (prefers-reduced-motion: reduce) { .totalwin .twrays, .totalwin .twpops span { animation: none; } .totalwin .twpops { display: none; } }
   /* (owner, 2026-12-02) mushrooms and clovers pop out round the figure instead of money */
   .totalwin .twpops span, .totalwin .twpops span.egg { left: -2.7vmin; top: -2.7vmin; width: 5.4vmin; height: 5.4vmin; border: 0; border-radius: 0;
-    background: url("assets/symfx/twmush.webp") center / contain no-repeat; }
-  .totalwin .twpops span.egg { background-image: url("assets/symfx/clover.webp"); }
+    background: url("assets/symfx/spark.webp") center / contain no-repeat; }
+  .totalwin .twpops span.egg { background-image: url("assets/symfx/hpetal.webp"); }
   /* (owner, 2026-12-06: gold instead of the clovers and mushrooms behind the numbers, coming out naturally, never a ring;
      then "change the drawing and animations up") the pieces are the game's own painted gold nuggets and star glints
-     (assets/symfx/gnug1, gnug2, spark). Each nugget is thrown out on its own arc and falls away (twArc), tumbling
+     (assets/symfx/gcoco, gbits, spark: golden coconuts and their shells). Each nugget is thrown out on its own arc and falls away (twArc), tumbling
      (twTumble) and turning (twSpin) at its own pace; the glints twinkle on and off round the figure (twTwinkle).
      twFlakes() gives every piece its own direction, reach, size, speed and start */
   .totalwin .twpops span, .totalwin .twpops span.egg { left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) * -.5); border: 0; border-radius: 0;
@@ -3710,31 +3704,80 @@
   @supports not (width: 1cqw) {
     .bonuscard .spins b { font-size: 22px; }
   }
+
+  /* ---------- Squawk Rock fix list (owner, 2026-12-20): "I like the skinny look of the HUD. Keep that shape, but change
+     its colours to match the theme" - dark volcanic rock, a glowing lava line; the Bonus Buy screen in the same rock ---------- */
+  :root { --bg: #160B0E; --panel: #24141A; --panel2: #382028; --line: #7A3A22; --ink-soft: #E6C9AA;
+          --hud-fill: rgba(30, 13, 16, .68); --hud-line: rgba(255, 128, 44, .96); --hud-hi: #FFE0A8; --hud-on: #FF8A2A; --hud-ink: #FFF3E0; --hud-soft: #FFC48A; }
+  body { background: #160B0E; }
+  .hudshape, .tabshape { filter: drop-shadow(0 0 6px rgba(255, 96, 24, .5)) drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
+  #bonusWrap .bshop { background: radial-gradient(ellipse 80% 60% at 50% 0%, #5A2A22, transparent 70%), linear-gradient(180deg, #2E161A, #160B0E) !important;
+    border: 3px solid #FF8A2A; box-shadow: 0 24px 60px rgba(0, 0, 0, .75), inset 0 0 0 2px rgba(22, 11, 14, .9), inset 0 0 40px rgba(255, 110, 40, .14), 0 0 22px rgba(255, 96, 24, .35); color: #FFF3E0; }
+  #bonusWrap .bshoptitle { color: #FFD08A; text-shadow: 0 3px 0 #160B0E, 0 0 18px rgba(255, 130, 40, .45); }
+  #bonusWrap .bc { background: #26141A; border: 3px solid #120809; box-shadow: 0 6px 0 #0C0506; }
+  #bonusWrap .bc.wide .bcbody { background: linear-gradient(90deg, #26141A 72%, rgba(38, 20, 26, 0)); }
+  #bonusWrap .bc.tall .bcart { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+  /* the Buy Bonus button: a pill of molten lava in a lava rock rim (OpenArt), its words in the middle of its face */
+  .bonusbtn, .hud .bonusbtn { padding: 0 0 calc(3px * var(--hs, 1)) !important; }
+  .bonusbtn .bb1, .bonusbtn .bb2 { text-shadow: -2px -2px 0 #2A0E08, 2px -2px 0 #2A0E08, -2px 2px 0 #2A0E08, 2px 2px 0 #2A0E08, 0 3px 0 #2A0E08 !important; }
+  .bonusbtn .bb1 { color: #FFE9A8 !important; }
+  .bonusbtn:hover:not(:disabled) { filter: drop-shadow(0 0 10px rgba(255, 150, 60, .95)) drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
 </style>
 </head>
 <body>
-<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Squawk Rock: a tiki bar under a volcano at sunset"><video id="bgvid" muted loop playsinline preload="auto" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--wall-x,50%) var(--wall-y,50%);opacity:0;transition:opacity .6s"></video></div>
+<div id="camfar" class="camlayer"><div id="bgwall" role="img" aria-label="Squawk Rock: a tiki bar under a volcano at sunset"><video id="bgvid" class="bgv" muted playsinline preload="auto" aria-hidden="true"></video><video id="bgvid2" class="bgv" muted playsinline preload="auto" aria-hidden="true"></video></div>
+<style>.bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--wall-x, 50%) var(--wall-y, 50%); opacity: 0; }
+  .bgv.on { opacity: 1; } .bgv.first { transition: opacity .6s; }</style>
 <script>
-// Squawk Rock (2026-12-20): the beach moves - a looping video laid exactly over #bgwall's still picture (same cover fit).
-// Desktop: lava, torches, palms and the parrot sipping his drink. Phones and small windows: the same beach without the parrot.
-// Low quality tier or reduced motion: no video, the still picture stays.
+// Squawk Rock (2026-12-20 fix list): the beach moves - video laid exactly over #bgwall's still picture (same cover fit).
+// Every clip is the same six-second volcano loop (lava running, smoke, torches, clouds) with the parrot doing one thing
+// on top: standing (beak shut), sipping, stretching a wing, a little dance, or flying across behind the board and back.
+// Two video elements take turns: the next clip is loaded and waiting, and starts on the frame the last one ends on
+// (every clip starts and ends on the same standing pose), so the parrot never jumps and the lava never stops.
+// Phones and small windows: the same beach with no parrot, one looping clip. Low quality tier or reduced motion: no
+// video, the still picture stays.
 (function () {
   try {
-    var v = document.getElementById("bgvid"); if (!v) return;
+    var A = document.getElementById("bgvid"), B = document.getElementById("bgvid2"); if (!A || !B) return;
     var low = document.documentElement.classList.contains("q-low") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (low) { v.remove(); return; }
+    if (low) { A.remove(); B.remove(); return; }
     var q = new URLSearchParams(location.search);
     var small = matchMedia("(max-width: 900px) and (max-height: 1000px), (max-height: 500px), (max-aspect-ratio: 3/4)").matches || /^mobile$/i.test(q.get("device") || "");
     var big = Math.max(innerWidth, innerHeight) * (window.devicePixelRatio || 1) >= 1700;   // a 1080p video only where it can be seen
-    v.src = small ? "assets/scene/beach_loop_m.mp4" : big ? "assets/scene/beach_loop.mp4" : "assets/scene/beach_loop_720.mp4";
-    v.disablePictureInPicture = true;
-    v.addEventListener("playing", function () { v.style.opacity = "1"; }, { once: true });
-    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var cur = A, nxt = B, dead = false, wantPlay = true;
+    var url = function (n) { return "assets/scene/parrot_" + n + (big ? "" : "_720") + ".mp4"; };
+    var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    A.disablePictureInPicture = B.disablePictureInPicture = true;
+    A.classList.add("first");
+    A.addEventListener("playing", function () { A.classList.add("on"); setTimeout(function () { A.classList.remove("first"); }, 700); }, { once: true });
+    if (small) { B.remove(); A.loop = true; A.src = "assets/scene/beach_loop_m.mp4"; }
+    else {
+      // what he does next: two rounds of standing, then one of his moves, in turn
+      var acts = ["sip", "wing", "dance", "fly"], step = 0, ai = 0;
+      var pick = function () { step++; return step % 3 ? "idle" : acts[ai++ % acts.length]; };
+      A.src = url("idle"); B.src = url(pick()); B.load();
+      var swap = function () {
+        if (dead) return;
+        var old = cur; cur = nxt; nxt = old;
+        var show = function () { cur.classList.add("on"); old.classList.remove("on"); old.src = url(pick()); old.load(); };
+        cur.addEventListener("playing", show, { once: true });
+        if (wantPlay && !document.hidden) play(cur);
+      };
+      A.addEventListener("ended", swap); B.addEventListener("ended", swap);
+      // a clip that fails to load is skipped: the one showing simply plays again
+      var redo = function (e) { if (e.target === nxt) { nxt.src = url("idle"); nxt.load(); } };
+      A.addEventListener("error", redo); B.addEventListener("error", redo);
+    }
+    var go = function () { if (!dead && wantPlay && !document.hidden) play(cur); };
     go(); addEventListener("pointerdown", go, { once: true }); addEventListener("keydown", go, { once: true });
-    window.__bgPlay = function (on) { if (!v.isConnected) return; if (on && !document.hidden) go(); else v.pause(); };
-    document.addEventListener("visibilitychange", function () { var av = document.getElementById("altvid"); if (document.hidden) { v.pause(); if (av) av.pause(); } else if (av) { var p = av.play(); if (p && p.catch) p.catch(function () {}); } else go(); });
+    window.__bgPlay = function (on) { if (dead) return; wantPlay = !!on; if (wantPlay && !document.hidden) play(cur); else cur.pause(); };
+    document.addEventListener("visibilitychange", function () {
+      var av = document.getElementById("altvid");
+      if (document.hidden) { if (!dead) cur.pause(); if (av) av.pause(); }
+      else if (av) play(av); else go();
+    });
     // the quality tier can drop to low after start (quality.js): the videos go, the still pictures stay
-    new MutationObserver(function () { if (document.documentElement.classList.contains("q-low")) { v.remove(); var av = document.getElementById("altvid"); if (av) av.remove(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { if (document.documentElement.classList.contains("q-low")) { dead = true; A.remove(); B.remove(); var av = document.getElementById("altvid"); if (av) av.remove(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   } catch (e) { /* the still picture is underneath */ }
 })();
 </script></div>
@@ -3907,8 +3950,6 @@
 <script src="assets/lib/pixi.min.js"></script>
 <script src="rgs.js"></script>
 <script src="rules.js"></script>
-<script src="gardenfx.js"></script>
-<script src="platefx.js"></script>   <!-- the bonus worlds' animation: stars, glows, saucers, the alien cow (2026-11-24) -->
 <script src="boardgl.js"></script>
 <script src="specialfx.js"></script>
 <!-- Squawk Rock: no gnome, gnomefx.js is not loaded -->
@@ -6420,7 +6461,9 @@ const SFX = {
   skip: "assets/moo_skip_1.wav", line: "assets/moo_line_1.wav", bonusEnd: "assets/moo_bonus_end_1.wav",
   // the total win screen: the counter ticks under the figure; each tier mark has its own flourish (WIN_TIERS sfx)
   moneyTick: "assets/moo_money_tick_1.wav",
-  winBig: "assets/moo_win_big_1.wav", winMega: "assets/moo_win_mega_1.wav", winEpic: "assets/moo_win_epic_1.wav", winMoo: "assets/moo_win_moo_1.wav",
+  winBig: "assets/moo_win_big_1.wav", winMega: "assets/moo_win_mega_1.wav", winEpic: "assets/moo_win_epic_1.wav", winMoo: "assets/sq_parrot_big_1.wav",   // SQUAWK-TASTIC: the parrot goes wild
+  // (owner, 2026-12-20) each scene's own quiet bed (Ambience)
+  ambLava: "assets/sq_amb_lava_1.wav", ambWater: "assets/sq_amb_water_1.wav", ambLuau: "assets/sq_amb_luau_1.wav",
   trophy: "assets/moo_trophy_1.wav", coinsRain: "assets/moo_coins_rain_1.wav",   // the total's own arrival
   pop: "assets/moo_pop_1.wav",                   // a symbol popping off the board
   winText: "assets/moo_win_text_1.wav",          // the win amount popping up
@@ -6440,15 +6483,18 @@ function pickSfx(list, memo) {
 const SFX_VOL = {
   spin: .5, bet: .45, reels: .3, skip: .45, line: .4,
   bonusEnd: .55, pop: .42, winText: .5, hoverLoop: .28, autoStart: .45, autoStop: .45, menuOpen: .4, menuClose: .4, toggle: .4,
-  moneyTick: .4, winBig: .55, winMega: .55, winEpic: .55, winMoo: .55, trophy: .6, coinsRain: .45,
+  moneyTick: .4, winBig: .55, winMega: .55, winEpic: .55, winMoo: .5, trophy: .6, coinsRain: .45,
+  ambLava: .15, ambWater: .2, ambLuau: .17,   // subtle: a bed under the music, never in front of it
 };
 // Each paying symbol's own soft win sound (sfx_win_<id>, three takes - SFX_SETS), played as its cluster
 // lights up, on top of the shared cluster note. Keyed by the Falcos id (artOf maps an old board id).
 // (owner, 2026-11-24: "make them all have the same sound when it gets a line pay") no sound of its own per symbol any more:
 // every line pay plays the same "line" chime, and every winning symbol the same vanish pop (symVanish, tumbleBoard)
 // (2026-11-24 final pass: "a unique win sound per symbol") ... then each symbol its own again, with the vanish pop kept shared
-const SYM_WIN_SFX = { H1: "winSpaceCow", H2: "winAlien", H3: "winRayGun", H4: "winAlienCow",
-                      L1: "winRooster", L2: "winSheep", L3: "winBarrow", L4: "winHayBale", L5: "winPumpkin" };
+// (owner, 2026-12-20: "when a symbol is part of a win, it plays a sound that matches that symbol. The exception is A, K, Q,
+// J and 10: they keep the breaking sound they already have") the parrot squawks, the tiki mask is a log drum, the coconut
+// drink clinks and slurps, the torch flares; the letters have no sound of their own, only the shared break
+const SYM_WIN_SFX = { H1: "winParrot", H2: "winTiki", H3: "winDrink", H4: "winTorch" };
 // Each name is a set of takes, sfx_<stem>_1..n (Opus + AAC), loudness-matched. sfx(name) plays one of
 // them - never the same take twice running - a hair off pitch, so a run of them never sounds like a loop.
 // [file stem, takes, level, pitch wobble (the whole spread; .05 when left out)]. The Falcos stems
@@ -6486,25 +6532,22 @@ const SFX_SETS = {
   fsTick: ["moo_fs_tick", 1, .32],              // the free spins counter turning over
   // Falcos (soft and short, mixed under the music: FALCOS_DESIGN.md "Sound"; levels from the -26 LUFS masters)
   // (2026-11-24 final pass) each symbol's own win sound, generated (tools/haydayhaul/sfx/make_wins2.py), 2-3 takes each
-  winSpaceCow: ["moo_win_space_cow", 1, .55, .1], winAlien: ["moo_win_alien", 1, .55, .1], winRayGun: ["moo_win_ray_gun", 1, .55, .1],
-  winAlienCow: ["moo_win_alien_cow", 1, .55, .1], winRooster: ["moo_win_rooster", 1, .5, .1], winSheep: ["moo_win_sheep", 1, .5, .1],
-  winBarrow: ["moo_win_barrow", 1, .5, .1], winHayBale: ["moo_win_hay_bale", 1, .5, .1], winPumpkin: ["moo_win_pumpkin", 1, .5, .1],
+  winParrot: ["sq_win_parrot", 1, .5, .1], winTiki: ["sq_win_tiki", 1, .5, .08], winDrink: ["sq_win_drink", 1, .5, .08], winTorch: ["sq_win_torch", 1, .55, .08],
   anticRiser: ["moo_antic_riser", 1, .45, .03],  // a real near miss: a theremin riser over a snare roll (specialfx.js anticipation)
   coinTin: ["moo_coin_tin", 1, .4, .1],          // a coin into a tin bucket
   // (2026-11-24) the gnome's few voice lines - big wins and bonus triggers only, at most one a minute (charReact, config.js voice)
   // (2026-12-02) Squawk Rock's own sounds for the special symbols' new animations, synthesised (sfx/make_gsg_sfx.py)
-  mowerRev: ["gsg_mower_rev", 1, .5, .04],       // the Lava Flow: two coughs on the cord, it catches, revs and tears off
-  mowerCut: ["gsg_mower_cut", 1, .34, .08],      // each cell it mows
-  shovelDig: ["gsg_shovel_dig", 1, .55, .05],    // the Coconut Cannon biting into the ground
-  shovelLand: ["gsg_shovel_land", 1, .45, .06],  // a Coconut Cannon landing on the board
-  dirtThud: ["gsg_dirt_thud", 1, .42, .1],       // a heap of soil landing on a cell
-  moleDig: ["gsg_mole_dig", 1, .5, .08],         // a mole going under
-  molePop: ["gsg_mole_pop", 1, .46, .1],         // ...and popping up through a fresh molehill
+  // (2026-12-20) Squawk Rock's own sounds for the special symbols, made with OpenArt (tools/sounds_build.py)
+  lavaPour: ["sq_lava_pour", 1, .42, .04],       // the Lava Flow: lava gushing down the column
+  lavaSizzle: ["sq_lava_sizzle", 1, .26, .1],    // each cell the lava covers
+  cannonShot: ["sq_cannon_shot", 1, .5, .08],    // the Coconut Cannon firing
+  coconutHit: ["sq_coconut_hit", 1, .42, .1],    // a golden coconut bursting on a cell
+  crabDig: ["sq_crab_dig", 1, .46, .08],         // the crab digging into the sand
+  crabSnap: ["sq_crab_snap", 1, .44, .1],        // its claws, as it pops up and snaps a symbol
+  whale: ["sq_whale", 1, .2, .06],               // PEARL DIVE: a whale far off, every so often (Ambience)
   // (owner, 2026-11-23) sounds for the new animations: a spared Pitchfork taking its own turn, and the
   // background hens and cow (scenefx.js calls these through window.gameSfx; masters at -31 LUFS, so they sit far back)
   zapLight: ["moo_zap_light", 1, .45, FALCOS_WOBBLE],          // a second Pitchfork, spared by the first, takes its turn
-  scratch: ["moo_scratch", 1, .45, FALCOS_WOBBLE],             // a Scratch Ticket scratching
-  goldScratch: ["moo_gold_scratch", 1, .5, FALCOS_WOBBLE],     // a Gold Scratch Ticket
   pumpRegular: ["moo_pump_regular", 1, .5, FALCOS_WOBBLE], pumpPlus: ["moo_pump_plus", 1, .5, FALCOS_WOBBLE],
   pumpPremium: ["moo_pump_premium", 1, .52, FALCOS_WOBBLE], pumpFullTank: ["moo_pump_full_tank", 1, .55, FALCOS_WOBBLE],
   multDouble: ["moo_mult_double", 1, .3, FALCOS_WOBBLE],       // a cell multiplier doubling (many overlap: mixed low)
@@ -6731,7 +6774,7 @@ const sfxRaw = {}, sfxDecoding = {}, sfxRawByUrl = {}, sfxDecodeByUrl = {};
 // priming in front, padding at the end): looped whole, each lap hiccups on browsers without Opus. loopRange() keeps such
 // a loop to the clip's own length, past the priming (the Opus lengths, measured: LOOP_LEN)
 const viaAac = new Set();
-const LOOP_LEN = { reels: .68, moneyTick: 2.3, hoverLoop: 3.6 };   // (2026-11-25) the new loops (make_moo_set.py)
+const LOOP_LEN = { reels: .68, moneyTick: 2.3, hoverLoop: 3.6, ambLava: 11.7249, ambWater: 11.7249, ambLuau: 11.7249 };   // (2026-11-25) the new loops (make_moo_set.py)
 function loopRange(src, name) {
   if (!viaAac.has(SFX[name]) || !LOOP_LEN[name]) return;
   src.loopStart = 1024 / 48000; src.loopEnd = src.loopStart + LOOP_LEN[name];
@@ -6823,6 +6866,7 @@ function audio() {
     duckGain = actx.createGain(); duckGain.connect(actx.destination);
     musicBus = actx.createGain(); musicBus.connect(duckGain);   // (through the duck: duck())
     applyVolumes();
+    setTimeout(() => Ambience.refresh(), 0);   // the scene's quiet bed starts with the sound
     for (const name of Object.keys(SFX)) {
       const url = SFX[name];   // one decode per file: the names sharing it share the buffer
       const dec = sfxDecodeByUrl[url] || (sfxDecodeByUrl[url] = sfxRaw[name].then(b => b && actx.decodeAudioData(b))
@@ -6836,7 +6880,7 @@ function audio() {
   return actx;
 }
 // browsers only allow audio once the player has interacted — first gesture opens the context
-addEventListener("pointerdown", () => { audio(); startMusic(); if (actx) loadTrack("intro"); }, { once: true });   // the intro is decoded ahead of the first bonus
+addEventListener("pointerdown", () => { audio(); startMusic(); if (actx) loadTrack("intro"); Ambience.refresh(); }, { once: true });   // the intro is decoded ahead of the first bonus
 
 // (2026-11-24 final pass) no more than audio.maxSameSound copies of one sound alive at once - a big win is never noise
 const sfxAlive = {};
@@ -6946,6 +6990,36 @@ function landFoley(sym) {
     if (b && !b.disabled) sfxGap("uiClick", 50, b.id === "spinBtn" ? .85 : 1);
   }, true);
 }
+
+// (owner, 2026-12-20: "Background sound: lava popping and bubbling, but only in modes where the background has the volcano.
+// Backgrounds without a volcano get a simple sound that fits that scene ... if it's underwater, use an underwater sound, with
+// a whale in the distance every so often. Keep it subtle") One quiet looping bed per scene, on the effects bus (so the
+// volume bar and Mute cover it): lava under the base game, LAVA SURGE and MIDNIGHT ERUPTION; water - and a far-off whale
+// every 25-50 s - under PEARL DIVE; a bonfire and small waves on BEACH LUAU's night beach.
+const AMB_OF = { fillup: "ambWater", zombie: "ambLuau" };   // every other scene has the volcano
+const Ambience = (() => {
+  let cur = null, node = null, want = "ambLava", whaleT = 0, hooked = false;
+  const stop = () => {
+    if (node) { const { src, g } = node; node = null; try { const t = actx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .3); src.stop(t + 1.5); } catch (e) { /* already stopped */ } }
+    cur = null; clearTimeout(whaleT);
+  };
+  const whale = () => { clearTimeout(whaleT); whaleT = setTimeout(() => { if (cur === "ambWater" && !document.hidden) sfx("whale", .92 + Math.random() * .16); whale(); }, 25000 + Math.random() * 25000); };
+  function apply() {
+    if (!actx) return;
+    if (!hooked) { hooked = true; actx.addEventListener("statechange", apply); }
+    if (actx.state !== "running" || !sfxBus) return;
+    if (cur === want && node) return;
+    if (!sfxBuf[want]) { const w = want; Promise.resolve(sfxDecoding[w]).then(() => { if (sfxBuf[w] && want === w) apply(); }); return; }
+    stop();
+    const src = actx.createBufferSource(), g = actx.createGain();
+    src.buffer = sfxBuf[want]; src.loop = true; loopRange(src, want);
+    g.gain.value = 0; g.gain.setTargetAtTime(SFX_VOL[want] ?? .15, actx.currentTime, .9);
+    src.connect(g); g.connect(sfxBus); src.start();
+    node = { src, g }; cur = want;
+    if (cur === "ambWater") whale();
+  }
+  return { scene(name) { want = AMB_OF[name] || "ambLava"; apply(); }, refresh: apply, get now() { return cur; } };
+})();
 
 // An open-ended loop with a soft start; the function it returns fades it out. Used for the
 // hover hum on the Bonus button, which lasts exactly as long as the pointer stays.
@@ -7065,9 +7139,9 @@ function burnCells(list) {
     if (!shownSym[r] || !shownSym[r][y] || shownSym[r][y].name === "X") continue;
     cell.classList.add("burning");
     const clip = winClipMs([cell], "burn") || 360;
+    if (cell._burnT) { ms = Math.max(ms, clip * .5); continue; }   // already breaking (a coconut hit it a moment ago): its clip is left to finish
     rigPlay(cell, "burn");
     ms = Math.max(ms, clip);
-    clearTimeout(cell._burnT);
     cell._burnT = setTimeout(() => { cell._burnT = 0; setCell(r, y, { name: "X" }); cell.classList.remove("burning"); }, clip * .96);
   }
   if (ms) sfxGap("burnClear", 120);
@@ -7088,10 +7162,10 @@ const syncMax = cells => { state.max = new Set((cells || []).map(p => rc(p).join
 // REGULAR / PLUS / PREMIUM / FULL TANK on a 180-degree fuel gauge; the needle sweeps, hunts and lands on the
 // grade the event rolled, at the low or high end of its band by the multiplier
 const PUMP_GRADES = {
-  regular: { name: "BUSHEL", c: "#8CCB5A", lo: -90, sfx: "pumpRegular" },
-  plus: { name: "WAGON", c: "#E8B84A", lo: -45, sfx: "pumpPlus" },
-  premium: { name: "TRUCKLOAD", c: "#E04A3A", lo: 0, sfx: "pumpPremium" },
-  fulltank: { name: "BUMPER CROP", c: "#FFA640", lo: 45, sfx: "pumpFullTank" },
+  regular: { name: "EMBER", c: "#FF8A2A", lo: -90, sfx: "pumpRegular" },
+  plus: { name: "FLOW", c: "#FFB52E", lo: -45, sfx: "pumpPlus" },
+  premium: { name: "SURGE", c: "#FF5A2A", lo: 0, sfx: "pumpPremium" },
+  fulltank: { name: "ERUPTION", c: "#FFE08A", lo: 45, sfx: "pumpFullTank" },
 };
 // The special symbols' effects are Blender animation, baked (blender/symfx_build.py -> assets/symfx/symfx.json) and
 // played by symfx.js. A clip is set down on a cell: its origin on the cell's middle, a unit of travel = the board's
@@ -7103,12 +7177,13 @@ function symFx(name, r, y, o = {}) {
   return SymFX.play(name, Object.assign({ host: $("fxLayer"), x: b.x + b.w / 2, y: b.y + b.h / 2, ux: c1.x - c0.x, uy: c1.y - c0.y,
     size: b.w, rate: () => 1 / tempo(), reduced: REDUCED_MOTION, lite: FX_LITE }, o));
 }
-// One Lava Flow's show, start to end (several in one step run together). (owner, 2026-12-02: "remove how the
-// lawnmower is like the ufo. i want a whole new thing for that. nothing ufo related. make it related to the theme")
-// It crouches on its cell and leaps to the top of its column, revs - rattling, rearing back, smoke puffing - and
-// charges down the column mowing every cell: clippings fly out both sides and a strip of fresh-cut grass is left on
-// each cell as it lights. The multiplier it cut shows on the sign, every cell in the column takes it and the column's
-// paying symbols burn; then the cut grass wilts away. A MAX mower leaves a flower blooming on every cell.
+// One Lava Flow's show, start to end (several in one step run together). (owner, 2026-12-20: "have the lava multiplier
+// go to the top of column. then have lava continue to spill from where it's already falling from on the symbol and have
+// lava fill up the cells in the column, with the multiplier they're getting in the middle of the column. then remove the
+// lava and have the cells return to how they would look with the multipliers") It hops to the top cell of its column;
+// lava pours out of it down the column, cell by cell, each cell lighting as it is covered; the multiplier stands on a
+// slab of lava rock in the middle; every cell takes it under the lava, the lava runs off the bottom and the cells are
+// there again with their multipliers, the paying symbols burning. (symfx "lava_pour")
 async function pumpShow(ev) {
   const r = ev.reel, g = PUMP_GRADES[ev.grade] || PUMP_GRADES.regular, full = ev.grade === "fulltank";
   const col = cellsBox(Array.from({ length: ROWS }, (_, y) => [r, y]));
@@ -7116,19 +7191,19 @@ async function pumpShow(ev) {
   glow.style.setProperty("--c", g.c);
   if (full) glow.classList.add("fulltank");
   const y0 = ev.row - 1, b0 = cellBox(r, y0), bt = cellBox(r, 0);
-  const fx = symFx("mower", r, 0, { sym: (SYM.GP || {}).img, symSize: 1.15, to: [0, b0.y - bt.y], only: t => t !== "max" || full,
+  const fx = symFx("lava_pour", r, 0, { sym: (SYM.GP || {}).img, symSize: 1.15, to: [0, b0.y - bt.y], only: t => t !== "max" || full,
     rate: () => 1.12 / tempo() });
   setCell(r, y0, { name: "X" });
-  sfx("mowerRev");
   if (REDUCED_MOTION) await hold(150);
   await fx.at("go");
+  sfx("lavaPour");
   requestAnimationFrame(() => glow.classList.add("on"));
   // each cell lights as it is mown
-  fx.at("hold").then(() => fx.finish());   // the cut grass wilts away as soon as the mower has gone (nothing is left on the board)
-  for (let y = 0; y < ROWS; y++) fx.at("row" + y).then(() => { flashCells([[r, y]], full ? "#FFD23C" : "#8FE04A"); sfxGap("mowerCut", 55, 1 + y * .04); });
+  // the lava reaches each cell in turn, top to bottom, and the cell lights as it is covered
+  for (let y = 0; y < ROWS; y++) fx.at("row" + y).then(() => { flashCells([[r, y]], full ? "#FFE08A" : "#FF7A1A"); sfxGap("lavaSizzle", 55, 1 + y * .04); });
   await fx.at("row" + Math.min(2, ROWS - 1));
   // the multiplier it cut, on a sign in the middle of the column
-  const sign = fxEl("harvestsign" + (full ? " fulltank" : ""), { x: col.x + col.w / 2, y: col.y + col.h / 2, w: 0, h: 0 },
+  const sign = fxEl("lavasign" + (full ? " fulltank" : ""), { x: col.x + col.w / 2, y: col.y + col.h / 2, w: 0, h: 0 },
     `<b><em>${full ? "MAX" : `x${ev.mult}`}</em></b>`);   // just the multiplier (owner, 2026-11-22: "remove the words and just have multipliers")
   sign.style.width = sign.style.height = "";
   sign.style.setProperty("--c", g.c);
@@ -7137,7 +7212,7 @@ async function pumpShow(ev) {
   if (full) {
     Cam.quake(1);
     if (window.SceneFX) SceneFX.surge();
-    sparkBurst($("fxLayer"), { x: (col.x + col.w / 2) / $("board").offsetWidth, y: .5, n: 34, reach: 1.6, colors: ["#FFF6D0", "#8FE04A", "#FFD23C", "#ffffff"] });
+    sparkBurst($("fxLayer"), { x: (col.x + col.w / 2) / $("board").offsetWidth, y: .5, n: 34, reach: 1.6, colors: ["#FFF6D0", "#FF7A1A", "#FFD23C", "#ffffff"] });
     tick(`<b>LAVA MAX</b> — the whole column is MAX`);
   } else tick(`<b>LAVA x${ev.mult}</b> on reel ${r + 1}`);
   await hold(full ? 900 : 560);
@@ -7442,11 +7517,11 @@ const plateUrl = u => SMALL_PLATES ? u.replace(/\.webp$/, "_m.webp") : u;
 // like the normal one"): its L and S fail on their own clocks through SceneFX's fault episodes, their off states
 // cut by tools/falcos/zombie_sign.py (assets/scene/zsign_off_<l>.webp, rects in scene.json's zombie_layers).
 const Scene = (() => {
-  const PLATES = { zombie: { url: plateUrl("assets/scene/plate_zombie.webp"), wash: "rgba(90, 255, 70, .55)" },
+  const PLATES = { zombie: { url: plateUrl("assets/scene/plate_zombie.webp"), wash: "rgba(255, 150, 60, .5)" },
                    midnight: { url: plateUrl("assets/scene/plate_midnight.webp"), wash: "rgba(140, 110, 255, .6)" },
-                   nitro: { url: plateUrl("assets/scene/plate_nitro.webp"), wash: "rgba(70, 120, 255, .6)" },
+                   nitro: { url: plateUrl("assets/scene/plate_nitro.webp"), wash: "rgba(255, 96, 30, .55)" },
                    // PEARL DIVE's own sunny garden (2026-11-24 big update: "a new background in the same art style as the cow abduction")
-                   fillup: { url: plateUrl("assets/scene/plate_fillup.webp"), wash: "rgba(255, 214, 120, .55)" } };
+                   fillup: { url: plateUrl("assets/scene/plate_fillup.webp"), wash: "rgba(80, 200, 255, .5)" } };
   let alt = null, now = "normal", zcfg = null;
   const zTimers = new Set();
   const zLater = (ms, fn) => { const id = setTimeout(() => { zTimers.delete(id); fn(); }, ms); zTimers.add(id); };
@@ -7535,7 +7610,7 @@ const Scene = (() => {
   }
   async function to(name) {
     if (name === now) return;
-    if (window.GnomeFX && GnomeFX.mood) GnomeFX.mood(name);   // the gnome: moonlit in the MIDNIGHT ERUPTION night (gnomefx.js)
+    Ambience.scene(name);   // each scene's own quiet bed: lava, water or the bonfire
     // back to the normal farm: straight back, no colour wipe (owner, 2026-11-22: "after the bonus the screen like canves
     // blue in can you remove that and just have it go back to the normal screen")
     if (!PLATES[name]) {
@@ -7692,7 +7767,7 @@ const handlers = {
       // A shovel that sat in the last one's 3x3 survived it (owner, 2026-11-23: it must never look as if the first
       // broke it): a clear beat after the refill, a lime flash on its own cell as it winds up, then its own dig.
       const spared = state.zpNext;   // (its own sound - a light crackle - in place of the first one's flick)
-      if (spared) { await hold(360); sfx("zapLight"); flashCells([rc(ev)], "#7CFF3A"); await hold(120); }
+      if (spared) { await hold(360); sfx("zapLight"); flashCells([rc(ev)], "#FFD23C"); await hold(120); }
       state.zpNext = false;
       // (owner, 2026-12-02: "for the shovel make it throw dirt on the cells it covers") the shovel flips up, stabs the
       // ground and whirls, flinging a clod of soil onto every cell of its 3x3; a heap lands on each (the cell jolts),
@@ -7713,15 +7788,23 @@ const handlers = {
         return !!(s && s.name && s.name !== "X") && !(r2 === zr && y2 === zy) && !buried.has(r2 + "," + y2);
       };
       const dirt = new Set([...mine].filter(k => { const [dx, dy] = k.split(":").map(Number); return !stays(zr + dx, zy + dy); }));
-      let clearing = false;
-      const fx = symFx("shovel", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => dirt.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
-      setCell(zr, zy, { name: "X" });   // (the clip's own shovel, in the same pose, takes its place)
-      fx.at("stab").then(() => { sfx("shovelDig"); Cam.punch(me, .4); });
-      for (const k of dirt) {
+      const buriedAt = new Map((ev.burned || []).filter(p => !isMe(p) && !isZP(p)).map(p => [rc(p).join(","), p]));
+      let clearing = false, lastBurn = 0;
+      // (owner, 2026-12-20: "the cannon turns and stops on each symbol around it, one at a time, and shoots a golden coconut
+      // at each one. No more gold balls") symfx "cannon_fire": it swings to each of the cells round it in turn and fires; the
+      // golden coconut bursts on the cell, what it hit breaks there and then, and a cracked golden shell lies on every cell
+      // it cleared until the multipliers are on. Pieces tagged d: (the shells) only on cells whose symbol goes; n: on all.
+      const fx = symFx("cannon_fire", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => (t[0] === "d" ? dirt : mine).has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
+      setCell(zr, zy, { name: "X" });   // (the clip's own cannon, in the same pose, takes its place)
+      fx.at("stab").then(() => { Cam.punch(me, .4); });
+      for (const k of mine) {
+        if (k === "0:0") continue;
         const [dx, dy] = k.split(":").map(Number), r2 = zr + dx, y2 = zy + dy;
+        fx.at("fire:" + k).then(() => sfxGap("cannonShot", 40, .94 + ((dx + dy + 2) % 4) * .04));
         fx.at("land:" + k).then(() => {
-          sfxGap("dirtThud", 45, .92 + ((dx + dy + 2) % 4) * .05); flashCells([[r2, y2]], "#C98B4E");
-          if (buried.has(r2 + "," + y2)) setTimeout(() => setCell(r2, y2, { name: "X" }), 130 * tempo());   // (the heap has sprung up over it by then)
+          sfxGap("coconutHit", 40, .92 + ((dx + dy + 2) % 4) * .05); flashCells([[r2, y2]], "#FFD23C");
+          const bp = buriedAt.get(r2 + "," + y2);
+          if (bp) lastBurn = performance.now() + burnCells([bp]);   // what the coconut hit breaks on the spot
         });
       }
       if (REDUCED_MOTION) await hold(380);
@@ -7740,11 +7823,11 @@ const handlers = {
         c.classList.remove("zpresist"); restyle(c); c.classList.add("zpresist");
         setTimeout(() => c.classList.remove("zpresist"), 700);
       }
-      if (tough.length) { flashCells(tough.map(rc), "#7CFF3A"); state.zpNext = true; }
+      if (tough.length) { flashCells(tough.map(rc), "#FFD23C"); state.zpNext = true; }
       await applyCells(ev.cells, 18);
-      await fx.done;   // the dirt is gone, and what it buried with it
-      const ms = burnCells((ev.burned || []).filter(p => !isMe(p) && !isZP(p)));   // (anything a heap somehow missed)
-      await hold(Math.max(220, ms * .8));
+      await fx.done;   // the shells are gone
+      const ms = burnCells((ev.burned || []).filter(p => !isMe(p) && !isZP(p)));   // (anything a coconut somehow missed)
+      await hold(Math.max(220, ms * .8, lastBurn - performance.now()));
     } else if (ev.kind === "scratch" || ev.kind === "gold") {
       // The Hungry Goat (owner, 2026-11-21: "replace the rop symbol with another symbol and dont make it have the lottery
       // ticket effect make it do something related to the symbol"): the goat leaves its cell and hops from one symbol it
@@ -7753,12 +7836,12 @@ const handlers = {
       const gold = ev.kind === "gold";
       const [mr, my] = rc(ev);
       rigPlay(me, "hit");
-      sfx(gold ? "goldScratch" : "scratch");
+      sfx("crabSnap", gold ? 1.12 : 1);
       const name = gold ? "EVERY SYMBOL" : ev.target ? (SYM[ev.target] || { label: ev.target }).label : "NOTHING LEFT";
       tick(`<b>${gold ? "GOLDEN CRAB" : "HERMIT CRAB"}</b> — eats ${name}`);
       const hits = (ev.cells || []).map(rc);
       if (gold) boardFlash("fs");
-      flashCells(hits, gold ? "#FFC93A" : "#7CFF3A");
+      flashCells(hits, gold ? "#FFC93A" : "#FFB25A");
       await hold(260);
       await applyCells(ev.cells, gold ? 14 : 40);
       // the route: always the nearest uneaten symbol next
@@ -7780,17 +7863,17 @@ const handlers = {
         // is gone again by the end. The Golden Crab does the whole board, faster.
         const img = (SYM[gold ? "GT" : "ST"] || {}).img;
         const step = Math.max(120, Math.min(340, 1900 / route.length));
-        const dive = symFx("mole_dive", mr, my, { sym: img, rate: () => 1.3 / tempo() });
+        const dive = symFx("crab_dive", mr, my, { sym: img, rate: () => 1.3 / tempo() });
         setCell(mr, my, { name: "X" });
-        sfx("moleDig");
+        sfx("crabDig");
         await dive.at("under");
         let from = [mr, my];
         for (const [i, [r2, y2]] of route.entries()) {
           const a = cellBox(from[0], from[1]), b = cellBox(r2, y2), last = i === route.length - 1;
-          symFx("mole_burrow", from[0], from[1], { to: [b.x - a.x, b.y - a.y], rate: () => 300 / (step * .5) / tempo() });
+          symFx("crab_burrow", from[0], from[1], { to: [b.x - a.x, b.y - a.y], rate: () => 300 / (step * .5) / tempo() });
           await hold(step * .5);
-          const pop = symFx(last ? "mole_exit" : "mole_pop", r2, y2, { sym: img, flip: b.x < a.x, rate: () => (last ? Math.max(1.3, 300 / step) : 300 / (step * .5)) / tempo() });
-          sfxGap("molePop", 70, gold ? 1.12 : 1);
+          const pop = symFx(last ? "crab_exit" : "crab_pop", r2, y2, { sym: img, flip: b.x < a.x, rate: () => (last ? Math.max(1.3, 300 / step) : 300 / (step * .5)) / tempo() });
+          sfxGap("crabSnap", 70, gold ? 1.12 : 1);
           await pop.at("chomp");
           // (owner, 2026-12-02: "remove the chomp on the cell when the mole goes to it" - no CHOMP! lettering)
           ms = Math.max(ms, burnCells([{ reel: r2, row: y2 + 1 }]));
@@ -7923,9 +8006,9 @@ const handlers = {
         setTimeout(() => {
           landFoley(l.sym);
           if (window.SpecialFX) SpecialFX.landEl(l.cell);
-          if (l.sym && l.sym.name === "BS") { sfxGap("tokenLand", 140, scatterRate()); symFx("clover_sprout", l.reel, l.row); }
-          if (l.sym && l.sym.name === "DS") { sfxGap("midnightLand", 140, scatterRate()); symFx("house_glow", l.reel, l.row); }
-          if (l.sym && l.sym.name === "ZP") sfxGap("shovelLand", 140);
+          if (l.sym && l.sym.name === "BS") { sfxGap("tokenLand", 140, scatterRate()); symFx("pearl_petals", l.reel, l.row); }
+          if (l.sym && l.sym.name === "DS") { sfxGap("midnightLand", 140, scatterRate()); symFx("pearl_glow", l.reel, l.row); }
+          if (l.sym && l.sym.name === "ZP") sfxGap("landBrick", 140);
         }, at2);
       }
     }
@@ -7988,7 +8071,7 @@ const handlers = {
       const cells = ev.positions.map(at);
       for (const c of cells) { c.classList.add("pulse"); rigPlay(c, "hit"); }
       if (window.SpecialFX) SpecialFX.trigger(cells);   // they swell and blaze, a big burst (specialfx.js)
-      for (const p of ev.positions) { const [r2, y2] = rc(p), b2 = cellBox(r2, y2); symFx("clover_sprout", r2, y2, { size: b2.w * 1.35, rate: () => .8 / tempo() }); }
+      for (const p of ev.positions) { const [r2, y2] = rc(p), b2 = cellBox(r2, y2); symFx("pearl_petals", r2, y2, { size: b2.w * 1.35, rate: () => .8 / tempo() }); }
       Cam.trigger(cells);
       if (window.SceneFX) SceneFX.surge(); charReact("bonus");
       sfx("bonusTrigger"); duckFor(2400);
@@ -8087,7 +8170,7 @@ const handlers = {
         dropIn(cell, 500 * tempo() * time);
         setTimeout(() => { cell.classList.remove("tdrop"); for (const v of ["--fall", "--droptime", "--blur", "--bnc"]) cell.style.removeProperty(v); }, 520 * tempo() * time + 60);
       }
-      const snd = c.name === "FD" ? "dropLand" : c.name === "ZP" ? "shovelLand" : null;
+      const snd = c.name === "FD" ? "dropLand" : c.name === "ZP" ? "landBrick" : null;
       const art = c.name === "FD" ? fdArt(c.value || 0) : c.name;
       setTimeout(() => { if (snd) sfxGap(snd, 70); else landFoley({ name: c.name }); bumpBadge(r, y); fillSplash(r, y, art); }, 160 * tempo());
     };
@@ -8171,22 +8254,21 @@ const handlers = {
     const glow = fxEl("colglow", { x: col.x - 4, y: col.y - 4, w: col.w + 8, h: col.h + 8 });
     glow.style.setProperty("--c", g.c);
     const b0 = cellBox(r, y0), bt = cellBox(r, 0);
-    const fx = symFx("mower", r, 0, { sym: (SYM.GP || {}).img, symSize: 1.15, to: [0, b0.y - bt.y], only: t => t !== "max", rate: () => 1.12 / tempo() });
-    fillSet(r, y0, null);   // (the clip's own mower, in the same place, takes over: its cell is empty from here)
-    sfx("mowerRev");
-    fx.at("hold").then(() => fx.finish());   // the cut grass goes as soon as it has run off
+    const fx = symFx("lava_pour", r, 0, { sym: (SYM.GP || {}).img, symSize: 1.15, to: [0, b0.y - bt.y], only: t => t !== "max", rate: () => 1.12 / tempo() });
+    fillSet(r, y0, null);   // (the clip's own Lava Flow, in the same place, takes over: its cell is empty from here)
     tick(`<b>LAVA x${ev.mult}</b> — reel ${r + 1}`);
     if (REDUCED_MOTION) await hold(150);
     await fx.at("go");
+    sfx("lavaPour");
     requestAnimationFrame(() => glow.classList.add("on"));
     sfx(g.sfx);
-    const sign = fxEl("harvestsign", { x: col.x + col.w / 2, y: col.y - 6, w: 0, h: 0 }, `<b><em>x${ev.mult}</em></b>`);   // (above the column: the coins stay in view)
+    const sign = fxEl("lavasign", { x: col.x + col.w / 2, y: col.y - 6, w: 0, h: 0 }, `<b><em>x${ev.mult}</em></b>`);   // (above the column: the coins stay in view)
     sign.style.width = sign.style.height = ""; sign.style.setProperty("--c", g.c);
     const byRow = {};
     for (const d of ev.boosted || []) { const [x, y] = rc(d); (byRow[y] || (byRow[y] = [])).push([x, y, d]); }
     const rows = [];
     for (let y = 0; y < ROWS; y++) rows.push(fx.at("row" + y).then(() => {
-      flashCells([[r, y]], "#8FE04A"); sfxGap("mowerCut", 55, 1 + y * .04);
+      flashCells([[r, y]], "#FF7A1A"); sfxGap("lavaSizzle", 55, 1 + y * .04);
       for (const [x, yy, d] of byRow[y] || []) {
         fillSet(x, yy, { name: d.name, value: d.to }, true);
         fillSplash(x, yy, d.name === "FD" ? fdArt(d.to) : d.name);
@@ -8226,13 +8308,13 @@ const handlers = {
     if (gold) {   // the whole board at once: a gold sweep of light over it, the board flashes
       if (!REDUCED_MOTION) { const sw = fxEl("goldsweep", cellsBox([[0, 0], [REELS - 1, ROWS - 1]])); setTimeout(() => sw.remove(), 1000 * tempo()); }
       boardFlash("fs");
-      sfx("goldScratch");
+      sfx("crabSnap", 1.12);
       tick(`<b>GOLDEN CRAB</b> sweeps up every pearl on the board — ${list.length} pearl${list.length === 1 ? "" : "s"}` +
         (shared.length ? ` (${shared.length} shared)` : ""));
     } else {
-      sfx("scratch");
+      sfx("crabSnap");
       tick(`<b>HERMIT CRAB</b> gobbles up ${list.length} pearl${list.length === 1 ? "" : "s"}` +
-        (shared.length ? ` — ${shared.length === 1 ? "a coin" : shared.length + " coins"} shared` : ""));
+        (shared.length ? ` — ${shared.length === 1 ? "a pearl" : shared.length + " pearls"} shared` : ""));
     }
     if (shared.length) flashCells(shared.map(rc), "#FFFFFF");
     await hold(gold ? 520 : again ? 160 : 300);
@@ -8274,14 +8356,15 @@ const handlers = {
     const stays = (r, y) => !!(state.fill && state.fill[r] && state.fill[r][y]) && !(r === zr && y === zy) && !buried.has(r + "," + y);
     const mine = new Set(area.filter(([r, y]) => !stays(r, y)).map(([r, y]) => (r - zr) + ":" + (y - zy)));
     let clearing = false;
-    const fx = symFx("shovel", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
+    const fx = symFx("cannon_fire", zr, zy, { sym: (SYM.ZP || {}).img, symSize: 1.14, only: t => mine.has(t.slice(2)), rate: () => (clearing ? 2 : 1.2) / tempo() });
     setCell(zr, zy, { name: "X" });
-    fx.at("stab").then(() => sfx("shovelDig"));
     for (const k of mine) {
+      if (k === "0:0") continue;
       const [dx, dy] = k.split(":").map(Number), r2 = zr + dx, y2 = zy + dy;
+      fx.at("fire:" + k).then(() => sfxGap("cannonShot", 40, .94 + ((dx + dy + 2) % 4) * .04));
       fx.at("land:" + k).then(() => {
-        sfxGap("dirtThud", 45, .92 + ((dx + dy + 2) % 4) * .05); flashCells([[r2, y2]], "#C98B4E");
-        if (buried.has(r2 + "," + y2)) setTimeout(() => { if (state.fill) fillSet(r2, y2, null); }, 130 * tempo());   // the coin is gone under its heap
+        sfxGap("coconutHit", 40, .92 + ((dx + dy + 2) % 4) * .05); flashCells([[r2, y2]], "#FFD23C");
+        if (buried.has(r2 + "," + y2)) setTimeout(() => { if (state.fill) fillSet(r2, y2, null); }, 60 * tempo());   // the pearl is gone as the coconut bursts on it
       });
     }
     if (REDUCED_MOTION) await hold(380);
@@ -9541,7 +9624,7 @@ function assetUrls() {
 // What the loading screen and the first board do not show waits until the game is up (perf, 2026-11-10: the
 // load bar carried ~16 MB of pictures, a third of them the buy menu, the win screens and the bonus scenes);
 // it comes down right after, long before any of it can be asked for, and is held the same way.
-const LATER_PIC = /assets\/(menu\/|fillup\/|scene\/plate_|scene\/clouds_|(big|mega|xtreme|total)_win|tier_bg|total_bg|bonus_panel|info_panel|banner_box|num_n\/|symfx\/twmush)/;
+const LATER_PIC = /assets\/(menu\/|fillup\/|scene\/plate_|scene\/clouds_|(big|mega|xtreme|total)_win|tier_bg|total_bg|bonus_panel|info_panel|banner_box|num_n\/)/;
 function preloadLater() {
   for (const u of assetUrls().filter(u => LATER_PIC.test(u))) {
     const img = new Image();
@@ -9847,129 +9930,6 @@ runIntro();
 // the scene's life on the plate: the canopy neon, the blinks, the smoke and the window's glints
 if (window.SceneFX) SceneFX.start($("bgwall"));
 if (window.GnomeFX && !NO_GNOME) Promise.resolve(GnomeFX.start($("gnome"))).then(() => fitGnome());
-// (owner, 2026-12-02: "add shooting stars in the sky") Over the two night skies - the garden at night and the Moonlight
-// Garden - a shooting star streaks across every few seconds: Blender's "shooting_star" clip (symfx.js), set down on a
-// fixed round of places, angles and waits, each falling away from the moon (nothing random: the sky plays the same
-// way every time). A phone, or the low quality tier, gets them less often.
-const STAR_SHOTS = [   // where it starts on the night plate (fractions of the picture: the open sky left and right of the moon), the angle it falls at (degrees; over 90 = leftwards), seconds to the next
-  [.27, .07, 35, 6.5], [.80, .10, 155, 9], [.40, .10, 150, 5.5], [.64, .09, 30, 11], [.44, .27, 12, 7], [.74, .20, 160, 8.5], [.30, .18, 25, 6],
-];
-(function skyStars() {
-  return;   // Squawk Rock: the garden's shooting stars are off (their sky mask was the garden's)
-  const wall = $("bgwall");
-  if (REDUCED_MOTION || !window.SymFX || !wall) return;
-  const host = document.createElement("div");
-  host.id = "skyfx"; host.setAttribute("aria-hidden", "true");
-  wall.appendChild(host);
-  let i = 0;
-  const next = () => {
-    const [mx, my, ang, wait] = STAR_SHOTS[i++ % STAR_SHOTS.length];
-    if ((Scene.now === "normal" || Scene.now === "midnight") && !document.hidden && SymFX.ready()) {
-      // where that point of the plate is on screen: the plate covers the wall, placed by --wall-x / --wall-y
-      const W = host.clientWidth, H = host.clientHeight, k = Math.max(W / 2560, H / 1440), iw = 2560 * k, ih = 1440 * k;
-      const pos = getComputedStyle(wall).backgroundPosition.split(" ").map(v => /%/.test(v) ? parseFloat(v) / 100 : .5);
-      const L = Math.max(90, iw * .11);
-      SymFX.play("shooting_star", { host, x: (W - iw) * (pos[0] ?? .5) + mx * iw, y: (H - ih) * (pos[1] ?? .5) + my * ih, ux: L, uy: L, size: L, rot: ang, to: [iw * .12, 0] });
-    }
-    setTimeout(next, wait * 1000 * (FX_LITE ? 1.6 : 1));
-  };
-  setTimeout(next, 3000);
-})();   // re-fit once his pictures set his shape
-// ---------- Squawk Rock: the gold is alive (owner, 2026-12-03) ----------
-// "make the gold look better animated on all of them" / (the cards) "make the gold look more animated". Every move here is
-// Blender's (blender/symfx_build.py -> symfx.json: "gold_glint", "gold_shine", "gold_flip"); this only chooses where and
-// when. Over the scene behind the board: a twinkle on some gold every moment or two, now and then a flare or a coin
-// jumping off a heap. Over the loading cards and the buy-bonus cards: twinkles on their gold.
-// (A treasure chest that opened and shut stood by the house for half an hour; the owner dropped it the same night.)
-const GOLD_SPOTS = {   // where gold lies on each plate: the middle of each patch and its half-width, half-height (fractions of the picture)
-  normal:   [[.16, .645, .04, .022], [.25, .865, .075, .05]],   // the gold in the soil of the two mole holes (owner: "only do the two holes")
-  midnight: [[.16, .645, .04, .022], [.25, .865, .075, .05]],
-  // (owner, 2026-12-03: "remove the chest from everything and make the gnome return on the ground and not floating": no gold
-  // where the gnome stands; "the gold bars on the left need to look better" / "give it a better place": one small stack on
-  // the left where no button, board or window edge cuts it - the sunset's on a tree stump - listed FIRST, and the little
-  // piles a phone shows under its board. gold/fix/regold.py set them down and measured these.)
-  fillup:   [[.147, .74, .056, .056], [.433, .704, .041, .043], [.569, .701, .041, .05]],
-  zombie:   [[.15, .731, .05, .06], [.44, .705, .037, .045], [.573, .706, .037, .045]],
-  nitro:    [[.131, .804, .036, .045]],
-};
-const CARD_GOLD = {    // the gold on the cards' pictures (fractions of each picture)
-  "load/bonus": [[.136, .755, .09, .033], [.814, .881, .12, .06]], "load/features": [[.613, .81, .035, .037]], "load/max": [[.319, .908, .1, .04], [.676, .613, .12, .05]],
-  "menu/chance": [[.808, .846, .11, .1]], "menu/fillup": [[.204, .726, .12, .05]], "menu/premium": [[.752, .645, .11, .044]], "menu/midnight": [[.80, .70, .11, .06]], "menu/nitro": [[.634, .755, .095, .09]],
-};
-(function goldLife() {
-  return;   // Squawk Rock: the garden's gold twinkles and jumping coins are off (their positions were the garden's)
-  const wall = $("bgwall");
-  if (REDUCED_MOTION || !window.SymFX || !wall) return;
-  const host = document.createElement("div");
-  host.id = "goldfx"; host.setAttribute("aria-hidden", "true");
-  wall.appendChild(host);
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  // where the plate is on the wall: fitted like its CSS background (cover, centred - see #bgwall)
-  // (owner, 2026-12-03: "the game feels a bit laggy") measured once and kept: this ran five times a second, and every
-  // reading of the wall's size and style made the browser lay the whole page out there and then, mid-spin included.
-  // It is measured again only when the window changes or the scene does.
-  const sceneNow = () => (typeof Scene !== "undefined" && Scene.now) || "normal";
-  let geo = null, geoScene = "";
-  const fit = () => {
-    const sc = sceneNow();
-    if (geo && geoScene === sc) return geo;
-    const W = host.clientWidth, H = host.clientHeight, cs = getComputedStyle(wall);
-    const k = cs.backgroundSize.split(",").pop().trim() === "contain" ? Math.min(W / 2560, H / 1440) : Math.max(W / 2560, H / 1440), iw = 2560 * k, ih = 1440 * k;
-    const pos = cs.backgroundPosition.split(",").pop().trim().split(/\s+/).map(v => /%/.test(v) ? parseFloat(v) / 100 : .5);
-    geoScene = sc;
-    return geo = { iw, ih, x0: (W - iw) * (pos[0] ?? .5), y0: (H - ih) * (pos[1] ?? .5) };
-  };
-  addEventListener("resize", () => { geo = null; });
-  if (window.ResizeObserver) new ResizeObserver(() => { geo = null; }).observe(host);
-  const spotPoint = (f, s) => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()); return [f.x0 + (s[0] + Math.cos(a) * r * s[2] * .85) * f.iw, f.y0 + (s[1] + Math.sin(a) * r * s[3] * .7) * f.ih]; };
-  // a random point on the gold of a card's picture, in px inside its card - or nothing when that part is cropped away
-  const cardPoint = img => {
-    const m = /assets\/((?:load|menu)\/\w+)\.webp/.exec(img.getAttribute("src") || ""), spots = m && CARD_GOLD[m[1]], card = img.closest(".lcard, .bc");
-    const bw = img.offsetWidth, bh = img.offsetHeight;
-    if (!spots || !card || !img.naturalWidth || !bw || !bh) return null;
-    const k = Math.max(bw / img.naturalWidth, bh / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
-    const op = getComputedStyle(img).objectPosition.split(/\s+/).map(v => /%/.test(v) ? parseFloat(v) / 100 : .5);
-    const s = spots[Math.floor(Math.random() * spots.length)], a = Math.random() * 6.283, r = Math.sqrt(Math.random());
-    const px = (bw - iw) * (op[0] ?? .5) + (s[0] + Math.cos(a) * r * s[2] * .8) * iw, py = (bh - ih) * (op[1] ?? .5) + (s[1] + Math.sin(a) * r * s[3] * .7) * ih;
-    if (px < 6 || py < 6 || px > bw - 6 || py > bh - 6) return null;
-    return { host: card, x: img.offsetLeft + px, y: img.offsetTop + py, size: Math.max(44, bw * .34) };
-  };
-  const slow = FX_LITE ? 1.8 : 1;
-  let tGlint = 1500, tShine = 5000, tFlip = 7000, tCard = 1200, last = performance.now();
-  setInterval(() => {
-    const now = performance.now(), dt = Math.min(1500, now - last);
-    last = now;
-    if (document.hidden || !SymFX.ready()) return;
-    // the cards: the loading screen's three, and the buy-bonus cards while that panel is open
-    const up = screensUp(), shop = !$("bonusWrap").hidden;
-    if ((up || shop) && (tCard -= dt) <= 0) {   // (the cards are only looked for while a screen that has cards is up)
-      tCard = rnd(380, 820) * slow;
-      const pics = [...document.querySelectorAll(up ? ".features .lpic" : "#bonusWrap .bcart")].filter(i => i.offsetWidth > 0 && i.getClientRects().length);
-      const c = pics.length && cardPoint(pics[Math.floor(Math.random() * pics.length)]);
-      if (c) SymFX.play("gold_glint", { host: c.host, x: c.x, y: c.y, ux: c.size, uy: c.size, size: c.size, flip: Math.random() < .5 });
-    }
-    if (up || shop) return;    // the opening screens and the buy panel cover the garden
-    const busy = state.playing ? 1.8 : 1;   // a round in play has the board to watch: the gold keeps twinkling, less often
-    const f = fit(), spots = GOLD_SPOTS[sceneNow()] || [];
-    if (!spots.length) return;
-    const pick = () => spots[Math.random() < .62 ? 0 : Math.floor(Math.random() * spots.length)];   // the first spot is the one beside the board (owner, 2026-12-03, of its gold: "not animated enough")
-    if ((tGlint -= dt) <= 0) {
-      tGlint = rnd(200, 520) * slow * busy;
-      const [x, y] = spotPoint(f, pick()), size = f.iw * rnd(.042, .07);
-      SymFX.play("gold_glint", { host, x, y, ux: size, uy: size, size, flip: Math.random() < .5 });
-    }
-    if ((tShine -= dt) <= 0) {
-      tShine = rnd(2200, 4600) * slow * busy;
-      const [x, y] = spotPoint(f, pick()), size = f.iw * .04;
-      SymFX.play("gold_shine", { host, x, y, ux: size, uy: size, size });
-    }
-    if ((tFlip -= dt) <= 0) {
-      tFlip = rnd(3600, 7200) * slow * busy;
-      const s = pick(), hop = f.iw * .02;
-      SymFX.play("gold_flip", { host, x: f.x0 + s[0] * f.iw, y: f.y0 + (s[1] - s[3] * .3) * f.ih, ux: hop, uy: hop, size: f.iw * .05, flip: Math.random() < .5 });
-    }
-  }, 180);
-})();
 // the bonus's counter plate wanders gently, more gently, on a path of its own (its jumps are on scale)
 hoverWin(document.querySelector("#fsCard .fsplate"), { x: .35, y: .45, r: .4, s: 0, unit: "vh", pace: 2.6 }, 0,
   v => ({ transform: `translate(${v.x.toFixed(3)}vh, ${v.y.toFixed(3)}vh) rotate(${v.r.toFixed(3)}deg)` }));
@@ -10149,7 +10109,7 @@ function twFlakes() {
     const a = -Math.PI / 2 + R(-1.3, 1.3) * (Math.random() < .28 ? 2.3 : 1), reach = R(10, 36) * (Math.random() < .3 ? .55 : 1);
     const bx = Math.cos(a) * reach * R(.9, 1.4), by = Math.sin(a) * reach * R(.6, 1) - R(2, 9);
     const ex = bx * R(1.1, 1.5) + R(-6, 6), ey = by + R(24, 48);
-    h += `<span class="n" style="--img:url(assets/symfx/gnug${1 + i % 2}.webp);--s:${R(2.6, 5.6).toFixed(2)}vmin;--t:${R(2.4, 4).toFixed(2)}s;--d:${R(0, 3).toFixed(2)}s;` +
+    h += `<span class="n" style="--img:url(assets/symfx/${i % 2 ? "gbits" : "gcoco"}.webp);--s:${R(2.6, 5.6).toFixed(2)}vmin;--t:${R(2.4, 4).toFixed(2)}s;--d:${R(0, 3).toFixed(2)}s;` +
       `--tt:${R(.55, 1.2).toFixed(2)}s;--ts:${R(1.4, 3.2).toFixed(2)}s;--rs:${Math.random() < .5 ? "" : "-"}360deg;` +
       `--bx:${bx.toFixed(1)}vmin;--by:${by.toFixed(1)}vmin;--ex:${ex.toFixed(1)}vmin;--ey:${ey.toFixed(1)}vmin"></span>`;
   }

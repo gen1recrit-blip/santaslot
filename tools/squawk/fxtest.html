@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#1B0F14;font:12px sans-serif;color:#fff}
+#grid{position:absolute;left:40px;top:40px;width:1218px;height:870px}
+.c{position:absolute;width:160px;height:160px;border-radius:18px;background:#2a1820;box-shadow:inset 0 0 0 1px #4a2a33}
+.c img{width:100%;height:100%}
+#fx{position:absolute;left:0;top:0;width:100%;height:100%}
+</style></head><body><div id="grid"><div id="fx"></div></div>
+<script src="symfx.js"></script><script>
+const q=new URLSearchParams(location.search),P=174,S=160,g=document.getElementById('grid');
+const syms=['L1','L2','H2','L3','H3','L4','H4','L5','H1'];
+for(let r=0;r<7;r++)for(let y=0;y<5;y++){const d=document.createElement('div');d.className='c';d.style.left=r*P+'px';d.style.top=y*P+'px';d.innerHTML='<img src="assets/flat/'+syms[(r*3+y*5)%9]+'.webp">';g.insertBefore(d,document.getElementById('fx'));}
+window.__f=0;
+SymFX.load().then(()=>{
+  const clip=q.get('clip'),r=+q.get('r')||3,y=+q.get('y')||2,sym=q.get('sym');
+  window.go=()=>{const fx=SymFX.play(clip,{host:document.getElementById('fx'),x:r*P+S/2,y:y*P+S/2,ux:P,uy:P,size:S,sym:'assets/flat/'+sym+'.webp',symSize:+q.get('ss')||1.14,to:[0,(+q.get('from')||0)*P],only:t=>q.get('only')?t!==q.get('only'):true,rate:()=>window.__rate||0});window.__fx=fx;};
+  go();document.title='ready';
+});
+</script></body></html>
