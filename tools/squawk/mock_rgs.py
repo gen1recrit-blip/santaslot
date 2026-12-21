@@ -139,6 +139,7 @@ class H(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if u.path == "/_force":
             mode = q.get("mode", ["base"])[0]
+            FORCE[mode] = []          # one wish at a time: an unplayed wish never shifts the next one
             FORCE.setdefault(mode, []).append(int(q["id"][0]) if "id" in q else q.get("want", [""])[0])
             return self.send_json({"ok": True, "queue": FORCE})
         if u.path == "/_log": return self.send_json(LOG[-50:])

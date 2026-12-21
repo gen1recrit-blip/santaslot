@@ -10464,11 +10464,11 @@ introDone.then(() => setTimeout(releaseGonePics, 1500));   // its plates are gon
 // The three bonuses' screens: the lettering, the name and the lines on how it plays (FALCOS_DESIGN.md).
 const BONUS_KINDS = {
   fillup: { name: "PEARL DIVE", logo: "assets/menu/logo_fillup.webp", x: false, noSpins: true,
-    how: [`<b>Coins</b> stick where they land - copper, silver and gold, landing worth up to <b>x500</b> each - and turn silver, then gold, as they grow.`,
+    how: [`<b>Golden Pearls</b> stick where they land, each worth up to <b>x500</b>, and they grow as the bonus goes on.`,
           `You start with <b>3</b> pearls on the board and <b>3</b> spins - the gauge shows how many are left. Every spin uses one; anything new landing sets it back to 3, and a <b>White Pearl</b> adds <b>5</b> more. The bonus ends when no spins are left or the board is full.`,
-          `Hermit Crabs stay once they land and gobble up the pearls next to them <b>every spin</b>. A Golden Crab sweeps up <b>every pearl on the board</b> on the spin it lands, then stays. A pearl next to two moles counts for both; Lava Flows multiply pearls and moles. At the end you win every pearl left and every mole's total.`] },
+          `Hermit Crabs stay once they land and gobble up the pearls next to them <b>every spin</b>. A Golden Crab sweeps up <b>every pearl on the board</b> on the spin it lands, then stays. A pearl next to two crabs counts for both; Lava Flows multiply pearls and crabs. At the end you win every pearl left and every crab's total.`] },
   premium: { name: "BEACH LUAU", logo: "assets/menu/logo_premium_zombie.webp", x: false, z: true,
-    how: [`The whole garden is celebrating. Every cell has its own multiplier, doubling each time a win or a feature hits it, up to <b>x2048</b>.`,
+    how: [`The whole island is celebrating. Every cell has its own multiplier, doubling each time a win or a feature hits it, up to <b>x2048</b>.`,
           `In here the cells keep their multipliers for the whole bonus: a cell that reached <b>x8</b> keeps it into the next spin and keeps growing. <b>3</b> or more White Pearls at the end of a spin add <b>5</b> free spins.`] },
   midnight: { name: "MIDNIGHT ERUPTION", logo: "assets/menu/logo_midnight.webp", x: true,
     how: [`Sticky cell multipliers for the whole bonus, every cell starting at <b>x4</b> and doubling up to <b>x2048</b>.`,
@@ -10490,7 +10490,7 @@ function bonusIntro(spins, extreme, kind = extreme ? "midnight" : "premium", und
       `<div class="inner"><div class="bstack">` +
         `<img class="blogo" src="${K.logo}" alt="${T(K.name)}" draggable="false">` +
         `<div class="byou">${T("You won")}</div>` +
-        (K.noSpins ? `<div class="bfs">${T("3 spins to collect the coins")}</div>` :
+        (K.noSpins ? `<div class="bfs">${T("3 spins to collect the pearls")}</div>` :
         `<div class="bnum" aria-label="${spins}"><i class="brays" aria-hidden="true"></i><div class="bfig">${numeralRow(REDUCED_MOTION ? String(spins) : "0")}</div></div>` +
         `<div class="bfs">${T("Free spins")}</div>`) +
         `<div class="bhow">${bonusIntroHow(kind)}</div>` +

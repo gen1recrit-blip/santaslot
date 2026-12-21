@@ -39,12 +39,13 @@ with sync_playwright() as p:
                 except Exception: pass
             pg.wait_for_timeout(500)
         errs.append(f"TIMEOUT waiting for idle after {tag}"); return None
-    def spin(mode, want, tag, skip=False, maxs=90, mid=None):
-        force(mode, want)
+    def spin(mode, want, tag, skip=False, maxs=200, mid=None):
+        if not idle(): wait_idle(120, True, tag + " (before)")
+        n0 = len(played()); force(mode, want)
         if mobile: pg.click("#spinBtn", force=True)
         else: pg.keyboard.press("Space")
         if mid: pg.wait_for_timeout(mid); shot(tag + "_mid")
-        t = wait_idle(maxs, skip, tag); shot(tag); log.append((tag, t, played()[-1] if played() else None))
+        t = wait_idle(maxs, skip, tag); shot(tag); pl = played(); log.append((tag, t, pl[-1] if len(pl) > n0 else "NOT PLAYED"))
     # the special symbols, in full (nothing skipped)
     spin("base", "zippo", "10_cannon", mid=2500)
     spin("base", "pump/regular", "11_lava", mid=2500)
