@@ -1,0 +1,1 @@
+(() => { const G = SS.game; G.busy = true; SS.big.prepare().then(() => { SS.shown = G.x.big(window.X_, window.X_ / 100, window.L_).then(() => { G.busy = false; SS.bigdone = true; }); }); return 'go'; })()

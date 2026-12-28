@@ -50,6 +50,8 @@ export class CutFilm extends Mesh<Geometry, Shader> {
   run(dt: number) { const r = this.reel; if (!r || this.step) return; const want = this.pos + dt, lim = r.out ? r.end : r.reach + 1 / 24; this.pos = Math.min(want, Math.max(this.pos, lim)); if (r.dead) this.dead = true; this.pull(); }
   /** the same film once more */
   private async again() { const r = this.reel!; this.live = false; this.pos = 0; await r.seek(0); if (r === this.reel && this.tex) { this.tex.resource = r.now; this.tex.update(); this.shown = 0; this.live = true; } }
+  /** straight to second t */
+  async jump(t: number) { const r = this.reel; if (!r) { player().currentTime = t; return; } if (this.step) return; await r.seek(t); if (r === this.reel && this.tex) { this.pos = t; this.tex.resource = r.now; this.tex.update(); this.shown = t; } }
   /** something outside stopped it (a phone call, the page was put to sleep): on again */
   private poked = 0; poke() { if (this.reel) return; const v = player(), t = performance.now(); if (this.step || !this.url || !v.paused || v.ended || document.hidden || t - this.poked < 300) return; this.poked = t; v.play().catch(() => { this.dead = true; }); }
   get over() { return !this.step && (this.reel ? this.reel.out && this.pos >= this.reel.end - 1e-3 : player().ended); }
