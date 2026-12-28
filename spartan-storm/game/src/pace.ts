@@ -18,9 +18,9 @@ export class Pace {
       const dt = this.even(gap) / 1000; const a = performance.now(); beat(Math.min(.12, dt)); render(); this.js += (performance.now() - a - this.js) * .05; if (this.counting) { this.shown = this.draws; this.draws = 0; } this.watch(gap, now);
     }; this.start_ = this.since = performance.now(); requestAnimationFrame(t => { this.last = t; requestAnimationFrame(go); });
   }
-  private near: number[] = []; private debt = 0;
+  private near: number[] = []; private debt = 0; private after = 0;
   /** the real time that went by, but one late picture is made up for over the next few instead of in one jump */
-  private even(gap: number) { const N = this.near; N.push(gap); if (N.length > 9) N.shift(); const m = N.slice().sort((a, b) => a - b)[N.length >> 1]; this.debt += gap - m; const pay = Math.max(-.3 * m, Math.min(.3 * m, this.debt)); this.debt -= pay; let d = m + pay; if (this.debt > 150) { d += this.debt - 150; this.debt = 150; } return d; }
+  private even(gap: number) { const N = this.near; N.push(gap); if (N.length > 9) N.shift(); const m = N.slice().sort((a, b) => a - b)[N.length >> 1]; if (gap > m + 45) { /* the phone itself stood still (a message, the app around the page, its own housekeeping): the show goes on exactly where it was, it neither jumps nor hurries */ this.debt = 0; this.after = 3; return m; } if (this.after > 0) { this.after--; return m; } this.debt += gap - m; const pay = Math.max(-.3 * m, Math.min(.3 * m, this.debt)); this.debt -= pay; let d = m + pay; if (this.debt > 150) { d += this.debt - 150; this.debt = 150; } return d; }
   /** a page to read is open in front of it: the arena behind it is drawn half as often, and nothing is learnt from that */ easy = false; private pause = 0;
   /** the browser has something bigger to paint now: the game leaves it alone for a moment */ yield_(ms: number) { this.pause = performance.now() + ms; }
   private held = 0; private shown = 0; private gaps: number[] = [];
