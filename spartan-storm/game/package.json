@@ -1,0 +1,23 @@
+{
+  "name": "spartan-storm",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "one": "vite build --config vite.one.config.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "howler": "2.2.4",
+    "pixi.js": "8.23.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

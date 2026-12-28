@@ -1,0 +1,1 @@
+import http from 'http'; const [, , out, size = '1280x720', query = '', what = '', fresh = ''] = process.argv; const u = 'http://127.0.0.1:5197/?' + new URLSearchParams({ out, size, query, what, fresh }); http.get(u, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => console.log(s)); }).on('error', e => console.log('no browser yet', e.message));

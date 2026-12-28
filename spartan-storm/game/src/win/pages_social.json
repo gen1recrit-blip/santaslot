@@ -1,0 +1,239 @@
+{
+ "read_me": [
+  "SPARTAN STORM info pages, words for social mode (stake.us). Same pages in the same order as pages.json.",
+  "Only words are in here. All numbers come from pages.json, so they can never differ.",
+  "Not allowed in this mode: bet, buy, pay, price of / cost, cash, money, stake, wager, gamble, credit, deposit, and the dollar sign.",
+  "Check:  cd /home/claude/gladiator/blender; python3 infopages.py check       Draw:  python3 infopages.py social"
+ ],
+ "pages": [
+  {
+   "id": "symbols",
+   "title": "SYMBOLS",
+   "line": "Land *{min} or more* of the same symbol anywhere on the board. *X* means times your play.",
+   "names": {
+    "helmet": "HELMET",
+    "shield": "SHIELD",
+    "sword": "SWORD",
+    "trident": "TRIDENT",
+    "cup": "CUP",
+    "jug": "JUG",
+    "horn": "HORN",
+    "torch": "TORCH",
+    "shackles": "HANDCUFFS"
+   }
+  },
+  {
+   "id": "wins",
+   "title": "HOW YOU WIN",
+   "cards": [
+    {
+     "head": "{min} OR MORE",
+     "text": "*{min} or more* of the same symbol win, anywhere on the board. They do not have to touch. More of them win more."
+    },
+    {
+     "head": "TUMBLE",
+     "text": "Symbols that win drop out. The rest fall and new ones come in from the top. It goes on *until nothing wins*, so one spin can win many times."
+    },
+    {
+     "head": "WILDS",
+     "text": "A wild counts as any of the 9 symbols, up to *{help}~wilds* a win. Numbers on wilds multiply the win, and they *multiply each other*."
+    }
+   ]
+  },
+  {
+   "id": "challenger",
+   "title": "THE CHALLENGER",
+   "cards": [
+    {
+     "head": "HE LANDS",
+     "text": "He comes with *{health}~health*. On his own he wins you nothing."
+    },
+    {
+     "head": "HIT HIM",
+     "text": "Each win *right next to him* takes 1~health. Corners do not count."
+    },
+    {
+     "head": "BEAT HIM",
+     "text": "No health left? He turns to gold."
+    },
+    {
+     "head": "NOW A WILD",
+     "text": "He stays as a wild with a number. It multiplies *the next win* of the spin."
+    }
+   ],
+   "strip": {
+    "head": "HIS NUMBER",
+    "text": "It can be any of these. He comes more often in the bonuses."
+   }
+  },
+  {
+   "id": "fight",
+   "title": "THE FIGHT",
+   "gates": [
+    {
+     "head": "{gates_0} GATES",
+     "text": "A FIGHT AND *{spins_0} SPINS*"
+    },
+    {
+     "head": "{gates_1} GATES",
+     "text": "A FIGHT AND *{spins_1} SPINS*"
+    },
+    {
+     "head": "{gates_2} OR MORE",
+     "text": "A FIGHT AND *{spins_2} SPINS*"
+    }
+   ],
+   "buy": "GET A RANDOM FIGHT FOR *{price_random}* YOUR PLAY",
+   "blocks": [
+    {
+     "head": "THE WINNER PICKS YOUR BONUS",
+     "text": "Gates stay on the board while the rest drops. With *{gates} or more* at the end, the two knights fight."
+    },
+    {
+     "head": "GATES IN A BONUS",
+     "text": "*{bonus_gates} or more* in one spin add *{bonus_gate_spins}~spins*, every time."
+    },
+    {
+     "head": "BOOST",
+     "text": "Switch it on: each spin plays for *{price_boost}* your play, and a fight comes *{boost_times}~times* as often. It stays on until you switch it off. Wins do not get bigger."
+    }
+   ]
+  },
+  {
+   "id": "bonuses",
+   "title": "BONUSES",
+   "cards": [
+    {
+     "id": "night",
+     "who": "BLACK KNIGHT WINS",
+     "name": "NIGHT TOURNAMENT",
+     "sub": "COMES MOST OFTEN",
+     "text": "Beat *{night_beat}~challengers* to win a round. Each round adds *{night_more_spins}~spins* and makes all wins bigger: X2, X3, up to~X{night_top}.",
+     "buy": "GET IT: *{night_spins} SPINS* FOR *{price_night}*"
+    },
+    {
+     "id": "flood",
+     "who": "GOLD KNIGHT WINS",
+     "name": "FLOODED ARENA",
+     "sub": "COMES LESS OFTEN",
+     "text": "Beaten challengers become wilds that stay to the end. They *float to a new spot* before every spin.",
+     "buy": "GET IT: *{flood_spins} SPINS* FOR *{price_flood}*",
+     "most_wilds": "Up to {flood_wilds}~wilds."
+    },
+    {
+     "id": "free",
+     "who": "BOTH KNIGHTS FALL",
+     "name": "FIGHT FOR FREEDOM",
+     "sub": "THE RAREST ONE",
+     "text": "Beaten challengers become wilds that *lock~in~place* and stay to the end.",
+     "buy": "GET IT: *{free_spins} SPINS* FOR *{price_free}*",
+     "most_wilds": "Up to {free_wilds}~wilds."
+    }
+   ]
+  },
+  {
+   "id": "buttons",
+   "title": "BUTTONS",
+   "bar": {
+    "balance": "BALANCE",
+    "win": "WIN",
+    "bet": "PLAY",
+    "balance_value": "1,000.00",
+    "win_value": "0.00",
+    "bet_value": "1.00",
+    "shield": [
+     "GET",
+     "BONUS"
+    ]
+   },
+   "items": [
+    {
+     "id": "buy",
+     "name": "GET BONUS",
+     "text": "Start a bonus now. You see the amount first."
+    },
+    {
+     "id": "menu",
+     "name": "MENU",
+     "text": "Opens these pages."
+    },
+    {
+     "id": "sound",
+     "name": "SOUND",
+     "text": "Music and sounds: louder, softer or off."
+    },
+    {
+     "id": "balance",
+     "name": "BALANCE",
+     "text": "What you have to play with."
+    },
+    {
+     "id": "win",
+     "name": "WIN",
+     "text": "What you have won so far."
+    },
+    {
+     "id": "bet",
+     "name": "PLAY",
+     "text": "+ and − make your play bigger or smaller."
+    },
+    {
+     "id": "spin",
+     "name": "SPIN",
+     "text": "Plays one spin. Press again to land it at once."
+    },
+    {
+     "id": "fast",
+     "name": "FAST",
+     "text": "Quicker spins. Your chances stay the same."
+    },
+    {
+     "id": "auto",
+     "name": "AUTO",
+     "text": "Spins many times for you. Press again to stop."
+    },
+    {
+     "id": "boost",
+     "name": "BOOST",
+     "text": "Each spin plays for *{price_boost}* your play. A fight comes *{boost_times}~times* as often."
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "RULES",
+   "corner": "WAYS/TO PLAY",
+   "rows": {
+    "price": "PLAY FOR",
+    "rtp": "RTP",
+    "max_win": "MAX WIN"
+   },
+   "modes": {
+    "base": "NORMAL SPIN",
+    "boost": "BOOST",
+    "random": "RANDOM FIGHT",
+    "night": "NIGHT TOURNAMENT",
+    "flood": "FLOODED ARENA",
+    "free": "FIGHT FOR FREEDOM"
+   },
+   "facts": {
+    "head": "GOOD TO KNOW",
+    "list": [
+     "All numbers with an X are times your play.",
+     "Wild, gate and challenger win nothing alone.",
+     "Outside a bonus every spin starts fresh.",
+     "At the max win the spin or bonus ends.",
+     "Random fight: the knights pick your bonus.",
+     "A bonus you get starts with {night_spins} spins.",
+     "A bonus uses the play that started it.",
+     "RTP: what comes back over many, many spins."
+    ]
+   },
+   "fine": {
+    "head": "FINE PRINT",
+    "owner": "© 2026 Smukiez. All rights reserved.",
+    "text": "Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM~and~©~2026~Engine."
+   }
+  }
+ ]
+}

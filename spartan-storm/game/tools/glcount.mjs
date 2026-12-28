@@ -1,0 +1,20 @@
+// counts what the game asks of the graphics card in every picture: node tools/glcount.mjs [folder] [WxH] [dpr]
+import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
+const root = path.resolve(process.argv[2] || 'pub'), [w, h] = (process.argv[3] || '1200x800').split('x').map(Number), dpr = +(process.argv[4] || 1), T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', mp3: 'audio/mpeg', json: 'application/json' };
+const s = http.createServer((q, a) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(a); }).listen(0);
+const port = s.address().port, b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, timeout: 120000, protocolTimeout: 600000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
+const p = await b.newPage(); p.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 300))); await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr });
+await p.evaluateOnNewDocument(() => {
+  const P = WebGL2RenderingContext.prototype, C = window.__C = {}, add = (k, v = 1) => { C[k] = (C[k] || 0) + v; };
+  for (const k of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'texImage2D', 'texSubImage2D', 'generateMipmap', 'bufferData', 'bufferSubData', 'readPixels', 'bindFramebuffer', 'useProgram', 'bindTexture', 'clear', 'linkProgram', 'uniformBlockBinding', 'texStorage2D', 'finish', 'flush', 'getError', 'getParameter', 'createTexture', 'createBuffer', 'uniform4fv', 'uniform1i', 'uniformMatrix3fv', 'enable', 'blendFunc', 'blendFuncSeparate']) {
+    const o = P[k]; P[k] = function (...a) { add(k); if (k === 'bufferData' || k === 'bufferSubData') { const v = a[k === 'bufferData' ? 1 : 2]; add(k + '_bytes', typeof v === 'number' ? v : (v?.byteLength || 0)); } if (k === 'texImage2D' || k === 'texSubImage2D') { const src = a[a.length - 1]; (window.__UP = window.__UP || []).push([k, src?.width || a[3], src?.height || a[4]]); } return o.apply(this, a); };
+  }
+});
+await p.goto(`http://127.0.0.1:${port}/?step=1&skip=1&seed=5`, { waitUntil: 'load', timeout: 300000 }); await p.waitForFunction('window.SS&&window.SS.all', { timeout: 300000, polling: 300 });
+const run = (name, n, before) => p.evaluate(async ([n, before]) => {
+  if (before) eval(before); const A = SS, r = A.app.renderer, o = A.app.canvas.toDataURL; const L = []; const beat = async () => { for (const k in __C) __C[k] = 0; __UP = []; const t0 = performance.now(); A.app.canvas.toDataURL = () => ''; await A.tick(1 / 60, 1); A.app.canvas.toDataURL = o; L.push({ ...__C, ms: performance.now() - t0, up: __UP.slice(0, 6) }); }; for (let i = 0; i < n; i++) await beat();
+  const K = new Set(L.flatMap(l => Object.keys(l))), out = {}; for (const k of K) { if (k === 'up') continue; const v = L.map(l => l[k] || 0).sort((a, b) => a - b); if (v[v.length - 1]) out[k] = [Math.round(v[v.length >> 1] * 100) / 100, Math.round(v[v.length - 1] * 100) / 100]; } out.uploads = L.map((l, i) => [i, l.up]).filter(q => q[1].length).slice(0, 12); return out;
+}, [n, before]).then(o => { console.log('== ' + name + '  (middle, most)'); for (const k in o) if (k !== 'uploads') console.log('  ' + k.padEnd(22) + o[k].join('   ')); if (o.uploads?.length) console.log('  uploads ' + JSON.stringify(o.uploads).slice(0, 900)); });
+console.log(await p.evaluate(() => JSON.stringify({ gpuMB: Math.round(SS.gpuMB()), tier: SS.tier, res: SS.app.renderer.resolution, cv: [SS.app.canvas.width, SS.app.canvas.height] })));
+await run('standing still', 60); await run('first spin', 150, 'SS.game.press()'); await run('second spin', 150, 'SS.game.press()'); await run('challenger', 420, "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyC'}))"); await run('big win', 420, "window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyB'}))");
+await b.close(); s.close();

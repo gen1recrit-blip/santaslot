@@ -1,0 +1,9 @@
+// the pictures of the full screen buy question: raw/{hd,sd}/cf* -> public/a (webp) and into src/manifest.json, everything else in it stays.   node tools/cf.mjs [raw folder]
+import sharp from 'sharp'; import fs from 'fs'; import path from 'path';
+const raw = process.argv[2] ?? 'raw', M = JSON.parse(fs.readFileSync('src/manifest.json')), Q = { hd: 89, sd: 88 }, BG = { hd: 86, sd: 88 }; sharp.concurrency(1);
+for (const d of ['hd', 'sd']) {
+  for (const f of Object.keys(M.files)) if (f.startsWith(d + '/cf') || f.startsWith(d + '/flow_cf')) delete M.files[f]; for (const n of Object.keys(M.json[d])) if (/^cf(_|$)/.test(n)) delete M.json[d][n];
+  for (const f of fs.readdirSync(path.join(raw, d)).filter(f => /^(flow_)?cf[_.]/.test(f)).sort()) { const p = path.join(raw, d, f); if (f.endsWith('.json')) { M.json[d][f.slice(0, -5)] = JSON.parse(fs.readFileSync(p)); continue; } if (!f.endsWith('.png')) continue; const o = 'public/a/' + d + '/' + f.replace('.png', '.webp'); await sharp(p).webp(f.startsWith('flow') ? { lossless: true, effort: 5 } : { quality: f.startsWith('cf_bg') || f.startsWith('cf_sky') ? BG[d] : Q[d], alphaQuality: 90, smartSubsample: !f.startsWith('cf_bg'), effort: 6 }).toFile(o); M.files[d + '/' + f.replace('.png', '.webp')] = fs.statSync(o).size; }
+  const K = Object.entries(M.files).filter(([f]) => f.startsWith(d + '/cf') || f.startsWith(d + '/flow_cf')); console.log(d, K.map(([f, s]) => f.slice(3, -5) + ' ' + (s / 1024).toFixed(0)).join('  ')); const sh = k => K.filter(([f]) => f.includes('/cf_' + k + '_') || f.includes('cf_bg_' + k) || /\/cf_\d/.test(f) || (k === 'd' ? /fireg/ : /cf_fire(_|\.)/).test(f) || (k === 'f' && /cf_sky/.test(f))).reduce((a, [, s]) => a + s, 0); console.log(d, 'KB a buy:', ['n', 'f', 'd', 'r'].map(k => k + ' ' + (sh(k) / 1024).toFixed(0)).join('  '));
+}
+fs.writeFileSync('src/manifest.json', JSON.stringify(M));

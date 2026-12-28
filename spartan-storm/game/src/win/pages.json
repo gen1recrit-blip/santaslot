@@ -1,0 +1,322 @@
+{
+ "read_me": [
+  "SPARTAN STORM info pages. Every word and number on the pages is in this file.",
+  "After any change, one line does it all (numbers from the math, check, every page):  cd /home/claude/gladiator/blender; python3 infopages.py update ../math/configs/B.json",
+  "Only look for mistakes (words that do not fit, numbers that differ from the math, words social mode forbids):  python3 infopages.py check",
+  "{name} is filled in from 'numbers' below. *stars* turn words gold, ~ is a space that keeps two words on one line. 'moving' = ideas for the game build, never drawn.",
+  "flood_wilds and free_wilds: the most wilds that can stay in that bonus. A stand-in from the math, not decided. null = no limit, and the sentence goes away by itself.",
+  "price and boost_times are not final either. An empty rtp is shown as 96.xx%.",
+  "When the math is done set numbers_final to true: the red NOT FINAL sign goes away. The check refuses that while an RTP is empty."
+ ],
+ "look": 2,
+ "numbers_final": false,
+ "not_final_sign": "NUMBERS NOT FINAL",
+ "numbers": {
+  "taken_from": "math/configs/A.json",
+  "bands": [8, 10, 12, 15],
+  "pay": {
+   "helmet": [4, 8, 20, 60],
+   "shield": [2.5, 5, 15, 40],
+   "sword": [2, 4, 10, 25],
+   "trident": [1.2, 2.5, 7, 20],
+   "cup": [0.9, 1.8, 5, 12],
+   "jug": [0.8, 1.6, 4.5, 10],
+   "horn": [0.7, 1.5, 4, 9],
+   "torch": [0.6, 1.3, 3.5, 8],
+   "shackles": [0.5, 1.1, 3, 7]
+  },
+  "health": 2,
+  "wilds_that_count": 2,
+  "multipliers": [2, 3, 4, 5, 8, 10, 15, 20, 25],
+  "example_wilds": [2, 5],
+  "gates": 4,
+  "gates_more_spins": [0, 2, 5],
+  "bonus_gates": 3,
+  "bonus_gate_spins": 5,
+  "boost_times": 5,
+  "night_spins": 10,
+  "night_beat": 3,
+  "night_more_spins": 3,
+  "night_top": 10,
+  "flood_spins": 10,
+  "flood_wilds": 6,
+  "free_spins": 10,
+  "free_wilds": 8,
+  "max_win": 50000,
+  "price": {
+   "base": 1,
+   "boost": 3,
+   "random": 90,
+   "night": 60,
+   "flood": 120,
+   "free": 240
+  },
+  "rtp": {
+   "base": null,
+   "boost": null,
+   "random": null,
+   "night": null,
+   "flood": null,
+   "free": null
+  }
+ },
+ "pages": [
+  {
+   "id": "symbols",
+   "title": "SYMBOLS",
+   "line": "Land *{min} or more* of the same symbol anywhere on the board. *X* means times your bet.",
+   "names": {
+    "helmet": "HELMET",
+    "shield": "SHIELD",
+    "sword": "SWORD",
+    "trident": "TRIDENT",
+    "cup": "CUP",
+    "jug": "JUG",
+    "horn": "HORN",
+    "torch": "TORCH",
+    "shackles": "HANDCUFFS"
+   },
+   "moving": [
+    "The nine symbols take turns doing their own winning move, one at a time, left to right (ft/mv/<symbol>, the picked moves). The others stand still.",
+    "The torch's fire burns all the time.",
+    "The arena behind the dark keeps moving: clouds, crowd, fires."
+   ]
+  },
+  {
+   "id": "wins",
+   "title": "HOW YOU WIN",
+   "cards": [
+    {
+     "head": "{min} OR MORE",
+     "text": "*{min} or more* of the same symbol win, anywhere on the board. They do not have to touch. More of them pay more."
+    },
+    {
+     "head": "TUMBLE",
+     "text": "Symbols that win drop out. The rest fall and new ones come in from the top. It goes on *until nothing wins*, so one spin can win many times."
+    },
+    {
+     "head": "WILDS",
+     "text": "A wild counts as any of the 9 symbols, up to *{help}~wilds* a win. Numbers on wilds multiply the win, and they *multiply each other*."
+    }
+   ],
+   "moving": [
+    "One little story in three pictures, in a loop: the eight cups light up and the win pops up in the middle, they tip over and drop out, the rest falls and new ones land with the small squash (drops.py, vanish.py way 3).",
+    "Third picture: X2 and X5 fly together and become X10."
+   ]
+  },
+  {
+   "id": "challenger",
+   "title": "THE CHALLENGER",
+   "cards": [
+    {
+     "head": "HE LANDS",
+     "text": "He comes with *{health}~health*. He pays nothing himself."
+    },
+    {
+     "head": "HIT HIM",
+     "text": "Each win *right next to him* takes 1~health. Corners do not count."
+    },
+    {
+     "head": "BEAT HIM",
+     "text": "No health left? He turns to gold."
+    },
+    {
+     "head": "NOW A WILD",
+     "text": "He stays as a wild with a number. It multiplies *the next win* of the spin."
+    }
+   ],
+   "strip": {
+    "head": "HIS NUMBER",
+    "text": "It can be any of these. He comes more often in the bonuses."
+   },
+   "moving": [
+    "The four pictures play one after the other in a loop: he drops in and the ground shakes a little, two hits empty his health bar with the flat star, he turns gold from the chin up, the laurel closes round him (ft/mv/challenger/wild_00 to 51).",
+    "His eyes burn all the time while he is dark."
+   ]
+  },
+  {
+   "id": "fight",
+   "title": "THE FIGHT",
+   "gates": [
+    {
+     "head": "{gates_0} GATES",
+     "text": "A FIGHT AND *{spins_0} SPINS*"
+    },
+    {
+     "head": "{gates_1} GATES",
+     "text": "A FIGHT AND *{spins_1} SPINS*"
+    },
+    {
+     "head": "{gates_2} OR MORE",
+     "text": "A FIGHT AND *{spins_2} SPINS*"
+    }
+   ],
+   "buy": "BUY A RANDOM FIGHT FOR *{price_random}* YOUR BET",
+   "blocks": [
+    {
+     "head": "THE WINNER PICKS YOUR BONUS",
+     "text": "Gates stay on the board while the rest drops. With *{gates} or more* at the end, the two knights fight."
+    },
+    {
+     "head": "GATES IN A BONUS",
+     "text": "*{bonus_gates} or more* in one spin add *{bonus_gate_spins}~spins*, every time."
+    },
+    {
+     "head": "BOOST",
+     "text": "Switch it on: each spin costs *{price_boost}* your bet, and a fight comes *{boost_times}~times* as often. It stays on until you switch it off. Wins do not get bigger."
+    }
+   ],
+   "moving": [
+    "The gates open one after the other, first four, then five, then six (ft/mv/gate/opens_00 to 36).",
+    "The two knights clash swords with the flat star, again and again (win/clash), the crowd behind them moves.",
+    "When boost is on, the BOOST heading here is lit like the button on the bar."
+   ]
+  },
+  {
+   "id": "bonuses",
+   "title": "BONUSES",
+   "cards": [
+    {
+     "id": "night",
+     "who": "BLACK KNIGHT WINS",
+     "name": "NIGHT TOURNAMENT",
+     "sub": "COMES MOST OFTEN",
+     "text": "Beat *{night_beat}~challengers* to win a round. Each round adds *{night_more_spins}~spins* and makes all wins bigger: X2, X3, up to~X{night_top}.",
+     "buy": "BUY IT: *{night_spins} SPINS* FOR *{price_night}*"
+    },
+    {
+     "id": "flood",
+     "who": "GOLD KNIGHT WINS",
+     "name": "FLOODED ARENA",
+     "sub": "COMES LESS OFTEN",
+     "text": "Beaten challengers become wilds that stay to the end. They *float to a new spot* before every spin.",
+     "buy": "BUY IT: *{flood_spins} SPINS* FOR *{price_flood}*",
+     "most_wilds": "Up to {flood_wilds}~wilds."
+    },
+    {
+     "id": "free",
+     "who": "BOTH KNIGHTS FALL",
+     "name": "FIGHT FOR FREEDOM",
+     "sub": "THE RAREST ONE",
+     "text": "Beaten challengers become wilds that *lock~in~place* and stay to the end.",
+     "buy": "BUY IT: *{free_spins} SPINS* FOR *{price_free}*",
+     "most_wilds": "Up to {free_wilds}~wilds."
+    }
+   ],
+   "moving": [
+    "The three pictures are alive: torches and his burning eyes at night, waves and rain in the flood, the two green ghosts breathing in the last one."
+   ]
+  },
+  {
+   "id": "buttons",
+   "title": "BUTTONS",
+   "bar": {
+    "balance": "BALANCE",
+    "win": "WIN",
+    "bet": "BET",
+    "balance_value": "1,000.00",
+    "win_value": "0.00",
+    "bet_value": "1.00",
+    "shield": [
+     "BUY",
+     "BONUS"
+    ]
+   },
+   "items": [
+    {
+     "id": "buy",
+     "name": "BUY BONUS",
+     "text": "Start a bonus now. You see the price first."
+    },
+    {
+     "id": "menu",
+     "name": "MENU",
+     "text": "Opens these pages."
+    },
+    {
+     "id": "sound",
+     "name": "SOUND",
+     "text": "Music and sounds: louder, softer or off."
+    },
+    {
+     "id": "balance",
+     "name": "BALANCE",
+     "text": "What you have to play with."
+    },
+    {
+     "id": "win",
+     "name": "WIN",
+     "text": "What you have won so far."
+    },
+    {
+     "id": "bet",
+     "name": "BET",
+     "text": "+ and − make your bet bigger or smaller."
+    },
+    {
+     "id": "spin",
+     "name": "SPIN",
+     "text": "Plays one spin. Press again to land it at once."
+    },
+    {
+     "id": "fast",
+     "name": "FAST",
+     "text": "Quicker spins. Your chances stay the same."
+    },
+    {
+     "id": "auto",
+     "name": "AUTO",
+     "text": "Spins many times for you. Press again to stop."
+    },
+    {
+     "id": "boost",
+     "name": "BOOST",
+     "text": "Each spin costs *{price_boost}* your bet. A fight comes *{boost_times}~times* as often."
+    }
+   ],
+   "moving": [
+    "Each button on the bar presses itself in turn (the same small dip as in the game) while its line in the list turns brighter.",
+    "With boost on, BET shows what a spin really costs, here too."
+   ]
+  },
+  {
+   "id": "rules",
+   "title": "RULES",
+   "corner": "WAYS/TO PLAY",
+   "rows": {
+    "price": "PRICE",
+    "rtp": "RTP",
+    "max_win": "MAX WIN"
+   },
+   "modes": {
+    "base": "NORMAL SPIN",
+    "boost": "BOOST",
+    "random": "RANDOM FIGHT",
+    "night": "NIGHT TOURNAMENT",
+    "flood": "FLOODED ARENA",
+    "free": "FIGHT FOR FREEDOM"
+   },
+   "facts": {
+    "head": "GOOD TO KNOW",
+    "list": [
+     "Prices and wins are times your bet.",
+     "Wild, gate and challenger pay nothing alone.",
+     "Outside a bonus every spin starts fresh.",
+     "At the max win the spin or bonus ends.",
+     "Random fight: the knights pick your bonus.",
+     "A bought bonus starts with {night_spins} spins.",
+     "A bonus plays at the bet that started it.",
+     "RTP: what comes back over many, many spins."
+    ]
+   },
+   "fine": {
+    "head": "FINE PRINT",
+    "owner": "© 2026 Smukiez. All rights reserved.",
+    "text": "Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM~and~©~2026~Engine."
+   },
+   "moving": [
+    "Nothing here moves but the arena behind the dark: this page is for reading."
+   ]
+  }
+ ]
+}

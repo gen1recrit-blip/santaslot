@@ -1,0 +1,1 @@
+(() => { const m = SS.scene.w.torch[1], b = m.getBounds(); return JSON.stringify([m.visible, m.alpha, m.worldAlpha, m.f, [b.x, b.y, b.width, b.height], Array.from(m.u.uRA), Array.from(m.u.uK), Array.from(m.u.uBA), m.shader.resources.uA?.label, m.shader.resources.uA?.pixelWidth, m.parent === SS.scene.w.body]); })()

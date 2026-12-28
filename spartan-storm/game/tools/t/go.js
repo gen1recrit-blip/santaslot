@@ -1,0 +1,1 @@
+(async () => { const n = window.GO || 'night'; try { await SS.scene.prepare(n); SS.scene.go(n); return 'went ' + SS.scene.world + ' MB ' + SS.gpuMB().toFixed(0); } catch (e) { return String(e && e.stack || e).slice(0, 700); } })()
