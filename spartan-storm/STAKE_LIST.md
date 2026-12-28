@@ -11,7 +11,7 @@ Tools: game/tools/stake_list.mjs (stand-in server that writes down every request
 | 5 | [Compliance] Game title is unique and does not use restricted terms | pass | no game of that name found in a web search on 28 Dec; no brand or restricted word in it |
 | 6 | [Compliance] Game assets and imagery do not contain offensive or inappropriate content | pass | cartoon fight, no blood, nothing offensive |
 | 7 | [Compliance] Game is sufficiently distinct from existing titles and series | pass | own drawings, own rules (6x5, knights who fight for the bonus) |
-| 8 | [Thumbnail] Game thumbnail meets Stake artwork guidelines | open: your tile pick | only a picture, no words, made here in Blender. New options were sent; the picked one goes up before the review |
+| 8 | [Thumbnail] Game thumbnail meets Stake artwork guidelines | ready, not set on engine.io yet | only a picture, no words, made here in Blender: FIRE AND STORM, picked 28 Dec |
 | 9 | [Bet levels] Game dynamically uses all betting parameters from the authenticate response | pass | levels, default and balance come from the server; plus reaches the highest, minus the lowest |
 | 10 | [Bet levels] Active rounds restore the bet amount from the authenticate response | pass | an open bonus went on with its own bet, no second play |
 | 11 | [Currency] Game supports and displays currencies correctly | pass | 24 currencies looked at |
