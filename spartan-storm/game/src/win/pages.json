@@ -231,7 +231,7 @@
     {
      "id": "menu",
      "name": "MENU",
-     "text": "Opens these pages."
+     "text": "Everything about the game."
     },
     {
      "id": "sound",
@@ -260,7 +260,7 @@
     },
     {
      "id": "fast",
-     "name": "FAST",
+     "name": "TURBO",
      "text": "Quicker spins. Your chances stay the same."
     },
     {
@@ -271,7 +271,7 @@
     {
      "id": "boost",
      "name": "BOOST",
-     "text": "Each spin costs *{price_boost}* your bet. A fight comes *{boost_times}~times* as often."
+     "text": "Costs *{price_boost}* your bet. Fights come *{boost_times}~times* as often."
     }
    ],
    "moving": [

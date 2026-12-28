@@ -37,8 +37,8 @@ export class Game {
   }
   setTurbo(on: boolean) { this.turbo = set.turbo = on; keepSet(); this.pace(); this.paint(); }
   setBoost(on: boolean) { if (this.busy || this.auto || this.shut || on === this.boost) return; const from = this.cost; this.boost = on; const to = this.cost; void this.clock.run(.25, q => { this.shownBet = q >= .25 ? -1 : from + (to - from) * sm(q / .25); this.paint(); }); }
-  setBet(i: number) { if (this.busy || this.shut) return; this.bi = clamp(i, 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); }
-  private rep = 0; hold(a: Act, down: boolean) { clearTimeout(this.rep); if (!down || (a !== 'plus' && a !== 'minus')) return; const go = (n: number) => { if (this.busy) return; this.bi = clamp(this.bi + (a === 'plus' ? 1 : -1), 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); this.rep = window.setTimeout(() => go(n + 1), n ? 90 : 420); }; go(0); }
+  setBet(i: number) { if (this.busy || this.auto || this.shut) return; this.bi = clamp(i, 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); }
+  private rep = 0; hold(a: Act, down: boolean) { clearTimeout(this.rep); if (!down || (a !== 'plus' && a !== 'minus')) return; const go = (n: number) => { if (this.busy || this.auto || this.shut) return; this.bi = clamp(this.bi + (a === 'plus' ? 1 : -1), 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); this.rep = window.setTimeout(() => go(n + 1), n ? 90 : 420); }; go(0); }
   press() { if (this.shut) return; if (this.auto) { this.stopAuto(); return; } if (this.busy) { if (this.noSkip) return; this.hurry = true; this.pace(); return; } void this.round(this.play); }
   /** a tap while a fight is on: faster, and autoplay goes on */ quick() { if (this.noSkip) return; this.hurry = true; this.pace(); }
   stopAuto() { this.auto = 0; this.paint(); }

@@ -45,9 +45,12 @@ export class Steps {
     }); this.shards.visible = false;
   }
   private breakUp(num: string) { this.broken = true; const st = this.stone!, r = renderer(); st.words('WARRIOR WIN', num, num); if (!r) return; const b = st.body, k = this.rt!.width / SW, was = [b.x, b.y, b.rotation, b.scale.x, b.scale.y]; b.position.set(0, 0); b.rotation = 0; b.scale.set(1); r.render({ container: b, target: this.rt!, transform: new Matrix(k, 0, 0, k, this.rt!.width / 2, this.rt!.height / 2), clear: true, clearColor: [0, 0, 0, 0] } as any); b.position.set(was[0], was[1]); b.rotation = was[2]; b.scale.set(was[3], was[4]); }
+  place(pl: Place) {
+    this.pl = pl; const b = pl.big, z = pl.kind === 'port' ? pl.W * .97 / 1149 : pl.kind === 'land' ? pl.u * .36 : pl.film.s; if (pl.kind === 'wide') this.box.position.set(pl.film.x, pl.film.y); else this.box.position.set(b.cx - 960 * z, (b.words + b.count) / 2 + (pl.kind === 'port' ? 6 * pl.u : 0) - 487 * z); this.box.scale.set(z);
+  }
   begin(pl: Place, look?: { black?: Look; gold?: Look }) {
     this.pl = pl; this.broken = false; this.shown = true; this.shards.visible = false; this.back.visible = true; this.men.visible = false; for (const l of [this.leaves, this.bits, this.helm, this.sparks]) l.clear(); if (this.stone) this.stone.visible = false; if (this.bronze) this.bronze.visible = false;
-    const b = pl.big, z = pl.kind === 'port' ? pl.W * .97 / 1149 : pl.kind === 'land' ? pl.u * .36 : pl.film.s; if (pl.kind === 'wide') this.box.position.set(pl.film.x, pl.film.y); else this.box.position.set(b.cx - 960 * z, (b.words + b.count) / 2 + (pl.kind === 'port' ? 6 * pl.u : 0) - 487 * z); this.box.scale.set(z);
+    this.place(pl);
     for (const [n, l, sd] of [['b', look?.black, 1], ['g', look?.gold, -1]] as const) { const m = this.m[n], k = this.c[n]?.k ?? 1; if (!m) continue; if (l?.ghost) m.light(2, [1, 1, 1], [0, 0, 0, 0], 2.6 * k, 0, .94); else if (l) m.light(1, l.tint, l.rim, sd * 9 * k * .87, 4 * k); else m.light(0); }
   }
   end() { this.back.visible = this.men.visible = this.shards.visible = false; }
