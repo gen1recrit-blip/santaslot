@@ -162,7 +162,7 @@ export class Fight extends Container {
   /** the camera moves aside: the sand slides more the nearer it is, the wall stays. e: how far where they stand; row: the arena's own line where wall and sand meet */
   private slide(e: number, row: number) {
     const sc = this.h.scene, pl = this.h.pl(); if (Math.abs(e) < .3) { if (this.sand) this.sand.visible = false; return; }
-    if (!this.sand) this.sand = makeSand(sc.still.rt.source);
+    if (!this.sand) { const m = this.sand = makeSand(sc.still.rt.source); sc.still.lent.push(t => { (m.shader!.resources as any).uTex = t.source; }); }
     const m = this.sand, R = m.shader!.resources as any; if (R.uTex !== sc.still.rt.source) R.uTex = sc.still.rt.source; if (m.parent !== sc) sc.addChildAt(m, sc.getChildIndex(sc.still.low) + 1); m.visible = true; const y0 = pl.arena.y + row * pl.arena.s, y1 = pl.H, gy = pl.arena.y + GY * pl.arena.s, d = e * Math.min(1.9, (y1 - y0) / (gy - y0)), w = pl.W, P: number[] = [], U: number[] = [], v0 = y0 / Math.ceil(pl.H), v1 = 1;
     for (const k of [-1, 0, 1]) { P.push(k * w, y0, (k + 1) * w, y0, (k + 1) * w + d, y1, k * w + d, y1); const a = k ? 1 : 0, b = 1 - a; U.push(a, v0, b, v0, b, v1, a, v1); } attr(m, 'aPosition', P); attr(m, 'aUV', U);
   }
