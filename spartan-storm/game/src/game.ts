@@ -1,7 +1,7 @@
 /** Plays a book from the first event to the last, and looks after everything round it: money, buttons, turbo, autoplay. */
 import { type Board, winTime } from './board';
 import { Bar, type Act } from './bar';
-import type { Beaten, Book, Bonus, Hurt, Mode, Play, Pos, Reveal, Session, Source, Tumble, Win } from './book';
+import type { Beaten, Book, Bonus, Hurt, Mode, Play, Pos, Reveal, Session, Source, Tumble } from './book';
 import { kind, num } from './book';
 import { clamp, sm, type Clock } from './clock';
 import * as D from './drops';
@@ -19,7 +19,7 @@ export interface Extras {
   beaten(e: Beaten, mode: Mode): Promise<boolean>; toast(s: string): void; open(what: 'buy' | 'menu' | 'sound' | 'auto' | 'bets'): void; /** a short message: too little balance, no connection, the limit is reached */ tell(k: 'poor' | 'poorBuy' | 'lost' | 'ended' | 'error' | 'limit', v?: Record<string, string>): void;
 }
 export class Game {
-  ses!: Session; bi = 0; busy = false; auto = 0; turbo = set.turbo; boost = false; /** the bet as it stands on the bar while it counts to a new price */ private shownBet = -1; mode: Mode = 'base'; private hurry = false; private shownWin = 0; private lock = new Set<number>(); private step = 1; bal = 0; played = 0; onIdle: () => void = () => { };
+  ses!: Session; bi = 0; busy = false; auto = 0; turbo = set.turbo; boost = false; /** the bet as it stands on the bar while it counts to a new price */ private shownBet = -1; mode: Mode = 'base'; private hurry = false; private shownWin = 0; private lock = new Set<number>(); bal = 0; played = 0; onIdle: () => void = () => { };
   constructor(public clock: Clock, public board: Board, public bar: Bar, public src: Source, public stage: Stage, public snd: Sound, public x: Extras) { bar.onAct = a => this.act(a); bar.onHold = (a, down) => this.hold(a, down); }
   get bet() { return this.ses.bets[this.bi]; }
   get play(): Play { return this.boost ? 'boost' : 'base'; }
@@ -71,11 +71,11 @@ export class Game {
   private stay = (i: number, j: number) => this.lock.has(i * 5 + j);
   private slam(T: number, at: () => void) { const k = this.stage.black; if (!k?.visible || !k.has('s')) return; const act = .71, t0 = Math.max(.02, T - act), rate = T < act + .1 ? act / Math.max(.2, T * .62) : 1, wait = T - act / rate; k.seek(50, Math.max(.05, wait)); void t0; void this.clock.run(Math.max(.05, wait)).then(() => { k.play('s', 50, 95, 23, () => { k.dustAt(88); this.snd.play('sword_sand'); at(); }, rate * this.clock.rate); }); }
   async show(b: Book) {
-    const E = b.events, B = this.board; let bonusFrom = 0;
+    const E = b.events, B = this.board; 
     for (let n = 0; n < E.length; n++) {
       const e = E[n]; switch (e.t) {
         case 'reveal': {
-          this.hurry = this.hurry && this.auto > 0 ? this.hurry : false; this.pace(); if (e.mode !== 'base') { this.x.still(); this.x.left(e.left ?? 0, e.step ?? 1, true); this.step = e.step ?? 1; }
+          this.hurry = this.hurry && this.auto > 0 ? this.hurry : false; this.pace(); if (e.mode !== 'base') { this.x.still(); this.x.left(e.left ?? 0, e.step ?? 1, true); }
           if (e.mode === 'base') { let T = 9; for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) if (kind(e.grid[i][j]) === 'challenger') T = Math.min(T, this.board.outLeft + D.landsAt(i, j)); if (T < 9) this.slam(T, () => { }); }
           await this.reveal(e); break;
         }
@@ -89,15 +89,15 @@ export class Game {
         case 'tumble': await B.fall(e, this.stay); break;
         case 'gates': await this.x.gates(e.at, e.spins); break;
         case 'fight': await this.x.fight(e.winner); break;
-        case 'enter': this.mode = this.board.mode = e.mode; this.paint(); this.lock.clear(); this.step = 1; bonusFrom = this.shownWin; await this.x.enter(e.mode, e.spins); await this.x.ask(e.mode, e.spins); this.hurry = false; this.pace(); break;
+        case 'enter': this.mode = this.board.mode = e.mode; this.paint(); this.lock.clear(); await this.x.enter(e.mode, e.spins); await this.x.ask(e.mode, e.spins); this.hurry = false; this.pace(); break;
         case 'more': await this.x.more(e.add, e.left, e.at); break;
-        case 'round': await this.x.round(e); this.step = e.step; break;
+        case 'round': await this.x.round(e); break;
         case 'max': break;
         case 'total': { const m = E.some(x => x.t === 'max'); await this.x.big(e.amt, e.amt / 100, m ? 'max' : 'total'); this.mode = this.board.mode = 'base'; this.lock.clear(); this.paint(); await this.x.leave(); break; }
         case 'end': if (!E.some(x => x.t === 'total') && e.amt >= 2000) { this.stage.black?.seek(0, .3); this.stage.gold?.seek(0, .3); await this.clock.run(.3); await this.x.big(e.amt, e.amt / 100, E.some(x => x.t === 'max') ? 'max' : 'big'); } break;
       }
     }
-    void bonusFrom; await this.clock.run(b.pays ? .30 : .08);
+    await this.clock.run(b.pays ? .30 : .08);
   }
   private async reveal(e: Reveal) {
     if (e.mode === 'base' || !this.lock.size) { await this.board.reveal(e); return; } const old = new Set(this.lock), now = new Set<number>(); for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) if (kind(e.grid[i][j]) === 'wild' && (e.float ? e.float.some(f => f.to[0] === i && f.to[1] === j) : old.has(i * 5 + j))) now.add(i * 5 + j); const F = e.float;

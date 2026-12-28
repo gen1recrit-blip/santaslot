@@ -14,7 +14,7 @@ float hole(vec2 p,float rho){ if(rho<.015) return 0.; vec2 q=(p-vec2(960.,620.))
 void main(){ float m=1.; if(uR.w>0.){ vec2 p=(vP-uM.xy)*uM.z+vec2(960.,620.); float A=1.-hole(p,uR.x), B=1.-hole(p,uR.y); m=A+.52*B*(1.-A); } finalColor=vec4(texture(uTex,vUV).rgb,1.)*(m*vA); }`;
 const P_STORM = glsl(VS, FS, 'storm');
 export class Storm extends CutFilm {
-  /** the second it is at */ w = 0; ok = false; private name_ = ''; private getting: Promise<void> | null = null; private uf: any; private ug: any; private cue = 0; private slow = 0; private lost = -1; /** it broke off before the words were there */ failed = false; private moving = false; private fw = 1600; private fh = 900;
+  /** the second it is at */ w = 0; ok = false; private name_ = ''; private getting: Promise<void> | null = null; private uf: any; private ug: any; private cue = 0; private slow = 0; private lost = -1; /** it broke off before the words were there */ failed = false; private moving = false;
   constructor(readonly test: boolean) {
     super(1, 1, test); const ug = new UniformGroup({ uB: { value: new Float32Array(96), type: 'vec4<f32>' as const, size: 24 }, uR: { value: new Float32Array(4), type: 'vec4<f32>' as const }, uM: { value: new Float32Array(4), type: 'vec4<f32>' as const } }); this.uf = (ug as any).uniforms; this.ug = ug;
     const old = this.shader; (this as any as Mesh).shader = Shader.from({ gl: P_STORM, resources: { uTex: src(''), storm: ug } }) as any; old?.destroy(); void MeshGeometry;

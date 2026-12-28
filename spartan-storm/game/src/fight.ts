@@ -166,7 +166,7 @@ export class Fight extends Container {
   /** the name: two words, each slammed on, then the line under them unrolls. u: seconds since the first */
   names(u: number, [s, x, y]: number[]) {
     this.name_.visible = u > 0 && this.fold !== 0; this.fx.begin(); if (!this.name_.visible || !this.one || !this.two) { this.fx.end(); return; } let sh = 0; for (const t of [.14, .34]) if (u >= t) sh += 13 * Math.exp(-(u - t) * 11); const X = 960 + sh * Math.sin(u * 71), Y = LINE[this.who] + sh * Math.cos(u * 63); this.name_.position.set(x, y); this.name_.scale.set(s); this.fx.position.set(x, y); this.fx.scale.set(s);
-    if (this.fold > 0) { this.one.visible = this.two.visible = false; this.unroll(this.fold, 960, LINE[this.who] + 72); this.fx.end(); return; } const a = (u - .52) / .30; this.unroll(a > 0 ? .10 + .90 * (1 - (1 - Math.min(1, a)) ** 3) : 0, X, Y + 72, Math.min(1, a * 4)); const spark = this.h.ui.pic('spark');
+    if (this.fold > 0) { this.one.visible = this.two.visible = false; this.unroll(this.fold, 960, LINE[this.who] + 72); this.fx.end(); return; } const a = (u - .52) / .30; this.unroll(a > 0 ? .10 + .90 * (1 - (1 - Math.min(1, a)) ** 3) : 0, X, Y + 72, Math.min(1, a * 4));
     ([[this.two, .20, -60, 1], [this.one, 0, -210, 0]] as [Name, number, number, number][]).forEach(([w, t0, cy, li]) => {
       const a = (u - t0) / .14; w.visible = a > 0; if (a <= 0) return; const z = a < 1 ? 1 + 1.5 * (1 - a) ** 1.6 : 1 + .05 * Math.exp(-(a - 1) * 2.2) * Math.cos((a - 1) * 5); w.position.set(X, Y + cy); w.scale.set(z); w.alpha = Math.min(1, a * 2.5); const g = ((u - t0 - .45) % 2.1) / .55; w.band(a > 1.5 ? g : 0);
       void li; /* no lines round the words: his rule */

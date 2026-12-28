@@ -14,7 +14,7 @@ const KIND: Record<string, Trouble> = { ERR_IPB: 'poor', ERR_IS: 'ended', ERR_AT
 const bookOf = (r: any, play: Play): Book => { const E: Ev[] = Array.isArray(r.state) ? r.state : r.events, last = E?.[E.length - 1] as any; if (!Array.isArray(E) || !E.length) throw new Refused('error', 'NO_ROUND'); return { id: r.betID ?? r.id ?? 0, play, events: E, pays: last?.t === 'end' ? last.amt : Math.round((r.payoutMultiplier || 0) * 100) }; };
 
 export class Live implements Source {
-  flags: Flags = {}; private url: string; private sid: string; private cur: string; private bal = 0; private money = 'USD'; private round: any = null; private conf: any = null;
+  flags: Flags = {}; private url: string; private sid: string; private cur: string; private bal = 0; private money = 'USD'; private round: any = null;
   constructor(private Q: URLSearchParams) { this.url = root(Q); this.sid = Q.get('sessionID') || ''; this.cur = (Q.get('currency') || '').trim(); }
   private async call(path: string, body: object = {}): Promise<any> {
     if (!this.url || !this.sid) throw new Refused('ended', 'ERR_IS'); let r: Response; try { r = await fetch(this.url + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionID: this.sid, ...body }) }); } catch { throw new Refused('lost', 'ERR_GEN'); }
@@ -24,7 +24,7 @@ export class Live implements Source {
   /** a call that may be made again: a passing fault of the line or the server is tried a few times before the player hears of it */
   private async again(path: string, n: number, ms: number) { for (let i = 0; ; i++) try { return await this.call(path); } catch (e) { const c = (e as Refused).code; if (i >= n - 1 || (c !== 'ERR_GEN' && c !== 'ERR_ACT')) throw e; await wait(ms * 2 ** i); } }
   async start(): Promise<Session> {
-    const d = await this.again('/wallet/authenticate', 4, 500), c = this.conf = d.config || {}, j = c.jurisdiction || {}; this.round = d.round || null;
+    const d = await this.again('/wallet/authenticate', 4, 500), c = d.config || {}, j = c.jurisdiction || {}; this.round = d.round || null;
     this.flags = { noBuy: !!j.disabledBuyFeature, noTurbo: !!j.disabledTurbo, noAuto: !!j.disabledAutoplay, noSkip: !!j.disabledSlamstop, noSpace: !!j.disabledSpacebar, least: +j.minimumRoundDuration || 0, rtp: !!j.displayRTP, clock: !!j.displaySessionTimer, net: !!j.displayNetPosition };
     const lv: number[] = Array.isArray(c.betLevels) && c.betLevels.length ? c.betLevels : c.minBet ? [c.minBet] : [UNIT], prices: any = { ...PRICE }; for (const m of c.gameModes || []) if (m && prices[m.mode] && typeof m.costMultiplier === 'number') prices[m.mode] = m.costMultiplier;
     let bet = c.defaultBetLevel || lv[0]; try { const k = JSON.parse(sessionStorage.getItem(KEY) || '{}'); if (k.s === this.sid && lv.includes(k.v)) bet = k.v; } catch { /* no store */ }

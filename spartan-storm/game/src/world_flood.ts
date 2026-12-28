@@ -1,6 +1,6 @@
 /** FLOODED ARENA (blender/floodfilm.py, flood_play.py, endings.py): a storm over the sea in the arena. The galley rows on the left, the gold knight rides his raft on the right, bolts come out of the clouds where they like, and beaten challengers float.
  *  Drawn live by storm.ts; the arena itself (crowd, fires, banners) is scene.ts, its pictures come from tools/ex_arena.py + arena_flood.py, everything else from tools/ex_flood.py. */
-import { Container, Sprite, Texture, type UniformGroup } from 'pixi.js';
+import { Container, Sprite, type UniformGroup } from 'pixi.js';
 import { back, clamp, sm, TW } from './clock'; import type { Beaten } from './book'; import { MAN, Sheet, src, TIER } from './files'; import { rng } from './gen'; import { Layer } from './layer'; import { BRD, CX, CY, type Place } from './layout'; import { Fires } from './lights'; import { Morph } from './mv'; import { alpha, Clouds, FOAM, Gain, INKW, Paint, type Pt, Rain, rgb, Sea, Waves, zz } from './storm'; import { clipOf, type Ctx, World, WORLDS } from './worlds';
 import { rehearse } from './prog';
 const D = Math.PI / 180, GY = 985, XB = 212, XG = 1742, XL = 170, NZ = 44, LOOP = 3, hump = (u: number) => Math.sin(Math.PI * clamp(u)), G24 = (v: number) => Math.floor(v * 24 + 1e-6);
@@ -20,7 +20,7 @@ export class Flood extends World {
   // on the board: the water under the wilds, behind them and in front of them
   private wb = new Paint(700); private wf = new Paint(700); private seen: { x: number; y: number; k: number; key: number; a: number }[] = []; private was = new Map<number, { x: number; y: number; v: number; dx: number; dy: number }>(); private rise = new Map<number, number>(); private splash: { x: number; y: number; t: number; sd: number }[] = []; private zaps: Zap[] = [];
   private strikes: Strike[] = []; private next = .9; private toSword = 2; private lastX = -999; private far: Strike[] = []; private crawl: { t: number; x: number; l: number; sd: number }[] = []; private nextC = .2; private lights: { t: number; x: number; y: number; R: number; v: number; sd: number }[] = []; private nextL = 0; private quiet = -1;
-  private zapM?: Morph; private bones: Sprite[] = []; private zt = -1; private swayG = (_: number): [number, number] => [0, 0]; private swayB = this.swayG; private t0 = -1; private q = -1; private qt = 0; private calmT = 0;
+  private zapM?: Morph; private bones: Sprite[] = []; private zt = -1; private swayG = (_: number): [number, number] => [0, 0]; private swayB = this.swayG; private t0 = -1; private q = -1; private qt = 0;
   /** for BIG WIN's clash (big.ts): what goes dark, what lies on top, and where each of them stands */ dark = new Paint(12); over = new Container();
   constructor(c: Ctx) {
     super(c); const J = this.J, sp = (n: string) => { const p = this.S.pic(n), s = new Sprite(p.tex); s.anchor.set(p.ax, p.ay); s.scale.set(p.k); return s; }; this.fires = new Fires(); this.fires.set((MAN.json[TIER].flood_mv.fires as number[][])); (this.fires.group.uniforms as any).uC.set([52 / 110, 26 / 110, 6 / 110, 1]); this.tint = [.86, .90, 1]; this.who = { black: false, gold: true }; this.black = { tint: [.72, .80, 1], rim: [1, .55, .20, .45] }; this.gold = { tint: [.72, .80, 1], rim: [1, .55, .20, .45] }; this.flash = 0xdeeeff;
@@ -36,7 +36,6 @@ export class Flood extends World {
   sky(s: Container) { s.addChild(this.c0, this.halo0, this.inSky, this.near0, this.c1); }
   close() { const { board: B, gold: g, black: b } = this.c; B.under = B.over = B.wildAt = undefined; for (const p of [this.wb, this.wf]) { B.removeChild(p); p.destroy(); } if (this.zapM) { this.zapM.rest(); this.zapM.destroy(); for (const s of this.bones) s.destroy(); } if (g) { g.loop.visible = true; g.shade.visible = true; g.position.set(XG, GY); g.rotation = 0; } if (b) { b.position.set(XB, GY); b.rotation = 0; b.shade.visible = true; } for (const c of [this.dark, this.over]) if (!c.destroyed) { c.parent?.removeChild(c); c.destroy({ children: true }); } super.close(); }
   // ---------------------------------------------------------------- where things are in this window
-  private to(S: Space, x: number, y: number): Pt { return [S.x + S.k * x, S.y + S.k * y]; }
   place(pl: Place, withBoard = true, withName = withBoard) {
     this.pl = pl; this.withBoard = withBoard; const a = pl.arena, f = pl.film, A = this.A = { x: a.x, y: a.y, k: a.s }, W = this.W, res = this.c.res?.() ?? 1; this.px = res; const on = pl.knights && !!this.raftG && !!this.c.gold, wl = a.y + W.rows[6].y0 * a.s;
     this.lone = !on && pl.kind === 'wide' && !!this.raftG; this.F = on || this.lone ? { x: f.x, y: wl - 1056 * f.s, k: f.s } : { ...A }; const room = pl.board.x + BRD.frame[0] * pl.board.s; let k = 0, x = 0;

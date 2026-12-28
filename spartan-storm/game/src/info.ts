@@ -63,6 +63,6 @@ export function info(pl: () => Place, rtp: Record<string, number>, snd: () => vo
       st.replaceChildren(el('div', 'a', { left: cx - (film ? 0 : big ? 0 : 40) + 'px', top: ty + 'px', transform: 'translate(-50%,-50%)' }, gold(L[i].title, z, { max: film ? 1500 : cw - 130, line: .17 })), bd, x, pp, arrow(-1), arrow(1));
     }, go = (j: number) => { snd(); i = (j + L.length) % L.length; draw(); };
     (b as Any)._draw = draw; draw(); b.addEventListener('pointerdown', e => { x0 = e.clientX; }); b.addEventListener('pointerup', e => { const d = e.clientX - x0, el_ = e.target as HTMLElement; if (Math.abs(d) > 60 && !el_.closest('button')) go(i + (d < 0 ? 1 : -1)); }); (b as Any)._key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') go(i + 1); if (e.key === 'ArrowLeft') go(i - 1); }; window.addEventListener('keydown', (b as Any)._key);
-  }, (): Fit => { const p = pl(), film = whole(p), k = size_(p), s = [p.W, p.H, k].join(); if (sig && s !== sig) (w.box as Any)._draw(); sig = s; return { x: 0, y: 0, k }; }, { onClose: () => { window.removeEventListener('keydown', (w.box as Any)._key); onClose(); } });
+  }, (): Fit => { const p = pl(), k = size_(p), s = [p.W, p.H, k].join(); if (sig && s !== sig) (w.box as Any)._draw(); sig = s; return { x: 0, y: 0, k }; }, { onClose: () => { window.removeEventListener('keydown', (w.box as Any)._key); onClose(); } });
   return w;
 }

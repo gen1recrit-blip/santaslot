@@ -3,7 +3,7 @@ import { Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { BRD, CX, CY } from './layout';
 import { back, clamp, sm, TW, type Clock } from './clock';
 import { Layer, grey } from './layer';
-import type { Pic, Sheet } from './files';
+import type { Sheet } from './files';
 import { gold, Txt, width, type Word } from './text';
 import { numbered } from './numbered';
 import * as D from './drops';
@@ -18,7 +18,7 @@ export interface Hooks { shake(a: number, k: number): void; sound(n: string, o?:
 export function winTime(e: Win) { const n = e.wilds.filter(w => w.m > 1).length + (e.step > 1 ? 1 : 0), fat = e.amt >= 10000; return n === 0 ? 1.10 : n === 1 ? (fat ? 2.6 : 1.95) : .96 + .22 * (n - 1) + .80 + (fat ? 1.62 : .84); }
 export class Board extends Container {
   plate = new Sprite(Texture.EMPTY); frame = new Container(); innG = new Container(); inn = new Layer('normal', 36); front = new Layer('normal', 12); mask_ = new Graphics(); glow = new Layer('add'); top = new Layer('normal', 24); fx = new Layer('normal', 8); fxg = new Graphics(); wtxt = new Txt(160); num = new Txt(120);
-  grid: Cell[][] = []; mode: Mode = 'base'; private words: Word[] = []; private gone: Gone[] = []; private goneT = 9; private clipped = false; foot: Record<string, number> = {}; private live = new Set<object>();
+  grid: Cell[][] = []; mode: Mode = 'base'; private words: Word[] = []; private gone: Gone[] = []; private goneT = 9; private clipped = false; foot: Record<string, number> = {};
   /** things that belong to a mode (wave under a floating wild, iron corners on a locked one) hang themselves in here */
   under?: (l: Layer, x: number, y: number, t: number, k: number, key: number) => void; over?: (l: Layer, x: number, y: number, t: number, k: number, key: number) => void; wildAt?: (i: number, j: number, t: number) => { x: number; y: number; z: number };
   constructor(public clock: Clock, public sym: Sheet, public winS: Sheet, public ui: Sheet, public puff: Sheet, fr: Sheet, public hooks: Hooks) {
