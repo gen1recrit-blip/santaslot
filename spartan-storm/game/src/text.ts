@@ -1,6 +1,6 @@
 /** All lettering: one small picture of distances, sharp at any size, one draw for each Txt however many words it holds. */
 import { Buffer, BufferUsage, Geometry, Mesh, Shader } from 'pixi.js';
-import { glsl } from './prog';
+import { glsl, rehearse } from './prog';
 import { MAN, src } from './files';
 const VS = `#version 300 es
 in vec2 aPosition; in vec2 aUV; in vec4 aMisc; in vec4 aCol;
@@ -53,3 +53,4 @@ export class Txt extends Mesh<Geometry, Shader> {
 }
 /** the gold lettering of the game */
 export const gold = (s: string, size: number, x: number, y: number, z = 1, a = 1, sp = .05, col?: RGB): Word => ({ s, size, x, y, z, a, sp, col: col ?? 'gold', ink: .11 });
+rehearse(() => { const t = new Txt(4); t.set([gold('1', 20, 0, 0)]); return t; });

@@ -39,12 +39,13 @@ export class Ahead {
 const ONCE: (() => Container | Container[])[] = [];
 /** one of every kind of thing that is drawn: it is shown once in the loading, too small to be seen. The chip also makes something for every way in which a program is used */
 export const rehearse = (f: () => Container | Container[]) => { ONCE.push(f); };
+/** the board is cut out of the picture around it (a mask). From the first time on the chip draws everything on the real picture in that way, so it comes first */
+const cutOut = () => { const c = new Container(), m = new Graphics().rect(0, 0, 9, 9).fill(0xffffff), s = new Sprite(Texture.WHITE); c.addChild(s, m); c.mask = m; return c; };
 rehearse(() => { const s = new Sprite(Texture.WHITE); s.blendMode = 'add'; return s; });
 rehearse(() => { const g = new Graphics().rect(0, 0, 9, 9).fill(0xffffff); g.context.batchMode = 'no-batch'; return g; });
-rehearse(() => { const c = new Container(), m = new Graphics().rect(0, 0, 9, 9).fill(0xffffff), s = new Sprite(Texture.WHITE); c.addChild(s, m); c.mask = m; return c; });
 /** the next one, on the real picture, right before the game paints over it, and later once more on a picture beside it (the fade out of a bonus is one): to the chip that is another thing. false: that was all */
 let at = 0, side: RenderTexture | null = null;
 export function rehearsal(r: Renderer): boolean {
-  if (at >= ONCE.length * 2) { side?.destroy(true); side = null; return false; } const f = ONCE[at % ONCE.length], aside = at >= ONCE.length, box = new Container(); at++; if (aside) side ??= RenderTexture.create({ width: 16, height: 16 });
+  if (at === 0) ONCE.unshift(cutOut); else if (at === ONCE.length) at++; /* a picture beside it is never cut out */ if (at >= ONCE.length * 2) { side?.destroy(true); side = null; return false; } const f = ONCE[at % ONCE.length], aside = at >= ONCE.length, box = new Container(); at++; if (aside) side ??= RenderTexture.create({ width: 16, height: 16 });
   try { box.scale.set(1e-3); for (const c of [f()].flat()) { c.visible = true; box.addChild(c); } (r as any).render(aside ? { container: box, target: side, clear: true } : { container: box, clear: true }); } catch (e) { console.warn('rehearsal', e); } try { box.destroy({ children: true }); } catch { /* it was never shown */ } return true;
 }

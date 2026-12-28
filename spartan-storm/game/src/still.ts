@@ -27,3 +27,4 @@ export class Still {
   over(what: Container) { this.r.render({ container: what, target: this.rt, clear: false } as any); }
 }
 for (const solid of [true, false]) rehearse(() => { const f = new Flat(solid, { source: Texture.EMPTY.source } as RenderTexture); f.light(new Fires(), { source: Texture.EMPTY.source } as RenderTexture, new UniformGroup({ uMap: { value: new Float32Array(4), type: 'vec4<f32>' }, uSize: { value: new Float32Array(2), type: 'vec2<f32>' } })); return f; });
+for (const solid of [true, false]) rehearse(() => new Flat(solid, { source: Texture.EMPTY.source } as RenderTexture));
