@@ -1,6 +1,6 @@
 /** Every sound of the game. The game says what happens by name; the table below says which sound that is, how loud, and how it behaves.
  *  The files are made by tools/ex_sound.py (pick A or B there). Nothing here may ever throw or hold the game up: without sound it simply plays silently. */
-import { blobOf } from './files'; import { keepSet, set } from './store'; import T from './snd.json';
+import { blobOf } from './files'; import { ears, mayHear } from './ear'; import { keepSet, set } from './store'; import T from './snd.json';
 interface Cue { s: string[]; /** how loud */ v: number; /** speed, and with it the pitch */ r?: number; /** begins so far inside the sound, and takes only so much of it */ from?: number; len?: number; /** where in the sound the blow is: at turbo speed it still falls on the picture */ hit?: number; /** starts later */ wait?: number; /** sounds of one group: at most so many at once, the oldest makes room */ g?: string; max?: number; /** a little different every time */ jit?: number; /** the music steps back so long */ duck?: number }
 const W = (s: string, hit: number, v = .7): Cue => ({ s: [s], v, hit, g: 'win', max: 2 }), CUES: Record<string, Cue> = {
   press: { s: ['press'], v: .55, max: 1 }, spin: { s: ['press'], v: .55, max: 1 }, land: { s: ['land1', 'land2', 'land3'], v: .5, g: 'land', max: 1 }, drop: { s: ['drop1', 'drop2', 'drop3', 'drop4', 'drop5', 'drop6'], v: .34, g: 'drop', max: 3, jit: .07 },
@@ -49,17 +49,17 @@ export class Sound {
   }
   /** the short ones, with the game */
   load(on?: (b: number) => void) { return this.open('fx', on); }
-  /** the loading screen is heard too: the short ones first, then the music and the crowd (what is open already is not opened again) */
-  async early(on?: (b: number) => void) { this.begin(); void this.ask(); await this.load(on); await this.open('music'); await this.open('crowd'); }
+  /** the loading screen is heard too: the short ones first, then the music and the crowd (what is open already is not opened again). The music itself waits until the studio intro has lifted: begin() */
+  async early(on?: (b: number) => void) { void this.ask(); await this.load(on); await this.open('music'); await this.open('crowd'); }
   /** the rest, once there is time for it */
   async more() { await this.open('music'); await this.open('crowd'); await this.open('late'); for (const n of ['night', 'sea']) try { await this.file(n); } catch { /* it is asked for again when it is needed */ } }
   // ---------------------------------------------------------------- on, off, loud, soft
-  /** May this page be heard before the first touch? It asks with an empty sound, so a no leaves nothing in the console. Most browsers say yes when the player has clicked the game open; if not, the first touch anywhere wakes it. */
-  private async ask() { const N = navigator as any; let yes = !!N.userActivation?.hasBeenActive; if (!yes) try { if (N.getAutoplayPolicy) yes = N.getAutoplayPolicy('audiocontext') === 'allowed'; else { const a = new Audio('./a/snd/hush.mp3'); a.volume = .01; await a.play(); a.pause(); yes = true; } } catch { /* not before a touch */ } if (yes) { this.free = true; this.wake(); } }
+  /** May this page be heard before the first touch? (ear.ts; the studio intro has asked already, and the game shares its sound machine.) If not, the first touch anywhere wakes it. */
+  private async ask() { if (await mayHear()) { this.free = true; this.wake(); } }
   private free = false;
   private wake() {
     if (this.dead || document.hidden) return; try {
-      if (!this.ctx) { const C = window.AudioContext ?? (window as any).webkitAudioContext; if (!C) { this.dead = true; return; } this.ctx = new C({ latencyHint: 'interactive' }); this.desk = new Desk(this.ctx); this.volume(); const s = this.ctx.createBufferSource(); s.buffer = this.ctx.createBuffer(1, 1, 44100); s.connect(this.desk.out); s.start(); }
+      if (!this.ctx) { const c = ears(); if (!c) { this.dead = true; return; } this.ctx = c; this.desk = new Desk(this.ctx); this.volume(); const s = this.ctx.createBufferSource(); s.buffer = this.ctx.createBuffer(1, 1, 44100); s.connect(this.desk.out); s.start(); }
       if (this.ctx.state !== 'running') void this.ctx.resume().then(() => this.tune(), () => { }); else this.tune();
     } catch { /* it stays silent */ }
   }
