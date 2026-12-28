@@ -1,7 +1,8 @@
 /** Everything the graphics chip has to learn before he plays. A drawing program that is built at the moment it is first needed stands the whole game still for a tenth of a second or more
  *  (measured on a Mac: 683 ms in the loading, 374 ms in a fight). So all of them are given to the chip together, beside the game, while the loading line runs, and nobody waits for them. */
-import { Container, DefaultBatcher, GlProgram, Graphics, type Renderer, Sprite, Texture } from 'pixi.js';
+import { Container, DefaultBatcher, GlProgram, Graphics, type Renderer, RenderTexture, Sprite, Texture } from 'pixi.js';
 export interface Gl { vertex: string; fragment: string; name: string }
+const breath = () => new Promise<void>(r => { let d = false; const go = () => { if (!d) { d = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 50); });
 const ALL: Gl[] = [];
 /** a drawing program of the game: it is built ahead of time */
 export function glsl(vertex: string, fragment: string, name: string): Gl { const g = { vertex, fragment, name }; ALL.push(g); return g; }
@@ -14,7 +15,7 @@ export class Ahead {
     const gl = this.gl = (r as any).gl, sh = this.sh = (r as any).shader; this.par = gl.getExtension('KHR_parallel_shader_compile'); 
     // the library's own two: for flat pictures, and for drawn shapes
     const own2: [string, () => GlProgram][] = [['batch', () => new DefaultBatcher({ maxTextures: (r as any).limits.maxBatchableTextures }).shader.glProgram], ['graphics', () => (r as any).renderPipes.graphics._adaptor.shader.glProgram]]; this.list = []; for (const [name, f] of own2) try { const g = f(); if (g) this.list.push({ g, name, ours: false }); } catch { /* it builds it when it needs it */ }
-    this.list.push(...ALL.map(g => ({ g: GlProgram.from(g), name: g.name, ours: true }))); this.list.sort((a, b) => +(FIRST.includes(b.name)) - +(FIRST.includes(a.name))); for (const l of this.list) this.begin(l.g);
+    this.list.push(...ALL.map(g => ({ g: GlProgram.from(g), name: g.name, ours: true }))); this.list.sort((a, b) => +(FIRST.includes(b.name)) - +(FIRST.includes(a.name)));
     // the library builds a program by asking for the result at once. Ours is handed over instead, when it is there
     const own = sh._createProgramData.bind(sh); sh._createProgramData = (g: GlProgram) => { const m = this.made.get((g as any)._key); if (!m || gl.isContextLost()) return own(g); this.made.delete((g as any)._key); return this.hand(g, m, own); };
   }
@@ -27,10 +28,12 @@ export class Ahead {
     gl.createShader = () => m.s[i++]; gl.shaderSource = gl.compileShader = gl.attachShader = gl.linkProgram = () => { }; gl.createProgram = () => m.p; try { return own(g); } finally { for (const [n, f] of keep) if (f) gl[n] = f; else delete gl[n]; }
   }
   private isDone(m: { p: WebGLProgram }) { return !this.par || this.gl.isContextLost() || !!this.gl.getProgramParameter(m.p, DONE); }
-  /** waits until the chip has finished them (never longer than so many ms), and hands them over one at a time */
-  async ready(names?: string[], most = 6000) {
-    const t0 = performance.now(), L = this.list.filter(l => !names || names.includes(l.name)); if (!this.par) await wait(60);
-    for (const { g, ours } of L) { const k = (g as any)._key; const m = this.made.get(k); if (!m) continue; while (!this.isDone(m) && performance.now() - t0 < most) await wait(12); if (ours && this.made.has(k)) { this.sh._getProgramData(g); await wait(0); } }
+  /** builds them one after the other and hands each over when the chip says it is finished. In one pile they would block everything that is drawn meanwhile */
+  async ready(names?: string[], most = 9000) {
+    const t0 = performance.now(); for (const { g, name, ours } of this.list) {
+      if (names && !names.includes(name)) continue; const k = (g as any)._key; if (this.sh._programDataHash[k]) continue; this.begin(g); const m = this.made.get(k); if (!m) continue; (this.gl as any).flush(); await wait(this.par ? 4 : 30);
+      while (!this.isDone(m) && performance.now() - t0 < most) await wait(8); if (ours && this.made.has(k)) this.sh._getProgramData(g); await breath();
+    }
   }
 }
 const ONCE: (() => Container | Container[])[] = [];
@@ -39,7 +42,9 @@ export const rehearse = (f: () => Container | Container[]) => { ONCE.push(f); };
 rehearse(() => { const s = new Sprite(Texture.WHITE); s.blendMode = 'add'; return s; });
 rehearse(() => { const g = new Graphics().rect(0, 0, 9, 9).fill(0xffffff); g.context.batchMode = 'no-batch'; return g; });
 rehearse(() => { const c = new Container(), m = new Graphics().rect(0, 0, 9, 9).fill(0xffffff), s = new Sprite(Texture.WHITE); c.addChild(s, m); c.mask = m; return c; });
-/** the next one, on the real picture, right before the game paints over it. false: that was all */
+/** the next one, on the real picture, right before the game paints over it, and later once more on a picture beside it (the fade out of a bonus is one): to the chip that is another thing. false: that was all */
+let at = 0, side: RenderTexture | null = null;
 export function rehearsal(r: Renderer): boolean {
-  const f = ONCE.shift(); if (!f) return false; const box = new Container(); try { box.scale.set(1e-3); for (const c of [f()].flat()) { c.visible = true; box.addChild(c); } (r as any).render({ container: box, clear: true }); } catch (e) { console.warn('rehearsal', e); } try { box.destroy({ children: true }); } catch { /* it was never shown */ } return true;
+  if (at >= ONCE.length * 2) { side?.destroy(true); side = null; return false; } const f = ONCE[at % ONCE.length], aside = at >= ONCE.length, box = new Container(); at++; if (aside) side ??= RenderTexture.create({ width: 16, height: 16 });
+  try { box.scale.set(1e-3); for (const c of [f()].flat()) { c.visible = true; box.addChild(c); } (r as any).render(aside ? { container: box, target: side, clear: true } : { container: box, clear: true }); } catch (e) { console.warn('rehearsal', e); } try { box.destroy({ children: true }); } catch { /* it was never shown */ } return true;
 }
