@@ -30,7 +30,8 @@ export class Board extends Container {
   /** the board is away from its place: it carries its own plate and frame then */ loose = false; setLoose(on: boolean) { this.loose = on; this.plate.visible = on; this.frame.visible = on || this.clipped; }
   private clip(on: boolean) { if (on === this.clipped) return; this.clipped = on; this.frame.visible = on || this.loose; this.mask_.visible = on; this.mask_.renderable = on; this.innG.mask = on ? this.mask_ : null; }
   // ---------------------------------------------------------------- drawing
-  begin() { this.front.begin(); this.inn.begin(); this.top.begin(); this.fx.begin(); this.glow.begin(); this.words.length = 0; }
+  /** the beat it was last drawn in */ drawn = -1;
+  begin() { this.drawn = this.clock.frame; this.front.begin(); this.inn.begin(); this.top.begin(); this.fx.begin(); this.glow.begin(); this.words.length = 0; }
   end(clip = false) { if (this.goneT < D.LEAVE) { this.drawGone(); clip = true; } this.clip(clip); this.front.end(); const kw = (L: Word[]) => L.map(w => w.s + '|' + w.x.toFixed(1) + '|' + w.y.toFixed(1) + '|' + (w.z ?? 1).toFixed(3) + '|' + (w.a ?? 1).toFixed(2)).join(); this.inn.end(); this.top.end(); this.fx.end(); this.glow.end(); this.wtxt.set(this.words, kw(this.words)); }
   cell(k: string, x: number, y: number, blur = 0, dim = 0, sx = 1, sy = 1) { this.inn.put(this.sym.pic(blur ? k + '_' + blur : k), x, y, sx, sy, 0, 1, dim ? grey(1 - .62 * dim) : 0xffffff); }
   /** a wild behind the frame, his number on him */

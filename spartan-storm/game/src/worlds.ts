@@ -2,13 +2,14 @@
 import { Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
 import { MAN, Sheet, src, TIER } from './files'; import { Morph, type Clip } from './mv'; import { Layer } from './layer'; import { gold, Txt } from './text'; import { back, clamp, sm, TW, type Clock } from './clock'; import { rng } from './gen'; import { Fires, flick } from './lights';
 import { BRD, CX, CY, FILM, type Place } from './layout'; import type { Board } from './board'; import type { Beaten } from './book'; import type { Knight } from './knights'; import RULES from './rules.json';
-export interface Ctx { clock: Clock; board: Board; ui: Sheet; black?: Knight; gold?: Knight; shake(a: number, k: number): void; snd(n: string): void }
+export interface Ctx { clock: Clock; board: Board; ui: Sheet; black?: Knight; gold?: Knight; shake(a: number, k: number): void; snd(n: string): void; /** the name over the board, for a place where something flies behind it */ name?: Texture; /** points of the card in one css pixel */ res?: () => number }
 /** light: [tint, rim colour + strength] for each knight */ export type Light = { tint: number[]; rim: number[]; /** he is made of green light */ ghost?: boolean };
 export abstract class World {
   /** on the ground behind the board, and in front of everything but the words */ behind = new Container(); before = new Container(); t = 0; pl!: Place; fires?: Fires; tint = [1, 1, 1]; black?: Light; gold?: Light; /** who stands beside the board here */ who = { black: true, gold: true }; flash = 0xfff0d6; /** the two who clash at TOTAL WIN are ghosts: they fade in where they stand */ ghosts = false;
   constructor(protected c: Ctx) { this.behind.eventMode = this.before.eventMode = 'none'; }
-  abstract place(pl: Place): void; abstract update(dt: number): void; sky?(sky: Container): void;
-  /** a challenger falls the way it happens here */ beaten?(e: Beaten): Promise<void>; spinning?(): void; round?(e: { round: number; step: number }): Promise<void>; /** before TOTAL WIN */ ending?(): Promise<void>;
+  abstract place(pl: Place, withBoard?: boolean, withName?: boolean): void; abstract update(dt: number): void; sky?(sky: Container): void;
+  /** a challenger falls the way it happens here */ beaten?(e: Beaten): Promise<void>; spinning?(): void; round?(e: { round: number; step: number }): Promise<void>; /** before TOTAL WIN */ ending?(): Promise<void>; /** where his shield is (ways.ts, the bash) */ shieldAt?(): { x: number; y: number; m: [number, number, number, number] } | null;
+  /** for the clash (big.ts), all of it optional: what they stand on moves them; what goes dark; what lies on top; what happens where the blades meet */ ride?(who: 'b' | 'g', q: number): [number, number, number] | null; dark?: Container; over?: Container; strike?(h: number, x: number, y: number, k: number): void;
   close() { for (const c of [this.behind, this.before]) rest(c); this.behind.destroy({ children: true }); this.before.destroy({ children: true }); }
 }
 /** every moving picture lets go of its pages before they are thrown away */ const rest = (c: Container) => { for (const k of c.children) { if (k instanceof Morph) k.rest(); rest(k as Container); } };

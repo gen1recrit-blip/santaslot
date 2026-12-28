@@ -14,3 +14,4 @@ fs.writeFileSync('src/manifest.json', JSON.stringify({ files, json })); for (con
 if (fs.existsSync('raw_fight/extra.json')) process.stdout.write(execFileSync('node', ['tools/fight_files.mjs']).toString().split('\n').slice(-2).join('\n'));          // the fights and the ways in have their own list
 if (fs.existsSync('raw/hd/load.json')) process.stdout.write(execFileSync('node', ['tools/ex_load.mjs']).toString().split('\n').slice(-2).join('\n'));          // the loading screen and the intro
 if (fs.existsSync('tools/cf.mjs') && fs.existsSync('raw/hd/cf.json')) execFileSync('node', ['tools/cf.mjs']);          // the full screen question of the buy screen
+if (fs.existsSync('tools/flood.mjs') && fs.existsSync('raw/hd/flood.json')) execFileSync('node', ['tools/flood.mjs']);          // the flooded arena

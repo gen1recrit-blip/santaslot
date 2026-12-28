@@ -28,7 +28,7 @@ export class Scene extends Container {
   /** everything in its place for this window, and baked. withBoard: false while the board is away or a page is open over the game */
   place(pl: Place, res: number, withBoard = true, withName = withBoard) {
     this.pl = pl; this.res = res; this.board_ = [withBoard, withName]; const A = pl.arena; for (const c of [this.walls, this.sky, this.live, this.crowd]) { c.position.set(A.x, A.y); c.scale.set(A.s); } const top = -A.y / A.s; if (this.clouds.length) { const n = Math.max(0, -top); this.clouds.forEach((c, i) => { c.s.y = n < 30 ? c.y : [-n * .95, -9999, 60, -n * .45, -n * .8, -n * .15][i] ?? c.y; }); }
-    this.board.children.forEach((c, i) => { c.visible = i ? withName : withBoard; }); this.still.bake(this.raw, pl.W, pl.H, res, A.y + this.line * A.s); this.last = -1; this.w?.place(pl); const F = this.calm ? null : this.w?.fires ?? null; if (F || this.lit) { this.still.light(F, A); this.lit = !!F; }
+    this.board.children.forEach((c, i) => { c.visible = i ? withName : withBoard; }); this.still.bake(this.raw, pl.W, pl.H, res, A.y + this.line * A.s); this.last = -1; this.w?.place(pl, withBoard, withName); const F = this.calm ? null : this.w?.fires ?? null; if (F || this.lit) { this.still.light(F, A); this.lit = !!F; }
     // the crowd is not drawn where the board hides it: there the baked one shows through the dark plate
     const b = pl.board, f = BRD.frame, X = (v: number) => (b.x + v * b.s - A.x) / A.s, Y = (v: number) => (b.y + v * b.s - A.y) / A.s; this.mv?.rest(); this.mv?.destroy(); this.mv = arenaMorph(TIER, this.world, withBoard ? [X(f[0] + 8), Y(f[1]), X(f[2] + 3), Y(f[3] + 14)] : undefined, F ?? undefined); this.mv.at(this.t * 24 % 48); this.setCalm(this.calm);
   }

@@ -135,7 +135,7 @@ export class Fight extends Container {
     const h = this.h, pl = h.pl(), q = this.q, D = this.D, C = this.cam(q), V = this.view(q), [z, mx, my, e] = C, S = V[0]; this.say(q);
     // the board goes up like the gate of the arena, the name with it, the bar down
     if (q < .62) { const up = -1120 * 1.1 * Math.pow(Math.max(0, q) / .5, 2.1) * pl.board.s, dn = sm(q / .34) * (pl.kind === 'wide' ? 190 * pl.film.s : pl.H * (pl.kind === 'land' ? .8 : .42)); h.board.y = pl.board.y + up; h.logo.y = pl.logo.y + up; h.bar.y = (pl.kind === 'wide' ? pl.film.y : 0) + dn; h.boost.y = pl.boost[1] + dn; h.left.y = dn; h.board.renderable = true; }
-    else if (h.board.renderable) { h.board.renderable = false; h.logo.visible = false; h.bar.y = h.boost.y = h.left.y = pl.H * 1.5; }
+    else { h.board.renderable = false; h.logo.visible = false; h.logo.y = -pl.H; h.bar.y = h.boost.y = h.left.y = pl.H * 1.5; } // every time: a new window size puts them back
     // the arena follows the camera: the same move, seen from where the film's picture lies in this window
     const V0 = this.rest(), Z = z * S / V0[0]; let tx = V[1] + S * mx - V0[1] * Z, ty = V[2] + S * my - V0[2] * Z; tx = Math.min(0, Math.max(pl.W * (1 - Z), tx)); ty = Math.min(0, Math.max(pl.H * (1 - Z), ty)); const sc = h.scene; sc.scale.set(Z); sc.position.set(tx, ty); this.slide(e * S / Z, (WALL - my) / z);
     const T = this.title(), u = q - D.TT, dq = sm(u / .3); this.dim.m.visible = u > 0; if (u > 0) { this.dim.m.alpha = dq; attr(this.dim.m, 'aPosition', [0, 0, pl.W, 0, pl.W, pl.H, 0, pl.H]); attr(this.dim.m, 'aUV', [0, 0, pl.W, 0, pl.W, pl.H, 0, pl.H]); this.dim.u.set([T[1] + 960 * T[0], T[2] + (LINE[this.who] - 90) * T[0], 1 / (900 * T[0]), 1 / (560 * T[0])]); }

@@ -36,4 +36,4 @@ class Night:
         n.fb,n.hd,n.hg,NS.letters,NS.add=fb,hd,hg,L,add; q=np.dstack([r[0],np.clip(255-(r[1]-r[0]).max(-1),0,255)]).astype(np.uint8); rs=lambda im,z:cv2.resize(im,None,fx=z,fy=z,interpolation=cv2.INTER_AREA); A=Atlas('night_sign',k,1024); A.add('sign',rs(q,k),(NS.XS-X0)*k,(NS.YS-Y0)*k); e=hd.copy(); e[...,:3]=cv2.convertScaleAbs(e[...,:3],alpha=.5)
         for nm,im in(('dark',e),('gold',hg)): h,w=im.shape[:2]; A.add(nm,rs(im,k*1.25),w*k*.625,h*k*.625)
         A.extra['z']=dict(dark=k*1.25,gold=k*1.25); A.extra['fires']=[[round(x),round(y),c] for x,y,c in n.fires]; q0=n.fb[0][2]; h,w=q0[0].shape[:2]; QQ=4; W2,H2=clip.fit(w*k,QQ),clip.fit(h*k,QQ); FR=[cv2.warpAffine(q,np.float32([[k,0,0],[0,k,0]]),(W2,H2),flags=cv2.INTER_LINEAR) for q in q0]; A.extra['fire']=clip.save(out,'night_fire',FR,True,list(range(0,48,4)),k,QQ,w*k/2,h*k); A.extra['tint']=[round(.45+.55*v,3) for v in NS.L['tint'][::-1]]; A.extra['knight']=[round(.98*v,3) for v in NS.L['tint'][::-1]]; A.save(out)
-def get(m): return dict(night=Night)[m]()
+def get(m): return dict(night=Night)[m]() if m=='night' else __import__('arena_'+m).Arena()
