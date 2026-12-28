@@ -1,0 +1,333 @@
+{
+ "name": "C",
+ "cap": 50000,
+ "health": 2,
+ "wild_in_win_hits": true,
+ "wilds_that_count": 2,
+ "gates_needed": 4,
+ "extra_spins_by_gates": [
+  0,
+  2,
+  5
+ ],
+ "gates_in_a_bonus": {
+  "needed": 3,
+  "extra_spins": 5
+ },
+ "bands": [
+  8,
+  10,
+  12,
+  15
+ ],
+ "pay": {
+  "helmet": [
+   10,
+   25,
+   75,
+   250
+  ],
+  "shield": [
+   4,
+   10,
+   30,
+   100
+  ],
+  "sword": [
+   2,
+   5,
+   15,
+   50
+  ],
+  "trident": [
+   1.5,
+   4,
+   12,
+   40
+  ],
+  "cup": [
+   0.8,
+   2,
+   6,
+   20
+  ],
+  "jug": [
+   0.7,
+   1.7,
+   5,
+   15
+  ],
+  "horn": [
+   0.6,
+   1.5,
+   4,
+   12
+  ],
+  "torch": [
+   0.5,
+   1.2,
+   3,
+   10
+  ],
+  "shackles": [
+   0.3,
+   0.8,
+   2.5,
+   8
+  ]
+ },
+ "multipliers": [
+  2,
+  3,
+  4,
+  5,
+  8,
+  10,
+  15,
+  20,
+  25
+ ],
+ "prices": {
+  "random": 120,
+  "night": 75,
+  "flood": 150,
+  "free": 400
+ },
+ "bonus_odds": {
+  "night": 70,
+  "flood": 21,
+  "free": 9
+ },
+ "base": {
+  "gate_per_cell": 0.019582,
+  "wild_per_cell": 0.002,
+  "weights": {
+   "helmet": 7.65,
+   "shield": 8.55,
+   "sword": 9.45,
+   "trident": 10.35,
+   "cup": 12.03,
+   "jug": 12.42,
+   "horn": 12.8,
+   "torch": 13.18,
+   "shackles": 13.57
+  },
+  "thick_symbols": 2,
+  "thick_times": 1.4427,
+  "challenger_spin": {
+   "chance": 0.08333333333333333,
+   "second_challenger": 0.05,
+   "weights": {
+    "helmet": 6.38,
+    "shield": 7.12,
+    "sword": 7.88,
+    "trident": 8.62,
+    "cup": 13.16,
+    "jug": 13.58,
+    "horn": 14,
+    "torch": 14.42,
+    "shackles": 14.84
+   },
+   "thick_symbols": 3,
+   "thick_times": 2.9
+  },
+  "multiplier_odds": [
+   40,
+   24,
+   14,
+   10,
+   5,
+   3,
+   2,
+   1,
+   1
+  ]
+ },
+ "boost": {
+  "cost": 3,
+  "gate_per_cell": 0.031577,
+  "thick_times": 1.4793
+ },
+ "night": {
+  "spins": 10,
+  "gate_per_cell": 0.0135,
+  "beaten_for_a_round": 3,
+  "extra_spins": 3,
+  "max_rounds": 9,
+  "wild_per_cell": 0.0,
+  "weights": {
+   "helmet": 4.25,
+   "shield": 4.75,
+   "sword": 5.25,
+   "trident": 5.75,
+   "cup": 13.6,
+   "jug": 14.8,
+   "horn": 16.0,
+   "torch": 17.2,
+   "shackles": 18.4
+  },
+  "thick_symbols": 3,
+  "thick_times": 2.0434,
+  "challengers_per_spin": [
+   0,
+   30,
+   45,
+   20,
+   5
+  ],
+  "challenger_per_new_cell": 0.0,
+  "multiplier_odds": [
+   74.64,
+   14.16,
+   4.0,
+   1.8,
+   1.42,
+   1.31,
+   1.02,
+   0.78,
+   0.87
+  ]
+ },
+ "flood": {
+  "spins": 10,
+  "gate_per_cell": 0.0135,
+  "max_wilds": 6,
+  "weights": {
+   "helmet": 8.92,
+   "shield": 9.97,
+   "sword": 11.03,
+   "trident": 12.07,
+   "cup": 10.67,
+   "jug": 11.14,
+   "horn": 11.6,
+   "torch": 12.06,
+   "shackles": 12.53
+  },
+  "thick_symbols": 3,
+  "thick_times_by_wilds": [
+   3.4,
+   1,
+   1
+  ],
+  "challengers_per_spin_by_wilds": [
+   [
+    0,
+    50,
+    40,
+    10
+   ],
+   [
+    70,
+    30
+   ],
+   [
+    82,
+    18
+   ],
+   [
+    85,
+    15
+   ],
+   [
+    88,
+    12
+   ],
+   [
+    91,
+    9
+   ],
+   [
+    1
+   ]
+  ],
+  "challenger_per_new_cell": 0.0,
+  "multiplier_odds_by_wilds": [
+   [
+    77.17,
+    14.79,
+    4.0,
+    1.57,
+    0.95,
+    0.63,
+    0.4,
+    0.25,
+    0.24
+   ]
+  ]
+ },
+ "free": {
+  "spins": 10,
+  "gate_per_cell": 0.0135,
+  "max_wilds": 8,
+  "weights": {
+   "helmet": 8.92,
+   "shield": 9.97,
+   "sword": 11.03,
+   "trident": 12.07,
+   "cup": 10.67,
+   "jug": 11.14,
+   "horn": 11.6,
+   "torch": 12.06,
+   "shackles": 12.53
+  },
+  "thick_symbols": 3,
+  "thick_times_by_wilds": [
+   3.4,
+   1,
+   1
+  ],
+  "challengers_per_spin_by_wilds": [
+   [
+    0,
+    50,
+    40,
+    10
+   ],
+   [
+    60,
+    40
+   ],
+   [
+    76,
+    24
+   ],
+   [
+    80,
+    20
+   ],
+   [
+    84,
+    16
+   ],
+   [
+    88,
+    12
+   ],
+   [
+    92,
+    8
+   ],
+   [
+    94,
+    6
+   ],
+   [
+    1
+   ]
+  ],
+  "challenger_per_new_cell": 0.0,
+  "multiplier_odds_by_wilds": [
+   [
+    71.37,
+    13.34,
+    3.72,
+    1.71,
+    1.24,
+    1.45,
+    1.55,
+    1.72,
+    3.89
+   ]
+  ]
+ }
+}
