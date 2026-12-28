@@ -49,7 +49,7 @@ const KEY = 'spartan-storm.bet', PRICE: Record<Play, number> = { base: 1, boost:
 export interface Again { play: Play; bet: number; currency: string; social: boolean; cost: number; event: string; load(): Promise<Book> }
 export function replay(Q: URLSearchParams): Again | null {
   if (Q.get('replay') !== 'true') return null; const g = (k: string) => Q.get(k) || '', play = (PRICE[g('mode') as Play] ? g('mode') : 'base') as Play, a: Again = {
-    play, bet: (Number(g('amount')) || UNIT) / UNIT, currency: g('currency') || 'USD', social: g('social') === 'true' || coins(g('currency')), cost: PRICE[play], event: g('event'),
+    play, bet: (Number(g('amount')) || UNIT) / UNIT, currency: g('currency') || (g('social') === 'true' ? 'XSC' : 'USD'), social: g('social') === 'true' || coins(g('currency')), cost: PRICE[play], event: g('event'),
     async load() { const u = root(Q); if (!u) throw new Refused('error', 'NO_URL'); let r: Response | null = null; for (let i = 0; i < 3 && !r?.ok; i++) { if (i) await wait(600 * i); try { r = await fetch(u + '/' + ['bet', 'replay', g('game'), g('version'), g('mode'), g('event')].map(encodeURIComponent).join('/')); } catch { r = null; } } if (!r?.ok) throw new Refused('lost', 'ERR_GEN', r?.status); const d = await r.json(); if (typeof d.costMultiplier === 'number' && d.costMultiplier > 0) a.cost = d.costMultiplier; return bookOf(d, play); },
   }; return a;
 }

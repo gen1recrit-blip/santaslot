@@ -1,10 +1,4 @@
 {
- "read_me": [
-  "SPARTAN STORM info pages, words for social mode (stake.us). Same pages in the same order as pages.json.",
-  "Only words are in here. All numbers come from pages.json, so they can never differ.",
-  "Not allowed in this mode: bet, buy, pay, price of / cost, cash, money, stake, wager, gamble, credit, deposit, and the dollar sign.",
-  "Check:  cd /home/claude/gladiator/blender; python3 infopages.py check       Draw:  python3 infopages.py social"
- ],
  "pages": [
   {
    "id": "symbols",
@@ -95,7 +89,7 @@
     },
     {
      "head": "BOOST",
-     "text": "Switch it on: each spin plays for *{price_boost}* your play, and a fight comes *{boost_times}~times* as often. It stays on until you switch it off. Wins do not get bigger."
+     "text": "Switch it on in the GET~BONUS screen: each spin plays for *{price_boost}* your play, and a fight comes *{boost_times}~times* as often. It stays on until you switch it off. Wins do not get bigger."
     }
    ]
   },
@@ -195,7 +189,7 @@
     {
      "id": "boost",
      "name": "BOOST",
-     "text": "Plays for *{price_boost}*. Fights come *{boost_times}~times* as often."
+     "text": "In GET BONUS: *{boost_times}X* the fights for *{price_boost}* your play."
     }
    ]
   },

@@ -15,11 +15,16 @@ def glyph(gs,cm,em,ch):
             for j in range(len(a)-1): h=a[j]; e=a[j+1] if j==len(a)-2 else ((a[j][0]+a[j+1][0])/2,(a[j][1]+a[j+1][1])/2); pts+=bez([cur,h,e]); cur=e
         else: C.append(np.array(pts,float)/em); pts=[]
     return C,g.width/em
-def inside(C,x0,y0,w,h):          # non-zero winding on a fine grid (letters of variable fonts overlap themselves)
-    s=np.zeros((h,w),np.int16)
+def inside(C,x0,y0,w,h):          # how often the outline goes round each point, row by row: an outline that crosses itself (the 8) stays whole. Filling it the ordinary way cut a hole at each crossing
+    s=np.zeros((h,w+1),np.int32); ys=np.arange(h)
     for P in C:
-        q=np.round(np.stack([(P[:,0]*SS-x0),(y0-P[:,1]*SS)],1)*16).astype(np.int32); m=np.zeros((h,w),np.uint8); cv2.fillPoly(m,[q],1,cv2.LINE_8,4); a=np.sum(P[:,0]*np.roll(P[:,1],-1)-np.roll(P[:,0],-1)*P[:,1]); s+=m.astype(np.int16)*(1 if a>0 else -1)
-    return s!=0
+        X=P[:,0]*SS-x0; Y=y0-P[:,1]*SS; X2=np.roll(X,-1); Y2=np.roll(Y,-1)
+        for xa,ya,xb,yb in zip(X,Y,X2,Y2):
+            if ya==yb: continue
+            lo,hi=min(ya,yb),max(ya,yb); r=ys[max(0,int(math.ceil(lo))):max(0,min(h,int(math.ceil(hi))))]
+            if len(r)==0: continue
+            c=np.clip(np.ceil(xa+(r-ya)*(xb-xa)/(yb-ya)),0,w).astype(int); np.add.at(s,(r,c),1 if yb>ya else -1)
+    return np.cumsum(s,1)[:,:w]!=0
 L=[]; MET={}
 # signs Fredoka does not have (won, rupee, ruble, peso, dong, lira ...): from Montserrat ExtraBold, as tall as Fredoka's own capitals, corners rounded. Without them the game wrote a minus
 from fontTools.varLib.instancer import instantiateVariableFont as inst_

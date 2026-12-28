@@ -12,7 +12,7 @@ import J from './fight.json';
 export const STAB_PICTURE = true;
 export interface Sayer { play(n: string, rate?: number): void; quiet?: boolean }
 export interface Host {
-  app: Application; clock: Clock; board: Board; scene: Scene; ui: Sheet; snd: Sayer; stage: { black?: Knight; gold?: Knight }; /** the bar, the boost switch, the spins line and the name on the board */ bar: Container; boost: Container; left: Container; logo: Sprite;
+  app: Application; clock: Clock; board: Board; scene: Scene; ui: Sheet; snd: Sayer; stage: { black?: Knight; gold?: Knight }; /** the bar, the spins line and the name on the board */ bar: Container; left: Container; logo: Sprite;
   pl: () => Place; /** paints the still picture again, with or without the board */ look: () => void; words: (L: [string, number][], dur: number) => Promise<void>; /** taps go to the fight while it is on */ touch: (on: boolean) => void;
 }
 interface Data { ts: number; sx: number; sz: number; hold: number[][]; dust: number[][]; clash: number[][]; fall: number[]; TT: number; way: number; pan: number; win: string; n24: number; jump: number; n: number; flat: Record<string, number>; reach: number[][] }
@@ -143,8 +143,8 @@ export class Fight extends Container {
   private frame() {
     const h = this.h, pl = h.pl(), q = this.q, D = this.D, C = this.cam(q), V = this.view(q), [z, mx, my, e] = C, S = V[0]; this.say(q);
     // the board goes up like the gate of the arena, the name with it, the bar down
-    if (q < .62) { const up = -1120 * 1.1 * Math.pow(Math.max(0, q) / .5, 2.1) * pl.board.s, dn = sm(q / .34) * (pl.kind === 'wide' ? 190 * pl.film.s : pl.H * (pl.kind === 'land' ? .8 : .42)); h.board.y = pl.board.y + up; h.logo.y = pl.logo.y + up; h.bar.y = (pl.kind === 'wide' ? pl.film.y : 0) + dn; h.boost.y = pl.boost[1] + dn; h.left.y = dn; h.board.renderable = true; }
-    else { h.board.renderable = false; h.logo.visible = false; h.logo.y = -pl.H; h.bar.y = h.boost.y = h.left.y = pl.H * 1.5; } // every time: a new window size puts them back
+    if (q < .62) { const up = -1120 * 1.1 * Math.pow(Math.max(0, q) / .5, 2.1) * pl.board.s, dn = sm(q / .34) * (pl.kind === 'wide' ? 190 * pl.film.s : pl.H * (pl.kind === 'land' ? .8 : .42)); h.board.y = pl.board.y + up; h.logo.y = pl.logo.y + up; h.bar.y = (pl.kind === 'wide' ? pl.film.y : 0) + dn; h.left.y = dn; h.board.renderable = true; }
+    else { h.board.renderable = false; h.logo.visible = false; h.logo.y = -pl.H; h.bar.y = h.left.y = pl.H * 1.5; } // every time: a new window size puts them back
     // the arena follows the camera: the same move, seen from where the film's picture lies in this window
     const V0 = this.rest(), Z = z * S / V0[0]; let tx = V[1] + S * mx - V0[1] * Z, ty = V[2] + S * my - V0[2] * Z; tx = Math.min(0, Math.max(pl.W * (1 - Z), tx)); ty = Math.min(0, Math.max(pl.H * (1 - Z), ty)); const sc = h.scene; sc.scale.set(Z); sc.position.set(tx, ty); this.slide(e * S / Z, (WALL - my) / z);
     const T = this.title(), u = q - D.TT, dq = sm(u / .3); this.dim.m.visible = u > 0; if (u > 0) { this.dim.m.alpha = dq; attr(this.dim.m, 'aPosition', [0, 0, pl.W, 0, pl.W, pl.H, 0, pl.H]); attr(this.dim.m, 'aUV', [0, 0, pl.W, 0, pl.W, pl.H, 0, pl.H]); this.dim.u.set([T[1] + 960 * T[0], T[2] + (LINE[this.who] - 90) * T[0], 1 / (900 * T[0]), 1 / (560 * T[0])]); }
@@ -180,7 +180,7 @@ export class Fight extends Container {
   settle() { return this.running ? this.film.settle() : null; }
   /** the screen is covered: the fight goes, and everything of the game is back in its place, the board empty */
   end() {
-    const h = this.h, pl = h.pl(); this.running = false; this.visible = false; this.film.visible = false; if (this.sand) { this.sand.removeFromParent(); this.sand.visible = false; } h.scene.scale.set(1); h.scene.position.set(0, 0); h.board.renderable = true; h.board.position.set(pl.board.x, pl.board.y); h.board.setLoose(false); h.logo.y = pl.logo.y; h.logo.visible = false; h.bar.y = pl.kind === 'wide' ? pl.film.y : 0; h.boost.y = pl.boost[1]; h.left.y = 0; for (const k of [h.stage.black, h.stage.gold]) if (k) k.visible = true; h.snd.quiet = false;
+    const h = this.h, pl = h.pl(); this.running = false; this.visible = false; this.film.visible = false; if (this.sand) { this.sand.removeFromParent(); this.sand.visible = false; } h.scene.scale.set(1); h.scene.position.set(0, 0); h.board.renderable = true; h.board.position.set(pl.board.x, pl.board.y); h.board.setLoose(false); h.logo.y = pl.logo.y; h.logo.visible = false; h.bar.y = pl.kind === 'wide' ? pl.film.y : 0; h.left.y = 0; for (const k of [h.stage.black, h.stage.gold]) if (k) k.visible = true; h.snd.quiet = false;
   }
   /** a new window size: the next picture puts everything right, only the board's own picture must stay away */
   place() { this.view_ = null; if (this.running) this.frame(); }

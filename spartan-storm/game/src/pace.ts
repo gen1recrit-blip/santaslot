@@ -14,13 +14,15 @@ export class Pace {
   card(r: Renderer) { try { const gl = (r as any).gl as WebGL2RenderingContext, x = gl.getExtension('WEBGL_debug_renderer_info'); this.name = String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch { this.name = '?'; } const force = new URLSearchParams(location.search).get('full') === '1'; if (force) this.locked = true; this.slow = !force && /swiftshader|llvmpipe|software|basic render|softpipe/i.test(this.name); if (this.slow) { this.i = Math.max(this.i, 4); this.calm = 2; this.hist.push('no graphics card: calm from the start'); } }
   run(beat: (dt: number) => void, render: () => void) {
     const go = (now: number) => {
-      requestAnimationFrame(go); const raw = now - this.last; this.n++; if (raw > 0 && raw < 60) this.beat(raw); if (this.skip > 1 && this.n % this.skip) { this.last = now; this.held += raw; return; } const gap = raw + this.held; this.held = 0; this.last = now; if (gap > 1000 || document.hidden) { beat(1 / 60); render(); return; }
+      requestAnimationFrame(go); const raw = now - this.last; this.n++; if (raw > 0 && raw < 60) this.beat(raw); const every = this.easy && !this.held30 ? this.skip * 2 : this.skip; if (this.easy) this.rest(300); if ((every > 1 && this.n % every) || now < this.pause) { this.last = now; this.held += raw; return; } const gap = raw + this.held; this.held = 0; this.last = now; if (gap > 1000 || document.hidden) { beat(1 / 60); render(); return; }
       const dt = this.even(gap) / 1000; const a = performance.now(); beat(Math.min(.12, dt)); render(); this.js += (performance.now() - a - this.js) * .05; if (this.counting) { this.shown = this.draws; this.draws = 0; } this.watch(gap, now);
     }; this.start_ = this.since = performance.now(); requestAnimationFrame(t => { this.last = t; requestAnimationFrame(go); });
   }
   private near: number[] = []; private debt = 0;
   /** the real time that went by, but one late picture is made up for over the next few instead of in one jump */
   private even(gap: number) { const N = this.near; N.push(gap); if (N.length > 9) N.shift(); const m = N.slice().sort((a, b) => a - b)[N.length >> 1]; this.debt += gap - m; const pay = Math.max(-.3 * m, Math.min(.3 * m, this.debt)); this.debt -= pay; let d = m + pay; if (this.debt > 150) { d += this.debt - 150; this.debt = 150; } return d; }
+  /** a page to read is open in front of it: the arena behind it is drawn half as often, and nothing is learnt from that */ easy = false; private pause = 0;
+  /** the browser has something bigger to paint now: the game leaves it alone for a moment */ yield_(ms: number) { this.pause = performance.now() + ms; }
   private held = 0; private shown = 0; private gaps: number[] = [];
   /** how fast this screen is; a very fast one gets every second picture */
   private beat(raw: number) { if (this.gaps.length >= 40) return; this.gaps.push(raw); if (this.gaps.length < 40) return; const s = this.gaps.slice(8).sort((a, b) => a - b), m = s[Math.floor(s.length * .3)], hz = [50, 60, 72, 75, 85, 90, 100, 120, 144, 165, 180, 200, 240, 280, 360].reduce((a, h) => Math.abs(1000 / h - m) < Math.abs(1000 / a - m) ? h : a, 60); if (m < 21) this.hz = hz; this.skip = this.hz >= 110 ? Math.max(1, Math.round(this.hz / 72)) : 1; }

@@ -10,7 +10,7 @@ const W = (s: string, hit: number, v = .7): Cue => ({ s: [s], v, hit, g: 'win', 
   leap: { s: ['sword'], v: .9, r: .72, len: .33, max: 2 }, leave: { s: ['sword'], v: .7, r: .9, len: .33, max: 1 }, thud: { s: ['sand'], v: .6, r: .85, max: 2 }, clash: { s: ['clash'], v: .95, max: 2, jit: .03 }, sword_sand: { s: ['sand'], v: .85, max: 1 }, cheers: { s: ['cheers'], v: .7, max: 1 }, total: { s: ['total'], v: .95, max: 1, duck: 5.2 },
   thunder: { s: ['near'], v: .85, max: 1 }, thunder_far: { s: ['far'], v: .6, max: 1, jit: .06 }, gatefall: { s: ['chland'], v: .45, r: .8, max: 2 }, board: { s: ['chland'], v: .6, r: .72, max: 1 }, card: { s: ['sand'], v: .45, r: 1.1, max: 3, jit: .05 },
   // the fights and the ways into a bonus
-  fight_in: { s: ['chland'], v: .85, r: .8, max: 2 }, stab: { s: ['sword'], v: 1, from: .20, hit: .137, max: 1 }, fall: { s: ['sand'], v: .9, r: .7, max: 2 }, title: { s: ['end'], v: .85, r: .75, max: 1, duck: 1.5 }, gate_shut: { s: ['chland'], v: .9, r: .65, max: 1 }, gate_open: { s: ['gate'], v: .85, r: .8, max: 1 }, bash: { s: ['shield'], v: 1, from: .68, hit: .053, max: 1 }, doors_shut: { s: ['chland'], v: .9, r: .55, max: 1 }, doors_open: { s: ['gate'], v: .8, r: .62, max: 1 },
+  fight_in: { s: ['chland'], v: .85, r: .8, max: 2 }, stab: { s: ['sword'], v: 1, from: .20, hit: .137, max: 1 }, fall: { s: ['sand'], v: .9, r: .7, max: 2 }, title: { s: ['end'], v: .85, r: .75, max: 1, duck: 1.5 }, ready: { s: ['end'], v: .6, r: .9, max: 1 }, gate_shut: { s: ['chland'], v: .9, r: .65, max: 1 }, gate_open: { s: ['gate'], v: .85, r: .8, max: 1 }, bash: { s: ['shield'], v: 1, from: .68, hit: .053, max: 1 }, doors_shut: { s: ['chland'], v: .9, r: .55, max: 1 }, doors_open: { s: ['gate'], v: .8, r: .62, max: 1 },
 };
 for (const n of [1, 2, 3]) CUES['drop' + n] = CUES.drop;
 /** the loop of each place, how loud, and the loudness of the music */
@@ -49,16 +49,21 @@ export class Sound {
   }
   /** the short ones, with the game */
   load(on?: (b: number) => void) { return this.open('fx', on); }
+  /** the loading screen is heard too: the short ones first, then the music and the crowd (what is open already is not opened again) */
+  async early(on?: (b: number) => void) { this.begin(); void this.ask(); await this.load(on); await this.open('music'); await this.open('crowd'); }
   /** the rest, once there is time for it */
   async more() { await this.open('music'); await this.open('crowd'); await this.open('late'); for (const n of ['night', 'sea']) try { await this.file(n); } catch { /* it is asked for again when it is needed */ } }
   // ---------------------------------------------------------------- on, off, loud, soft
+  /** May this page be heard before the first touch? It asks with an empty sound, so a no leaves nothing in the console. Most browsers say yes when the player has clicked the game open; if not, the first touch anywhere wakes it. */
+  private async ask() { const N = navigator as any; let yes = !!N.userActivation?.hasBeenActive; if (!yes) try { if (N.getAutoplayPolicy) yes = N.getAutoplayPolicy('audiocontext') === 'allowed'; else { const a = new Audio('./a/snd/hush.mp3'); a.volume = .01; await a.play(); a.pause(); yes = true; } } catch { /* not before a touch */ } if (yes) { this.free = true; this.wake(); } }
+  private free = false;
   private wake() {
     if (this.dead || document.hidden) return; try {
       if (!this.ctx) { const C = window.AudioContext ?? (window as any).webkitAudioContext; if (!C) { this.dead = true; return; } this.ctx = new C({ latencyHint: 'interactive' }); this.desk = new Desk(this.ctx); this.volume(); const s = this.ctx.createBufferSource(); s.buffer = this.ctx.createBuffer(1, 1, 44100); s.connect(this.desk.out); s.start(); }
       if (this.ctx.state !== 'running') void this.ctx.resume().then(() => this.tune(), () => { }); else this.tune();
     } catch { /* it stays silent */ }
   }
-  private sleep(on: boolean) { const c = this.ctx; if (!c) return; try { void (on ? c.suspend() : c.resume()).catch(() => { }); } catch { /* never mind */ } }
+  private sleep(on: boolean) { const c = this.ctx; if (!c) { if (!on && this.free) this.wake(); return; } try { void (on ? c.suspend() : c.resume()).catch(() => { }); } catch { /* never mind */ } }
   /** from now on there is music: PRESS TO START (or the first touch of the board) */
   begin() { this.go = true; this.tune(); }
   /** the two sliders of the menu and the loudspeaker button */
