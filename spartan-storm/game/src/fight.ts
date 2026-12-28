@@ -120,9 +120,9 @@ export class Fight extends Container {
   }
   /** which second it is: the film says so; our own clock only bridges the time between its pictures, and takes over when it has stopped */
   private tick(dt: number) {
-    const f = this.film; if (this.step || this.own) { this.q += dt; return; } const rate = this.h.clock.rate; f.speed = rate; f.poke(); f.pull(); const real = dt / rate;
+    const f = this.film; if (this.step || this.own) { this.q += dt; return; } const rate = this.h.clock.rate, real = dt / rate; if (f.own) { if (!f.over) f.run(dt); } else { f.speed = rate; f.poke(); f.pull(); }
     if (f.over) { this.q = Math.max(this.q, f.time) + dt; return; } const t = f.time; this.slow = t === this.lost ? this.slow + real : 0; this.lost = t; if (this.slow > 1.5 || f.dead) { console.warn('the film stopped at', t); this.own = true; this.q = Math.max(this.q, this.D.TT); return; }
-    const want = this.q + dt, e = t - want; this.q = Math.abs(e) > .15 ? t : Math.max(this.q, want + e * .12);
+    if (f.own) { this.q = t; return; } const want = this.q + dt, e = t - want; this.q = Math.abs(e) > .15 ? t : Math.max(this.q, want + e * .12);
   }
   private say(q: number) {
     const D = this.D, L: [number, string][] = []; const film = (t: number) => t + D.hold.reduce((s, [a, h]) => s + (a < t - 1e-6 ? h : 0), 0);

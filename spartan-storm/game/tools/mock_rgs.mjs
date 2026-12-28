@@ -1,5 +1,6 @@
 // a stand-in for Stake's server with the real sample rounds of ../math/publish/sample, and a run of the game against it:
 //   node tools/mock_rgs.mjs <dir> <WxH> <out dir> <test>      test: play | open | replay | social | errors | country
+import { HEAD } from './csp.mjs';
 import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
 const [, , dir, size, out, test] = process.argv, root = path.resolve(dir), [w, h] = size.split('x').map(Number), S = path.resolve(process.env.SAMPLE || '../math/publish/sample'), T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', mp3: 'audio/mpeg', mp4: 'video/mp4', json: 'application/json' }; fs.mkdirSync(out, { recursive: true });
 const books = Object.fromEntries(['base', 'boost', 'random', 'night', 'flood', 'free'].map(m => [m, fs.readFileSync(`${S}/${m}.jsonl`, 'utf8').trim().split('\n').map(l => JSON.parse(l))])), COST = { base: 1, boost: 3, random: 90, night: 60, flood: 120, free: 240 };
@@ -14,7 +15,7 @@ const s = http.createServer((q, a) => {
       if (u === '/wallet/play') { if (round?.active) return send(a, 400, { code: 'ERR_VAL', message: 'round is open' }); const c = d.amount * COST[d.mode]; if (!COST[d.mode] || !conf.betLevels.includes(d.amount)) return send(a, 400, { code: 'ERR_VAL' }); if (c > bal) return send(a, 400, { code: 'ERR_IPB' }); bal -= c; const r = newRound(d.mode, d.amount); return send(a, 200, { balance: B(), round: r }); }
       if (u === '/wallet/end-round') { if (!round?.active) return send(a, 400, { code: 'ERR_VAL', message: 'nothing open' }); bal += round.payout; round.active = false; return send(a, 200, { balance: B() }); }
       if (u.startsWith('/bet/replay/')) { const m = u.split('/')[5], b = books[m][+u.split('/')[6] % books[m].length]; return send(a, 200, { state: b.events, payoutMultiplier: b.payoutMultiplier / 100, costMultiplier: COST[m] }); } send(a, 404, {}); }); return; }
-  let f = path.join(root, u); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(a);
+  let f = path.join(root, u); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', ...HEAD }); fs.createReadStream(f).pipe(a);
 }).listen(0);
 const P = s.address().port, b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, timeout: 120000, protocolTimeout: 600000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const p = await b.newPage(); p.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 300))); p.on('console', m => { const t = m.text(); if (/error|warn/.test(m.type()) && !/GPU stall|GroupMarker|BindGroup/i.test(t)) console.log(m.type(), t.slice(0, 200)); }); await p.setViewport({ width: w, height: h }); let k = 0; const shot = n => p.screenshot({ path: `${out}/${test}_${k++}_${n}.png` });

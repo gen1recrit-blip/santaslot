@@ -7,7 +7,7 @@ import { sm } from './clock'; import { social } from './words';
 export type Act = 'spin' | 'buy' | 'menu' | 'sound' | 'fast' | 'auto' | 'plus' | 'minus' | 'bets';
 export class Bar extends Container {
   st = { balance: '0.00', win: '0.00', won: false, bet: '1.00', balLabel: 'BALANCE', winLabel: 'WIN', betLabel: 'BET', boost: false, open: '' as '' | 'menu' | 'auto', running: false, noTurbo: false, noAuto: false, noBuy: false, count: 'SPINS', busy: false, turbo: false, sound: true, auto: 0, buy: true, canBuy: true };
-  private txt = new Txt(110); private btns = new Map<Act, Container>(); private icons = new Map<Act, Sprite>(); private pl!: Place; private turn = 9; private press_ = new Map<Act, number>(); private cnt = new Txt(24); private backs = new Map<Act, Sprite>(); private wing = true;
+  private txt = new Txt(240); private btns = new Map<Act, Container>(); private icons = new Map<Act, Sprite>(); private pl!: Place; private turn = 9; private press_ = new Map<Act, number>(); private cnt = new Txt(24); private backs = new Map<Act, Sprite>(); private wing = true;
   onAct: (a: Act) => void = () => { }; onHold: (a: Act, down: boolean) => void = () => { };
   constructor(private ui: Sheet) { super(); this.eventMode = 'passive'; }
   private spr(n: string, x: number, y: number, sx = 1, sy = sx) { const p = this.ui.pic(n), s = new Sprite(p.tex); s.anchor.set(p.ax, p.ay); s.position.set(x, y); s.scale.set(sx * p.k, sy * p.k); return s; }

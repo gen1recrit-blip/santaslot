@@ -1,7 +1,8 @@
 // films the game picture by picture (1/60 s each):  node tools/film.mjs <folder> <WxH> <out dir> <frames> <query> [what@frame,...]   what: spin | key:KeyC | js:...
+import { HEAD } from './csp.mjs';
 import http from 'http'; import fs from 'fs'; import path from 'path'; import puppeteer from 'puppeteer-core';
 const [, , dir, size, out, n, query, what] = process.argv, root = path.resolve(dir), [w, h] = size.split('x').map(Number), T = { html: 'text/html', js: 'text/javascript', webp: 'image/webp', mp3: 'audio/mpeg', json: 'application/json' }; fs.mkdirSync(out, { recursive: true });
-const s = http.createServer((q, a) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(a); }).listen(0);
+const s = http.createServer((q, a) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream', ...HEAD }); fs.createReadStream(f).pipe(a); }).listen(0);
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true, timeout: 120000, protocolTimeout: 600000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
 const p = await b.newPage(); p.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0, 300))); await p.setViewport({ width: w, height: h });
 await p.goto(`http://127.0.0.1:${s.address().port}/?step=1&tier=hd&${query || ''}&skip=1`, { waitUntil: 'load', timeout: 300000 }); await p.waitForFunction('window.SS&&window.SS.all', { timeout: 300000, polling: 300 });

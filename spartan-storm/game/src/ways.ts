@@ -21,7 +21,7 @@ precision highp float; in vec2 vUV; in vec4 vT; uniform sampler2D uTex; out vec4
   put(at: (x: number, y: number) => [number, number]) { const b = this.geometry.getBuffer('aPosition'), d = b.data as Float32Array, r = this.r; let o = 0; for (let j = 0; j <= this.ny; j++) for (let i = 0; i <= this.nx; i++) { const q = at(r[0] + (r[2] - r[0]) * i / this.nx, r[1] + (r[3] - r[1]) * j / this.ny); d[o++] = q[0]; d[o++] = q[1]; } b.update(); }
 }
 export class Ways extends Container {
-  private box = new Container(); private veil = new Sprite(Texture.WHITE); private txt = new Txt(60); private fx = new Layer('normal', 8); private shade = new Graphics().circle(0, 0, 1).fill(0x05050d); fight: Fight; private busy_ = false;
+  private box = new Container(); private veil = new Sprite(Texture.WHITE); private txt = new Txt(120); private fx = new Layer('normal', 8); private shade = new Graphics().circle(0, 0, 1).fill(0x05050d); fight: Fight; private busy_ = false;
   constructor(public h: WayHost) { super(); this.eventMode = 'none'; this.fight = new Fight(h); this.veil.tint = 0; this.veil.visible = false; this.addChild(this.veil, this.fx, this.txt, this.box); }
   /** a fight or a way in is on the screen: a tap hurries it */ get active() { return this.fight.running || this.busy_; }
   // ---------------------------------------------------------------- what the game calls

@@ -1,0 +1,3 @@
+// the rules Stake's pages come with (read from the live game, 28 Dec 2026), for every test server; local = the test's own stand-in server
+export const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' data: https://rgs.engine.io; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors *;";
+export const HEAD = { 'content-security-policy': CSP, 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'cross-origin-opener-policy': 'same-origin' };

@@ -22,7 +22,7 @@ const BLANK = [.3]; const glyph = (font: string, ch: string) => { const G = J().
 export function width(s: string, size: number, sp = .05, font: 'c' | 'f' = 'c') { let w = 0; for (const ch of s) w += (ch === ' ' ? .30 : glyph(font, ch)[0]) + sp; return Math.max(0, w - sp) * size; }
 let SH: Shader | null = null;
 export function textShader() { return SH ??= Shader.from({ gl: { vertex: VS, fragment: FS, name: 'letters' }, resources: { uTex: src('ui/sdf_0.webp') } }); }
-const F = 12;
+const F = 12; /** letters that found no room (tests look at it: it has to stay 0) */ export const lost = { n: 0 };
 export class Txt extends Mesh<Geometry, Shader> {
   private data: Float32Array; private buf: Buffer; private used = 0; private q = 0; private cap: number; key = '';
   constructor(cap = 48) {
@@ -32,7 +32,7 @@ export class Txt extends Mesh<Geometry, Shader> {
     this.data = data; this.buf = buf; this.cap = cap; this.eventMode = 'none'; this.cullable = false;
   }
   private quad(font: 'c' | 'f', ch: string, x: number, base: number, size: number, y: number, gold: number, out: number, col: RGB, a: number) {
-    const g = glyph(font, ch), I = info(); if (g.length < 3 || this.q >= this.cap) return; const px = J().fonts[font].px, w = g[3] / px * size, h = g[4] / px * size, x0 = x + g[1] * size, y0 = base - g[2] * size, u0 = g[5] / I.W, v0 = g[6] / I.H, u1 = (g[5] + g[3]) / I.W, v1 = (g[6] + g[4]) / I.H, D = this.data; let o = this.q++ * 4 * F;
+    const g = glyph(font, ch), I = info(); if (g.length < 3) return; if (this.q >= this.cap) { lost.n++; return; } const px = J().fonts[font].px, w = g[3] / px * size, h = g[4] / px * size, x0 = x + g[1] * size, y0 = base - g[2] * size, u0 = g[5] / I.W, v0 = g[6] / I.H, u1 = (g[5] + g[3]) / I.W, v1 = (g[6] + g[4]) / I.H, D = this.data; let o = this.q++ * 4 * F;
     const top = y - size * .36, k = 1 / (size * .72), ci = font === 'c' ? 0 : 1, V = [[x0, y0, u0, v0], [x0 + w, y0, u1, v0], [x0 + w, y0 + h, u1, v1], [x0, y0 + h, u0, v1]];
     for (const [X, Y, U, T] of V) { D[o] = X; D[o + 1] = Y; D[o + 2] = U; D[o + 3] = T; D[o + 4] = gold; D[o + 5] = (Y - top) * k; D[o + 6] = ci; D[o + 7] = out; D[o + 8] = col[0]; D[o + 9] = col[1]; D[o + 10] = col[2]; D[o + 11] = a; o += F; }
   }

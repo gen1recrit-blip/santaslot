@@ -1,0 +1,1 @@
+(() => { const o = {}; for (const [n, i, k, q, d, c] of window.BAD) { for (let p = 0; p < d.length; p += 4) if (Math.abs(d[p] - c[p]) + Math.abs(d[p + 1] - c[p + 1]) + Math.abs(d[p + 2] - c[p + 2]) > 120) { const X = p / 4 % 344, Y = Math.floor(p / 4 / 344), h = Math.floor(X / 57.4) + ',' + Math.floor(Y / 58); o[h] = (o[h] || 0) + 1; } } return JSON.stringify(o); })()

@@ -17,7 +17,7 @@ export interface Hooks { shake(a: number, k: number): void; sound(n: string, o?:
 /** how long a win is shown: two numbers that meet need longer than one, a big amount stays up longer */
 export function winTime(e: Win) { const n = e.wilds.filter(w => w.m > 1).length + (e.step > 1 ? 1 : 0), fat = e.amt >= 10000; return n === 0 ? 1.10 : n === 1 ? (fat ? 2.6 : 1.95) : .96 + .22 * (n - 1) + .80 + (fat ? 1.62 : .84); }
 export class Board extends Container {
-  plate = new Sprite(Texture.EMPTY); frame = new Container(); innG = new Container(); inn = new Layer('normal', 36); front = new Layer('normal', 12); mask_ = new Graphics(); glow = new Layer('add'); top = new Layer('normal', 24); fx = new Layer('normal', 8); fxg = new Graphics(); wtxt = new Txt(96); num = new Txt(64);
+  plate = new Sprite(Texture.EMPTY); frame = new Container(); innG = new Container(); inn = new Layer('normal', 36); front = new Layer('normal', 12); mask_ = new Graphics(); glow = new Layer('add'); top = new Layer('normal', 24); fx = new Layer('normal', 8); fxg = new Graphics(); wtxt = new Txt(160); num = new Txt(120);
   grid: Cell[][] = []; mode: Mode = 'base'; private words: Word[] = []; private gone: Gone[] = []; private goneT = 9; private clipped = false; foot: Record<string, number> = {}; private live = new Set<object>();
   /** things that belong to a mode (wave under a floating wild, iron corners on a locked one) hang themselves in here */
   under?: (l: Layer, x: number, y: number, t: number, k: number, key: number) => void; over?: (l: Layer, x: number, y: number, t: number, k: number, key: number) => void; wildAt?: (i: number, j: number, t: number) => { x: number; y: number; z: number };

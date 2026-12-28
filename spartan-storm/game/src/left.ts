@@ -3,7 +3,7 @@ import { Container } from 'pixi.js';
 import type { Place } from './layout';
 import { gold, Txt, width, type Word } from './text';
 export class Left extends Container {
-  private t = new Txt(60); private pop = 9; private n = 0; step = 1; private on_ = false; pl!: Place;
+  private t = new Txt(80); private pop = 9; private n = 0; step = 1; private on_ = false; pl!: Place;
   constructor() { super(); this.addChild(this.t); this.eventMode = 'none'; }
   show(n: number, step: number, pop = true) { const ch = n !== this.n || step !== this.step || !this.on_; this.n = n; this.step = step; this.on_ = true; if (pop && ch) this.pop = 0; this.draw(); }
   hide() { this.on_ = false; this.t.set([], 'x'); }

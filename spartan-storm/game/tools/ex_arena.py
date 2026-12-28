@@ -22,7 +22,8 @@ class Day:
     def sky(s):
         import tv_comp2 as T; w=2496; sk=cv2.GaussianBlur((T.skyplate(TV+'m_sky.png',W)*255).astype(np.uint8),(0,0),1.2); al=cv2.GaussianBlur(cv2.resize(cv2.imread(TV+'m_sky.png',-1)[...,3],(w,H),interpolation=cv2.INTER_AREA),(0,0),1.2); A=Atlas('day_sky',.8,1024)
         for n,(x0,y0,x1,y1) in dict(cloud0=(680,0,1346,150),cloud1=(1440,0,2024,166),cloud2=(1228,180,1560,294)).items():
-            a=al[y0:y1,x0:x1]; m=(a>250).astype(np.uint8); c=sk[y0:y1,x0:x1].copy(); near=cv2.distanceTransformWithLabels(1-m,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)[1]; ys,xs=np.where(m>0); lut=np.zeros((near.max()+1,2),int); lut[near[ys,xs]]=np.stack([ys,xs],1); q=lut[near]; c=c[q[...,0],q[...,1]]          # the cloud's own colour right out to its edge, no sky in it
+            a=al[y0:y1,x0:x1]; nn,LB,ST,_=cv2.connectedComponentsWithStats((a>0).astype(np.uint8)); a=np.where(np.isin(LB,[i for i in range(1,nn) if ST[i,4]>2500]),a,0).astype(np.uint8) # no corner of the next cloud
+            m=(a>250).astype(np.uint8); c=sk[y0:y1,x0:x1].copy(); near=cv2.distanceTransformWithLabels(1-m,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)[1]; ys,xs=np.where(m>0); lut=np.zeros((near.max()+1,2),int); lut[near[ys,xs]]=np.stack([ys,xs],1); q=lut[near]; c=c[q[...,0],q[...,1]]          # the cloud's own colour right out to its edge, no sky in it
             im=np.dstack([cv2.multiply(c,cv2.merge([a]*3),scale=1/255),a]); im=cv2.resize(im,None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA); A.add(n,im,im.shape[1]/2,0)
         fr=(al[:s.TH]<2)&(cv2.erode((al[:s.TH]<2).astype(np.uint8),np.ones((9,9)))>0); g=np.stack([np.median(sk[y][fr[y]],0) if fr[y].any() else sk[y,0] for y in range(s.TH)]); im=np.dstack([np.repeat(g[:,None].astype(np.uint8),8,1),np.full((s.TH,8),255,np.uint8)]); A.add('grad',im,0,0); A.extra['h']=s.TH; A.save(OUT)
 def modes():

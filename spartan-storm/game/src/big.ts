@@ -10,7 +10,7 @@ import { gold, Txt, width, type Word } from './text';
 import type { Knight } from './knights';
 const HIT = .755, STOP = .15, OFF = .20, LAND = 1.45, DUR = 5.6, ZF = 1 / 1.15;
 export class BigWin extends Container {
-  dim = new Sprite(Texture.WHITE); fig = new Container(); men = new Container(); shade = new Layer('normal', 2); fx = new Layer('normal', 90); txt = new Txt(80); flash = new Sprite(Texture.WHITE); private m: { b?: Morph; g?: Morph } = {}; private c: any = {}; ready = false; private skip = 0; active = false; /** the standing knights: they step out of the dark with the show */ men0?: Container; pl!: Place; 
+  dim = new Sprite(Texture.WHITE); fig = new Container(); men = new Container(); shade = new Layer('normal', 2); fx = new Layer('normal', 90); txt = new Txt(128); flash = new Sprite(Texture.WHITE); private m: { b?: Morph; g?: Morph } = {}; private c: any = {}; ready = false; private skip = 0; active = false; /** the standing knights: they step out of the dark with the show */ men0?: Container; pl!: Place; 
   constructor(private clock: Clock, private ui: Sheet, private puff: Sheet, private shake: (a: number, k: number) => void, private snd: (n: string, stop?: boolean) => void, private money: (hundredths: number) => string) {
     super(); this.dim.tint = 0; this.flash.tint = 0xfff0d6; this.fig.addChild(this.shade, this.men, this.fx); this.addChild(this.dim, this.fig, this.flash, this.txt); this.visible = false; this.eventMode = 'none';
   }
