@@ -25,7 +25,7 @@ async function boot() {
     const S = start; beat(0); app.renderer.render(app.stage); intro?.fill(1); intro?.open(); if (!Q.has('step')) void (intro?.over ?? Promise.resolve()).then(() => pace.run(dt => beat(dt), draw));
     await get(second); S.leaps(); laid();
   } else { await get(second); laid(); app.renderer.render(app.stage); }
-  const learnt = (async () => { await ahead.ready(); while (rehearsal(app.renderer as any)) { draw(); await breath(); } })(); void snd.load(on); await get(rest); await learnt; if (men_) start?.sharp();
+  const learnt = (async () => { await ahead.ready(); while (rehearsal(app.renderer as any)) { draw(); await breath(); } })(); void snd.load(on); await get(rest); const film0 = Fight.early(); let film1 = false; void film0?.then(() => { film1 = true; }, () => { }); await learnt; if (men_) start?.sharp();
   for (const s of [frame, sym, wins]) s.ready();
   // ---------------------------------------------------------------- the game
   let sh = 0, shk = 8, sht = 0; const shake = (a: number, k: number) => { if (a > sh) { sh = a; shk = k; } }, cash = (v: number): string => money.win(money.cash(v, game.bet)), board: Board = new Board(show, sym, wins, ui, puff, frame, { shake, sound: (n, o) => snd.play(n, o?.n ? 1 + .06 * (o.n - 1) : 1), money: cash, strike: () => { }, land: () => { } }), ctl = new Bar(ui), logo = new Sprite(name.pic('stack').tex), stage: { black?: Knight; gold?: Knight; place: Place } = { place: pl }, plate = src(TIER + '/day_plate.webp');
@@ -91,10 +91,11 @@ async function boot() {
     built = true; root.addChild(start); men.renderable = false; board.grid = g0.map(c => c.map(() => '')); board.rest();
     way.board = dy => { if (dy === null) { board.position.y = pl.board.y; board.setLoose(false); look(); return; } if (!board.loose) board.setLoose(true); board.position.y = pl.board.y + dy * pl.board.s; };
     way.symbols = () => board.reveal({ t: 'reveal', mode: 'base', grid: g0 } as any); way.knights = (b, g) => { men.renderable = true; const B = stage.black, G = stage.gold; if (G) G.f = g; if (B) { B.f = b; void show.run(5 / 24).then(() => { if (pl.knights && !game.busy && !B.acting) B.play('s', 50, 95, 23, () => { B.dustAt(88); snd.play('sword_sand'); }); }); } };
-    way.done = () => { start = null; logo.visible = false; pace.rest(600); ready(); }; laid(); start.real = 1; start.full = true;
+    way.done = () => { start = null; logo.visible = false; pace.rest(600); ready(); }; laid(); start.real = 1;
+    /* a fast line has the first film by now: once through the player with it. Nobody waits for a slow one */ if (film0 && !Q.has('step')) { await Promise.race([film0.catch(() => { }), new Promise(r => setTimeout(r, 900))]); if (film1) await Promise.race([ways.fight.warm(), new Promise(r => setTimeout(r, 2500))]); } start.full = true;
   } else ready();
   // the rest comes in while nobody plays, and stays: from then on no round has to wait for anything. A device with very little memory keeps what the bonuses need and fetches the rest when it is asked for
-  void (async () => { try { const sounds = snd.more(); await hold([...Scene.all('day', pl), ...rest]); await Fight.quiet(); for (const k of ['night', 'flood', 'free']) await hold(Scene.all(k, pl)); await sounds; if (((navigator as any).deviceMemory ?? 8) > 2) await hold([...BigWin.files(), ...Steps.files(!PHONE || pl.kind !== 'port'), ...BuyMenu.files()]); } catch (e) { console.warn('later pictures', e); } if (!server || Q.has('step')) (globalThis as any).SS.all = performance.now() - T0; })();
+  void (async () => { try { const sounds = snd.more(); await hold([...Scene.all('day', pl), ...rest]); await Fight.quiet(); if (!Q.has('step') && !game.busy) await ways.fight.warm(); for (const k of ['night', 'flood', 'free']) await hold(Scene.all(k, pl)); await sounds; if (((navigator as any).deviceMemory ?? 8) > 2) await hold([...BigWin.files(), ...Steps.files(!PHONE || pl.kind !== 'port'), ...BuyMenu.files()]); } catch (e) { console.warn('later pictures', e); } if (!server || Q.has('step')) (globalThis as any).SS.all = performance.now() - T0; })();
   void gold; void ({} as Book); void ({} as Bonus);
 }
 void boot();

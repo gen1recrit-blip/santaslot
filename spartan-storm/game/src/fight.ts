@@ -4,8 +4,8 @@ import { type Application, Container, Geometry, Mesh, Shader, Sprite, Texture, t
 import { glsl, rehearse } from './prog';
 import type { Board } from './board'; import type { Bonus, Pos } from './book';
 import { clamp, sm, TW, type Clock } from './clock';
-import { CutFilm, fetchFilm } from './cutfilm';
-import { drop, hold, loadAll, type Pic, renderer, Sheet, src, TIER } from './files';
+import { CutFilm, fetchFilm } from './cutfilm'; import { canReel } from './reel';
+import { breath, drop, hold, loadAll, type Pic, renderer, Sheet, src, TIER } from './files';
 import type { Knight } from './knights'; import { Layer } from './layer'; import { CX, CY, type Place } from './layout'; import type { Scene } from './scene';
 import J from './fight.json';
 /** the red and black picture of the moment the sword lands, as in the film. false: the stab is shown without it */
@@ -60,6 +60,9 @@ export class Fight extends Container {
   private static get wide() { return innerWidth * (renderer()?.resolution ?? 1); }
   /** in the quiet time after the start */
   static async quiet() { for (const m of ['night', 'flood', 'free'] as Bonus[]) { await hold(Fight.pictures(m)); await fetchFilm(Fight.movie(m, Fight.wide)); } }
+  /** the very first picture of a film costs a phone a tenth of a second: it goes through the player once before he plays. false: not here yet */
+  static early() { return canReel() ? fetchFilm(Fight.movie('night', Fight.wide)) : null; }
+  async warm() { if (!canReel() || this.have || this.warm_) return; this.warm_ = true; try { await this.film.load(Fight.movie('night', Fight.wide)); await breath(); } catch { /* the fight tries again */ } if (!this.have) this.film.unload(); } private warm_ = false;
   sheet(n: string) { return this.sheets[n]; }
   /** the book says there will be a fight, and who wins it */
   prepare(m: Bonus): Promise<void> {
