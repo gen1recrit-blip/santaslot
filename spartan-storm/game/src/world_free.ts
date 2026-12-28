@@ -1,19 +1,21 @@
 /** FIGHT FOR FREEDOM (blender/free_scene.py, free_film.py): the green arena of the dead. Both ghosts float behind their own swords, hands empty; souls rise; a beaten challenger is struck by a swarm of souls, turns to gold and is bolted down with iron corners. */
 import { Container, Geometry, Mesh, Shader, Texture, UniformGroup } from 'pixi.js';
+import { glsl, rehearse } from './prog';
 import type { Beaten } from './book'; import { clamp, TW } from './clock'; import { MAN, Sheet, type Pic, TIER } from './files'; import { rng } from './gen'; import { Layer } from './layer'; import { BRD, CX, CY, type Place } from './layout'; import { Fires } from './lights'; import { type Ctx, World, WORLDS } from './worlds';
 const VS = `#version 300 es
 in vec2 aPosition; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix; uniform vec4 uColor; uniform vec4 uWorldColorAlpha; out vec2 vP; out vec4 vT;
 void main(){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; gl_Position=vec4((m*vec3(aPosition,1.0)).xy,0.0,1.0); vP=aPosition; vT=uColor*uWorldColorAlpha; }`;
+const P_GHOST = glsl(VS, `#version 300 es
+precision highp float; in vec2 vP; in vec4 vT; out vec4 finalColor; uniform sampler2D uTex; uniform vec4 uR; uniform vec4 uB; uniform float uH; uniform vec4 uG;
+void main(){          // uG: time, phase, sway of the whole, how solid. He waves more the further down, and ends in the air
+  float v=vP.y/uH,c=clamp(v,0.,1.),a=1.2+17.*pow(clamp((c-.5)/.5,0.,1.),1.6); vec2 q=(vec2(vP.x+a*sin(vP.y/64.-uG.x*3.+uG.y)+5.*(1.-c)*uG.z,vP.y)-uB.xy)/uB.zw;
+  float e=.91+.022*sin(vP.x/30.+uG.x*2.2+uG.y)+.022*sin(vP.x/13.-uG.x*3.1); if(q.x<=0.||q.y<=0.||q.x>=1.||q.y>=1.) discard; finalColor=texture(uTex,uR.xy+q*uR.zw)*(clamp((e-v)/.24,0.,1.)*uG.w)*vT; }`, 'ghost');
 /** one ghost: a flat picture that waves */
 class Ghost extends Mesh<Geometry, Shader> {
   private u: any;
   constructor(p: Pic, size: number[], private ph: number) {
     const [w, h] = size, m = 40, f = p.tex.frame, S = p.tex.source, k = p.k, x0 = w / 2 - p.ax * p.w * k, y0 = -p.ay * p.h * k, g = new UniformGroup({ uR: { value: new Float32Array([f.x / S.width, f.y / S.height, f.width / S.width, f.height / S.height]), type: 'vec4<f32>' }, uB: { value: new Float32Array([x0, y0, f.width * k, f.height * k]), type: 'vec4<f32>' }, uH: { value: h, type: 'f32' }, uG: { value: new Float32Array(4), type: 'vec4<f32>' } });
-    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array([-m, -m, w + m, -m, w + m, h + m, -m, h + m]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }) as any, shader: Shader.from({ gl: { vertex: VS, fragment: `#version 300 es
-precision highp float; in vec2 vP; in vec4 vT; out vec4 finalColor; uniform sampler2D uTex; uniform vec4 uR; uniform vec4 uB; uniform float uH; uniform vec4 uG;
-void main(){          // uG: time, phase, sway of the whole, how solid. He waves more the further down, and ends in the air
-  float v=vP.y/uH,c=clamp(v,0.,1.),a=1.2+17.*pow(clamp((c-.5)/.5,0.,1.),1.6); vec2 q=(vec2(vP.x+a*sin(vP.y/64.-uG.x*3.+uG.y)+5.*(1.-c)*uG.z,vP.y)-uB.xy)/uB.zw;
-  float e=.91+.022*sin(vP.x/30.+uG.x*2.2+uG.y)+.022*sin(vP.x/13.-uG.x*3.1); if(q.x<=0.||q.y<=0.||q.x>=1.||q.y>=1.) discard; finalColor=texture(uTex,uR.xy+q*uR.zw)*(clamp((e-v)/.24,0.,1.)*uG.w)*vT; }`, name: 'ghost' }, resources: { uTex: S, gh: g } }) as any });
+    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array([-m, -m, w + m, -m, w + m, h + m, -m, h + m]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }) as any, shader: Shader.from({ gl: P_GHOST, resources: { uTex: S, gh: g } }) as any });
     this.u = (g as any).uniforms; this.eventMode = 'none'; this.cullable = false; this.pivot.set(w / 2, h);
   }
   rest() { (this.shader!.resources as any).uTex = Texture.EMPTY.source; }
@@ -75,3 +77,4 @@ export class Free extends World {
   async ending() { this.gone = 0; }
 }
 WORLDS.free = Free;
+rehearse(() => new Ghost({ tex: Texture.WHITE, ax: 0, ay: 0, k: 1, w: 1, h: 1 }, [1, 1], 0));

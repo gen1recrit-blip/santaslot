@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPARTAN STORM</title>
+<meta name="claude:search" content="Spartan Storm, a playable test build of a 6 by 5 Greek and gladiator themed slot game in a bright cartoon style, with a speed test that plays by itself and writes down how smoothly the game runs.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a4aa6">
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a3f98;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;position:fixed;inset:0}
+canvas{display:block;position:absolute;left:0;top:0;outline:none}
+#safe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#box{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;background:#0a3f98;color:#fff;font:600 18px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#box h1{margin:0;font-size:28px;line-height:1.2} #box p{margin:0;max-width:26em}
+#box button{border:3px solid #1d0f18;border-radius:14px;background:#ffc93c;color:#1d0f18;font:800 22px system-ui,-apple-system,sans-serif;padding:14px 34px;cursor:pointer}
+#box button+p{margin-top:22px}
+#tag{position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:98;background:#1d0f18;color:#fff;font:600 12px system-ui,-apple-system,sans-serif;padding:3px 10px;border-radius:9px;pointer-events:none;display:none}
+</style>
+</head>
+<body><div id="safe"></div>
+<div id="box"><h1>Spartan Storm</h1><button id="play">PLAY</button><p id="say">The speed test plays by itself for about 3 minutes and writes down every freeze. Keep the page open and in front.</p><button id="go">SPEED TEST</button></div><div id="tag"></div>
+<script src="./rec.js"></script><script src="./run.js"></script></body>
+</html>

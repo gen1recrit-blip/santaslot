@@ -1,6 +1,7 @@
 /** THE WAYS INTO THE BONUSES (blender/into_bonus.py): the iron gate, the shield bash and the arena doors; the words inside a bonus; and the way back. Everything is measured in the films' own 1080 lines. */
 import { Container, Geometry, Graphics, Matrix, Mesh, RenderTexture, Shader, Sprite, Texture } from 'pixi.js';
-import type { Bonus, Mode, Pos } from './book'; import { back, clamp, sm, TW } from './clock'; import { Fight, type Host, words } from './fight'; import { type Pic, src } from './files'; import { Layer } from './layer'; import { BRD, CX, CY } from './layout'; import { gold, Txt } from './text';
+import { glsl, rehearse } from './prog';
+import type { Bonus, Mode, Pos } from './book'; import { back, clamp, sm, TW } from './clock'; import { Fight, type Host, words } from './fight'; import { type Pic, src } from './files'; import { Layer } from './layer'; import { BRD, CX, CY } from './layout'; import { gold, Txt, width } from './text';
 export interface WayHost extends Host {
   /** the screen is covered (or about to fade): the place changes now, by the time the promise is done it can be seen. The game calls it with the bonus, and with 'base' at the end */ swap: (m: Mode) => void | Promise<void>;
   /** N SPINS LEFT stands under the board (0 spins: it goes) */ spins: (n: number, step: number) => void; shake: (a: number, k: number) => void;
@@ -10,12 +11,13 @@ const seg = (u: number, a: number, b: number) => clamp((u - a) / (b - a)), mixn 
 const VS = `#version 300 es
 in vec2 aPosition; in vec2 aUV; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix; uniform vec4 uColor; uniform vec4 uWorldColorAlpha; out vec2 vUV; out vec4 vT;
 void main(){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; gl_Position=vec4((m*vec3(aPosition,1.0)).xy,0.0,1.0); vUV=aUV; vT=uColor*uWorldColorAlpha; }`;
+const P_DOOR = glsl(VS, `#version 300 es
+precision highp float; in vec2 vUV; in vec4 vT; uniform sampler2D uTex; out vec4 finalColor; void main(){ vec4 t=vT; finalColor=texture(uTex,vUV)*t; }`, 'door');
 /** a picture on a door: a grid of points, put in its place in space for every picture of the show */
 class Board3 extends Mesh<Geometry, Shader> {
   constructor(private nx: number, private ny: number, p: Pic, private r: number[]) {
     const n = (nx + 1) * (ny + 1), uv: number[] = [], ix: number[] = [], f = p.tex.frame, S = p.tex.source, x0 = -p.ax * p.w * p.k, y0 = -p.ay * p.h * p.k; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = r[0] + (r[2] - r[0]) * i / nx, y = r[1] + (r[3] - r[1]) * j / ny; uv.push((f.x + clamp((x - x0) / p.k, .5, f.width - .5)) / S.width, (f.y + clamp((y - y0) / p.k, .5, f.height - .5)) / S.height); if (i < nx && j < ny) { const a = j * (nx + 1) + i; ix.push(a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1); } }
-    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array(n * 2), aUV: new Float32Array(uv) }, indexBuffer: new Uint16Array(ix) }) as any, shader: Shader.from({ gl: { vertex: VS, fragment: `#version 300 es
-precision highp float; in vec2 vUV; in vec4 vT; uniform sampler2D uTex; out vec4 finalColor; void main(){ vec4 t=vT; finalColor=texture(uTex,vUV)*t; }`, name: 'door' }, resources: { uTex: S } }) as any }); this.eventMode = 'none'; this.cullable = false;
+    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array(n * 2), aUV: new Float32Array(uv) }, indexBuffer: new Uint16Array(ix) }) as any, shader: Shader.from({ gl: P_DOOR, resources: { uTex: S } }) as any }); this.eventMode = 'none'; this.cullable = false;
   }
   /** at(x, y): a point of the picture -> a point of the screen */
   put(at: (x: number, y: number) => [number, number]) { const b = this.geometry.getBuffer('aPosition'), d = b.data as Float32Array, r = this.r; let o = 0; for (let j = 0; j <= this.ny; j++) for (let i = 0; i <= this.nx; i++) { const q = at(r[0] + (r[2] - r[0]) * i / this.nx, r[1] + (r[3] - r[1]) * j / this.ny); d[o++] = q[0]; d[o++] = q[1]; } b.update(); }
@@ -33,6 +35,14 @@ export class Ways extends Container {
     const swap = async () => { if (swapped) return; swapped = true; if (f.running) f.end(); const B = h.board; B.grid = []; B.begin(); B.end(); h.spins(spins, 1); try { await Promise.race([Promise.resolve(h.swap(m)), new Promise(r => setTimeout(r, 9000))]); } catch (e) { console.error(e); } };
     try { if (m === 'night' && f.sheet('gate')) await this.gate(swap); else if (m === 'flood' && f.sheet('shield')) await this.bash(swap); else if (m === 'free' && f.sheet('doors')) await this.doors(swap); else await swap(); } catch (e) { console.error(e); await swap(); }
     for (const c of this.box.removeChildren()) { if (c instanceof Board3) (c.shader!.resources as any).uTex = src(''); if (c !== this.shade) c.destroy(); } this.box.visible = false; f.release(); await h.clock.run(.5); this.busy_ = false; h.touch(false);
+  }
+  /** the bonus stands ready: its name, its spins and PRESS TO START on the darker board. Nothing goes on until he presses */
+  waiting = false; private gone = false; go(): boolean { if (!this.waiting) return false; if (!this.gone) { this.gone = true; this.h.snd.play('press'); } return true; }
+  async ask(m: Bonus, n: number) {
+    const h = this.h, N = words(m); this.waiting = true; this.gone = false; h.touch(true); let out = -1; await h.clock.loop((q, dt) => {
+      const a = sm(q / .22), z = back(Math.min(1, q / .30)); if (this.gone && q > .12 && out < 0) out = 0; if (out >= 0) out += dt; const al = out < 0 ? 1 : 1 - sm(out / .22), p = clamp((q - .45) / .18), wide = Math.min(1, 900 / Math.max(width(N[0][0], 118), width(N[1][0], 118)));
+      this.dark(.5 * a * al); this.txt.set([gold(N[0][0], 118 * wide, 960, 330, z, al), gold(N[1][0], 118 * wide, 960, 330 + 124 * wide, z, al), ...(n > 0 ? [gold(n + ' SPINS', 84, 960, 590, back(clamp((q - .15) / .25)), al)] : []), ...(p > 0 ? [gold('PRESS TO START', 72, 960, 742, back(p) * (1 + .045 * Math.sin(Math.max(0, q - .63) * 3.6)), al)] : [])]); return out >= .22;
+    }); this.plain(); this.waiting = false; h.touch(false);
   }
   /** back to the arena by day: a plain fade from the last picture of the bonus */
   async leave() {
@@ -100,3 +110,4 @@ export class Ways extends Container {
     }, [[SHUT, 'doors_shut'], [OPEN, 'doors_open']]);
   }
 }
+rehearse(() => new Board3(1, 1, { tex: Texture.WHITE, ax: 0, ay: 0, k: 1, w: 1, h: 1 }, [0, 0, 1, 1]));

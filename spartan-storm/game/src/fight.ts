@@ -1,10 +1,11 @@
 /** THE FIGHT ON THE WHOLE SCREEN (blender/film.py fight()): the gates open, board and bar leave, the two knights jump in and fight, the name of the bonus is slammed on.
  *  The knights are a film with holes (cutfilm.ts, made by tools/ex_fight.py); the arena behind them, the camera, the red picture of the stab and the name are live. The film is the master: everything here is worked out from the second it is at. */
-import { type Application, Container, Geometry, Graphics, Mesh, Shader, Sprite, Texture, UniformGroup } from 'pixi.js';
+import { type Application, Container, Geometry, Mesh, Shader, Sprite, Texture, type TextureSource, UniformGroup } from 'pixi.js';
+import { glsl, rehearse } from './prog';
 import type { Board } from './board'; import type { Bonus, Pos } from './book';
 import { clamp, sm, TW, type Clock } from './clock';
 import { CutFilm, fetchFilm } from './cutfilm';
-import { breath, drop, keep, load, type Pic, renderer, Sheet, src, TIER, upload } from './files';
+import { drop, hold, loadAll, type Pic, renderer, Sheet, src, TIER } from './files';
 import type { Knight } from './knights'; import { Layer } from './layer'; import { CX, CY, type Place } from './layout'; import type { Scene } from './scene';
 import J from './fight.json';
 /** the red and black picture of the moment the sword lands, as in the film. false: the stab is shown without it */
@@ -22,16 +23,18 @@ in vec2 aPosition; in vec2 aUV; in vec3 aMore; uniform mat3 uProjectionMatrix; u
 void main(){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; gl_Position=vec4((m*vec3(aPosition,1.0)).xy,0.0,1.0); vUV=aUV; vM=aMore; vT=uColor*uWorldColorAlpha; }`;
 const flatGeo = (n: number) => new Geometry({ attributes: { aPosition: new Float32Array(n * 8), aUV: new Float32Array(n * 8), aMore: new Float32Array(n * 12) }, indexBuffer: new Uint16Array(Array.from({ length: n }, (_, i) => [0, 1, 2, 0, 2, 3].map(k => k + i * 4)).flat()) });
 type M = Mesh<Geometry, Shader>; const attr = (m: M, n: string, d: number[]) => { const b = m.geometry.getBuffer(n); (b.data as Float32Array).set(d); b.update(); };
+const P_FIGHTDIM = glsl(VS, `#version 300 es
+precision highp float; in vec2 vUV; in vec4 vT; uniform vec4 uD; out vec4 finalColor; void main(){ vec2 d=(vUV-uD.xy)*uD.zw; float a=clamp(.60*exp(-dot(d,d)*1.1)+.16,0.,1.)*vT.a; finalColor=vec4(0.,0.,0.,a); }`, 'fightdim');
 /** the arena goes darker behind the name, the knights stay in the light */
-const makeDim = () => { const ug = new UniformGroup({ uD: { value: new Float32Array(4), type: 'vec4<f32>' as const } }), m = new Mesh({ geometry: flatGeo(1) as any, shader: Shader.from({ gl: { vertex: VS, fragment: `#version 300 es
-precision highp float; in vec2 vUV; in vec4 vT; uniform vec4 uD; out vec4 finalColor; void main(){ vec2 d=(vUV-uD.xy)*uD.zw; float a=clamp(.60*exp(-dot(d,d)*1.1)+.16,0.,1.)*vT.a; finalColor=vec4(0.,0.,0.,a); }`, name: 'fightdim' }, resources: { dim: ug } }) as any }) as M; return { m, u: (ug as any).uniforms.uD as Float32Array }; };
+const makeDim = () => { const ug = new UniformGroup({ uD: { value: new Float32Array(4), type: 'vec4<f32>' as const } }), m = new Mesh({ geometry: flatGeo(1) as any, shader: Shader.from({ gl: P_FIGHTDIM, resources: { dim: ug } }) as any }) as M; return { m, u: (ug as any).uniforms.uD as Float32Array }; };
+const P_FIGHTNAME = glsl(VS, `#version 300 es
+precision highp float; in vec2 vUV; in vec3 vM; in vec4 vT; uniform sampler2D uTex; uniform vec2 uB; out vec4 finalColor; void main(){ vec4 c=texture(uTex,vUV); if(uB.y>0.){ float d=(vM.z-uB.x)/52.; c.rgb=min(c.rgb+exp(-d*d)*texture(uTex,vM.xy).a*.85*c.a,vec3(c.a)); } finalColor=c*vT; }`, 'fightname');
 /** a word of the name, with a band of light that crosses its face now and then */
 class Name extends Mesh<Geometry, Shader> {
   private u: any;
   constructor(p: Pic, m: Pic) {
     const ug = new UniformGroup({ uB: { value: new Float32Array(2), type: 'vec2<f32>' as const } });
-    super({ geometry: flatGeo(1) as any, shader: Shader.from({ gl: { vertex: VS, fragment: `#version 300 es
-precision highp float; in vec2 vUV; in vec3 vM; in vec4 vT; uniform sampler2D uTex; uniform vec2 uB; out vec4 finalColor; void main(){ vec4 c=texture(uTex,vUV); if(uB.y>0.){ float d=(vM.z-uB.x)/52.; c.rgb=min(c.rgb+exp(-d*d)*texture(uTex,vM.xy).a*.85*c.a,vec3(c.a)); } finalColor=c*vT; }`, name: 'fightname' }, resources: { uTex: p.tex.source, band: ug } }) as any });
+    super({ geometry: flatGeo(1) as any, shader: Shader.from({ gl: P_FIGHTNAME, resources: { uTex: p.tex.source, band: ug } }) as any });
     this.u = (ug as any).uniforms; this.eventMode = 'none'; const uv = (q: Pic) => { const f = q.tex.frame, S = q.tex.source; return [f.x / S.width, f.y / S.height, (f.x + f.width) / S.width, (f.y + f.height) / S.height]; }, x0 = -p.ax * p.w * p.k, y0 = -p.ay * p.h * p.k, x1 = x0 + p.w * p.k, y1 = y0 + p.h * p.k, a = uv(p), b = uv(m), mx = -m.ax * m.w * m.k, my = -m.ay * m.h * m.k, U = (x: number) => b[0] + (x - mx) / (m.w * m.k) * (b[2] - b[0]), V = (y: number) => b[1] + (y - my) / (m.h * m.k) * (b[3] - b[1]);
     // xx in the film: across the picture 1740 wide, leaning
     this.at = (cy: number) => { const X = (x: number, y: number) => (x + 580) * 1.5 + (y + 410 + cy) * 1.5 * .55; attr(this, 'aPosition', [x0, y0, x1, y0, x1, y1, x0, y1]); attr(this, 'aUV', [a[0], a[1], a[2], a[1], a[2], a[3], a[0], a[3]]); attr(this, 'aMore', [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].flatMap(([x, y]) => [U(x), V(y), X(x, y)])); };
@@ -39,28 +42,31 @@ precision highp float; in vec2 vUV; in vec3 vM; in vec4 vT; uniform sampler2D uT
   at: (cy: number) => void;
   band(g: number) { const on = g > 0 && g < 1; this.u.uB[0] = -200 + g * (1740 + 700); this.u.uB[1] = on ? 1 : 0; }
 }
+const P_FIGHTSAND = glsl(VS, `#version 300 es
+precision mediump float; in vec2 vUV; uniform sampler2D uTex; out vec4 finalColor; void main(){ finalColor=texture(uTex,vUV); }`, 'fightsand');
+const makeSand = (t: TextureSource) => new Mesh({ geometry: flatGeo(3) as any, shader: Shader.from({ gl: P_FIGHTSAND, resources: { uTex: t } }) as any }) as M;
 export class Fight extends Container {
   /** the knights have the whole screen */ running = false; /** the second of the fight, counted from the picture on which they still stand */ q = 0; who: Bonus = 'night'; D!: Data; key = 'a';
   film: CutFilm; readonly step = new URLSearchParams(location.search).has('step');
-  private dim = makeDim(); private red = new Sprite(Texture.WHITE); private rays = new Graphics(); private back_ = new Container(); name_ = new Container(); private one?: Name; private two?: Name; private rib?: Sprite; private ribs?: Sprite; private fx = new Layer('normal', 44);
+  private dim = makeDim(); private red = new Sprite(Texture.WHITE); private back_ = new Container(); name_ = new Container(); private one?: Name; private two?: Name; private rib?: Sprite; private ribs?: Sprite; private fx = new Layer('normal', 44);
   private sheets: Record<string, Sheet> = {}; private files: string[] = []; private getting: Promise<void> | null = null; private ok = false; private have: Bonus | null = null; private said = 0; private lost = 0; private slow = 0; private own = false; private sand?: M; private view_: { c: number[]; h: number[] } | null = null; /** the name has left (it goes onto the doors); the line under it rolls up: 1 open, 0 gone */ fold = -1;
   constructor(public h: Host) {
-    super(); this.eventMode = 'none'; this.visible = false; this.film = new CutFilm(W, H, this.step); for (const [a, w, x, y] of J.rays) this.rays.poly([Math.cos(a) * x, Math.sin(a) * y, Math.cos(a - w) * 2300, Math.sin(a - w) * 2300, Math.cos(a + w) * 2300, Math.sin(a + w) * 2300]).fill(0xffffff);
-    this.back_.addChild(this.dim.m, this.red, this.rays); this.addChild(this.back_, this.film, this.fx, this.name_);
+    super(); this.eventMode = 'none'; this.visible = false; this.film = new CutFilm(W, H, this.step);
+    this.back_.addChild(this.dim.m, this.red); this.addChild(this.back_, this.film, this.fx, this.name_);
   }
   static pictures(m: Bonus) { const S = (n: string) => new Sheet(TIER, n).files; return [...S('gopen'), ...S('title_' + KEY[m]), ...(m === 'night' ? S('gate') : m === 'flood' ? S('shield') : S('doors'))]; }
   /** the smaller film is sharp enough for a small window, and for a machine that already draws coarsely */
   static movie(m: Bonus, wide: number) { return ((globalThis as any).__TIER ? TIER : wide <= 1250 ? 'sd' : TIER) + '/fight_' + KEY[m] + '.mp4'; }
   private static get wide() { return innerWidth * (renderer()?.resolution ?? 1); }
-  /** in the quiet time after the start: fetched, not unpacked */
-  static async quiet() { for (const m of ['night', 'flood', 'free'] as Bonus[]) { for (const f of Fight.pictures(m)) await keep(f); await fetchFilm(Fight.movie(m, Fight.wide)); await new Promise(r => setTimeout(r, 150)); } }
+  /** in the quiet time after the start */
+  static async quiet() { for (const m of ['night', 'flood', 'free'] as Bonus[]) { await hold(Fight.pictures(m)); await fetchFilm(Fight.movie(m, Fight.wide)); } }
   sheet(n: string) { return this.sheets[n]; }
   /** the book says there will be a fight, and who wins it */
   prepare(m: Bonus): Promise<void> {
     if (this.have === m && (this.getting || this.ok)) return this.getting ?? Promise.resolve(); this.release(); this.have = m; this.ok = false;
     const p = (async () => {
       try {
-        this.files = Fight.pictures(m); await Promise.all(this.files.map(f => load(f))); if (this.have !== m) return; for (const f of this.files) { upload(f); await breath(); }
+        this.files = Fight.pictures(m); await loadAll(this.files); if (this.have !== m) return;
         for (const n of ['gopen', 'title_' + KEY[m], m === 'night' ? 'gate' : m === 'flood' ? 'shield' : 'doors']) this.sheets[n.startsWith('title') ? 'title' : n] = new Sheet(TIER, n).ready(); this.build(m); await this.film.load(Fight.movie(m, Fight.wide)); if (this.have === m) this.ok = true;
       } catch (e) { console.warn('no fight', e); } finally { if (this.have === m) this.getting = null; }
     })(); if (this.have === m) this.getting = p; return p;
@@ -146,15 +152,14 @@ export class Fight extends Container {
   private lay([z, mx, my, e]: number[], [S, x, y]: number[]) {
     const f = this.film, D = this.D, s = f.shown + 1e-3, jump = D.jump > 0 && s >= (D.jump + 2) / 120, n = Math.floor(s * 24), hit = STAB_PICTURE && !jump ? D.flat[String(n)] ?? 0 : 0; if (jump) { f.position.set(x, y); f.scale.set(S); } else { f.position.set(x + S * (mx + e), y + S * my); f.scale.set(S * z); }
     if (jump !== (this.getChildIndex(f) > this.getChildIndex(this.name_))) this.setChildIndex(this.name_, jump ? 1 : this.children.length - 1);
-    f.flat(hit === 1 ? [14 / 255, 8 / 255, 18 / 255] : hit === 2 ? [1, 226 / 255, 178 / 255] : null); this.red.visible = hit > 0; this.rays.visible = false; /* his rule: no rays */ if (hit) { const pl = this.h.pl(); this.red.position.set(-60, -60); this.red.width = pl.W + 120; this.red.height = pl.H + 120; this.red.tint = hit === 1 ? 0x96161e : 0x140c18; this.rays.tint = hit === 1 ? 0xed4d29 : 0x6b1217; this.rays.position.set(x + S * (z * D.sx + mx + e), y + S * (z * D.sz + my)); this.rays.scale.set(Math.max(S, Math.hypot(pl.W, pl.H) / 2200)); }
+    f.flat(hit === 1 ? [14 / 255, 8 / 255, 18 / 255] : hit === 2 ? [1, 226 / 255, 178 / 255] : null); this.red.visible = hit > 0; if (hit) { const pl = this.h.pl(); this.red.position.set(-60, -60); this.red.width = pl.W + 120; this.red.height = pl.H + 120; this.red.tint = hit === 1 ? 0x96161e : 0x140c18; }
   }
   /** the widest the film's picture ever is laid: the arena is never smaller than it stands in the game */
   private rest(): [number, number, number] { const pl = this.h.pl(); if (pl.kind !== 'port') return this.view(0); const v = this.track(), s = pl.W / 2 / Math.max(...v.h); return [s, pl.W / 2 - 960 * s, Math.min(pl.arena.y + GY * pl.arena.s, pl.H * .92) - GY * s]; }
   /** the camera moves aside: the sand slides more the nearer it is, the wall stays. e: how far where they stand; row: the arena's own line where wall and sand meet */
   private slide(e: number, row: number) {
     const sc = this.h.scene, pl = this.h.pl(); if (Math.abs(e) < .3) { if (this.sand) this.sand.visible = false; return; }
-    if (!this.sand) this.sand = new Mesh({ geometry: flatGeo(3) as any, shader: Shader.from({ gl: { vertex: VS, fragment: `#version 300 es
-precision mediump float; in vec2 vUV; uniform sampler2D uTex; out vec4 finalColor; void main(){ finalColor=texture(uTex,vUV); }`, name: 'fightsand' }, resources: { uTex: sc.still.rt.source } }) as any }) as M;
+    if (!this.sand) this.sand = makeSand(sc.still.rt.source);
     const m = this.sand, R = m.shader!.resources as any; if (R.uTex !== sc.still.rt.source) R.uTex = sc.still.rt.source; if (m.parent !== sc) sc.addChildAt(m, sc.getChildIndex(sc.still.low) + 1); m.visible = true; const y0 = pl.arena.y + row * pl.arena.s, y1 = pl.H, gy = pl.arena.y + GY * pl.arena.s, d = e * Math.min(1.9, (y1 - y0) / (gy - y0)), w = pl.W, P: number[] = [], U: number[] = [], v0 = y0 / Math.ceil(pl.H), v1 = 1;
     for (const k of [-1, 0, 1]) { P.push(k * w, y0, (k + 1) * w, y0, (k + 1) * w + d, y1, k * w + d, y1); const a = k ? 1 : 0, b = 1 - a; U.push(a, v0, b, v0, b, v1, a, v1); } attr(m, 'aPosition', P); attr(m, 'aUV', U);
   }
@@ -178,3 +183,4 @@ precision mediump float; in vec2 vUV; uniform sampler2D uTex; out vec4 finalColo
   place() { this.view_ = null; if (this.running) this.frame(); }
 }
 export const words = (m: Bonus): [string, number][] => [[NAMES[m][0], -.5], [NAMES[m][1], .5]];
+rehearse(() => makeDim().m); rehearse(() => { const p: Pic = { tex: Texture.WHITE, ax: 0, ay: 0, k: 1, w: 1, h: 1 }, n = new Name(p, p); n.at(0); return n; }); rehearse(() => makeSand(src('')));

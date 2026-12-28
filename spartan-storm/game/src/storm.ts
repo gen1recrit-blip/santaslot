@@ -1,7 +1,7 @@
 /** The FLOODED ARENA's weather, drawn live: the sea (the very waves of blender/flood_water2.py, worked out on the graphics card), the banks of cloud with lights in them, the rain in one batch, the light of a bolt on the walls,
  *  and Paint, one batch for everything that is drawn with a line round it: foam, splashes, drops, bolts (flood_splash.py, floodfilm.py). Units are pixels of the 1920 x 1080 film. */
 import { Buffer, BufferUsage, Geometry, Mesh, Shader, type TextureSource, UniformGroup } from 'pixi.js';
-import { rng } from './gen'; import { src } from './files';
+import { rng } from './gen'; import { src } from './files'; import { glsl, type Gl, rehearse } from './prog';
 const TW = Math.PI * 2, HEAD = `#version 300 es
 precision highp float; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix;
 vec4 put(vec2 p){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; return vec4((m*vec3(p,1.)).xy,0.,1.); }
@@ -11,7 +11,7 @@ bool gone(vec2 p){ return (p.x>uHole.x&&p.x<uHole.z&&p.y>uHole.y&&p.y<uHole.w)||
 `;
 const v4 = () => ({ value: new Float32Array(4), type: 'vec4<f32>' as const }), f1 = (v = 0) => ({ value: v, type: 'f32' as const }), holes = () => ({ uHole: v4(), uHole2: v4() });
 class Base extends Mesh<Geometry, Shader> {
-  u: any; constructor(geometry: Geometry, vertex: string, fragment: string, name: string, res: Record<string, any>, ug: UniformGroup) { super({ geometry: geometry as any, shader: Shader.from({ gl: { vertex, fragment, name }, resources: { ...res, storm: ug } }) as any }); this.u = ug.uniforms; this.eventMode = 'none'; this.cullable = false; }
+  u: any; constructor(geometry: Geometry, gl: Gl, res: Record<string, any>, ug: UniformGroup) { super({ geometry: geometry as any, shader: Shader.from({ gl, resources: { ...res, storm: ug } }) as any }); this.u = ug.uniforms; this.eventMode = 'none'; this.cullable = false; }
   /** what the board and the name hide, in this mesh's own units: nothing of it is drawn there */ hole(a: number[], b?: number[]) { this.u.uHole.set(a); this.u.uHole2.set(b ?? [0, 0, 0, 0]); }
   rest() { const R = this.shader!.resources as any; if (R.uTex) { R.uTex = src(''); if (R.uSampler) R.uSampler = src('').style; } }
   destroy(o?: any) { const g = this.geometry; this.rest(); super.destroy(o); if (g && g !== Rain.geo) g.destroy(true); }
@@ -43,12 +43,13 @@ void main(){ if(gone(vO)) discard; float dr=vK.x,A=vK.w,px=uT.z,hw=max(.55,(.75+
   vec3 b=mix(FAR,NEAR,vK.y),c=b; float th=A*1.25*pow(max(0.,cos(6.2831853*vP-.7*dr)),1.1),l=min(vV-.5*A,.5*A+th-vV); if(th>.6) c=mix(c,b*.45+LI*.55*(1.-.30*vK.y),clamp(ed(l)+.5,0.,1.));
   float j=floor(vP+.5),n=mod(j-dr*uT.y+500.,5.),s=(vP-j)*5.-.1*dr; if(abs(s)<1.&&(n<.5||(n>1.5&&n<3.5))){ float i=(s+1.)*.5,q=sin(3.14159*i),f=A*(.05+.52*pow(q,.8)*(.78+.22*cos(18.8496*i)))-vV,e=ed(f); c=mix(c,FO,clamp(e+.5,0.,1.)); c=mix(c,INK,clamp(max(.5,1.05*px)-abs(e)+.5,0.,1.)*.9*smoothstep(1.,.96,abs(s))); }
   c=c*(1.+uT.w*vec3(.75,.42,.30))+uT.w*vec3(.102,.133,.149); c=mix(c,INK,clamp(hw-abs(d)+.5,0.,1.)); float a=clamp(d+hw+.5,0.,1.); finalColor=vec4(min(c,vec3(1.))*a,a); }`;
+const P_SEA = glsl(SEA_VS, SEA_FS, 'sea');
 /** rows a to b of the sea in one mesh, the far ones first */
 export class Sea extends Base {
   constructor(W: Waves, a: number, b: number, wave: UniformGroup) {
     const S: number[] = [], R: number[] = [], Q: number[] = [], I: number[] = []; let v = 0;
     for (let n = a; n <= Math.min(b, W.rows.length); n++) { const r = W.rows[n - 1], step = Math.max(5, r.L * W.F / r.d0 / 26), N = Math.ceil(1960 / step); for (let i = 0; i <= N; i++) { const x = -20 + 1960 * i / N; for (const s of [0, 1]) { S.push(x, s, r.bot); R.push(r.D, r.L, r.a, r.ph); Q.push(r.dr, Math.min(1, r.q ** .9), r.k, r.A); } if (i < N) I.push(v, v + 1, v + 2, v + 2, v + 1, v + 3); v += 2; } }
-    super(new Geometry({ attributes: { aS: { buffer: new Float32Array(S), format: 'float32x3' }, aR: { buffer: new Float32Array(R), format: 'float32x4' }, aQ: { buffer: new Float32Array(Q), format: 'float32x4' } }, indexBuffer: new Uint16Array(I) }), SEA_VS, SEA_FS, 'sea', {}, wave);
+    super(new Geometry({ attributes: { aS: { buffer: new Float32Array(S), format: 'float32x3' }, aR: { buffer: new Float32Array(R), format: 'float32x4' }, aQ: { buffer: new Float32Array(Q), format: 'float32x4' } }, indexBuffer: new Uint16Array(I) }), P_SEA, {}, wave);
   }
   static group(j: any) { const [WL, CH, PIT, F] = j.cam; const u = new UniformGroup({ uT: v4(), uCam: v4(), ...holes() }); (u.uniforms as any).uCam.set([WL - CH, Math.sin(PIT), Math.cos(PIT), F]); return u; }
 }
@@ -62,22 +63,25 @@ void main(){ if(gone(vO)) discard; vec2 p=vO; float g=0.; vec3 h=vec3(0.); int n
   else { vec4 c=vec4(0.); if(p.y<uF.y) c=lay(at(uF,vec2(p.x+uOff.x,p.y)),vec3(.082,.106,.224),vec3(.212,.259,.435),g);          // above the picture (tall windows) more banks hang, each a little darker
     if(p.y<86.){ float r=max(1.,floor(-p.y/104.)+1.); for(float i=0.;i<2.;i++){ float k=r+i,y=p.y+104.*k; if(k<1.||y>uF.y) continue; vec4 b=lay(at(uF,vec2(p.x+uOff.x*(1.+.12*k)+k*1130.,y)),vec3(.082,.106,.224)*pow(.93,k),vec3(.212,.259,.435)*pow(.93,k),g*pow(.75,k)); c=b+c*(1.-b.a); } }
     if(c.a<.004) discard; finalColor=c; } }`;
+const P_CLOUDS = ['true', 'false'].map((w, i) => glsl(SKY_VS, SKY_FS.replace(/uOff\.w<\.5/g, w), 'clouds' + i));
 export class Clouds extends Base {
-  constructor(j: any, tex: TextureSource, public front: boolean, y0: number, y1: number, lights: UniformGroup) { super(new Geometry({ attributes: { aPosition: new Float32Array([-20, y0, 1940, y0, 1940, y1, -20, y1]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }), SKY_VS, SKY_FS.replace(/uOff\.w<\.5/g, front ? 'false' : 'true'), front ? 'clouds1' : 'clouds0', { uTex: tex, uSampler: tex.style }, lights); void j; }
+  constructor(j: any, tex: TextureSource, public front: boolean, y0: number, y1: number, lights: UniformGroup) { super(new Geometry({ attributes: { aPosition: new Float32Array([-20, y0, 1940, y0, 1940, y1, -20, y1]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }), P_CLOUDS[front ? 1 : 0], { uTex: tex, uSampler: tex.style }, lights); void j; }
   static group(j: any) { const c = j.clouds, [W, H] = c.size, u = new UniformGroup({ uOff: v4(), uF: v4(), uM: v4(), uB: v4(), uPg: v4(), uG: { value: new Float32Array(40), type: 'vec4<f32>', size: 10 }, uN: f1(), ...holes() }), U = u.uniforms as any; for (const [n, k] of [['uF', 'f'], ['uM', 'm'], ['uB', 'b']]) { const [w, h, W2, , Y] = c.lay[k]; U[n].set([w, h, W2, Y]); } U.uPg.set([1 / W, 1 / H, c.lay.f[3] / c.lay.f[1], 0]); return u; }
 }
 // ------------------------------------------------------------------ the light of a bolt on the walls and the crowd: what stands there is multiplied by up to two, spot by spot
-export class Gain extends Base { constructor(tex: TextureSource) { const ug = new UniformGroup({ uK: f1(), ...holes() }); super(new Geometry({ attributes: { aPosition: new Float32Array([0, 0, 1920, 0, 1920, 860, 0, 860]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }), SKY_VS, FRAG + `in vec2 vO; uniform sampler2D uTex; uniform float uK; void main(){ if(gone(vO)) discard; finalColor=vec4(min(texture(uTex,vO/vec2(1920.,860.)).rgb*uK,vec3(1.)),0.); }`, 'gain', { uTex: tex, uSampler: tex.style }, ug); this.blendMode = 'multiply'; } }
+const P_GAIN = glsl(SKY_VS, FRAG + `in vec2 vO; uniform sampler2D uTex; uniform float uK; void main(){ if(gone(vO)) discard; finalColor=vec4(min(texture(uTex,vO/vec2(1920.,860.)).rgb*uK,vec3(1.)),0.); }`, 'gain');
+export class Gain extends Base { constructor(tex: TextureSource) { const ug = new UniformGroup({ uK: f1(), ...holes() }); super(new Geometry({ attributes: { aPosition: new Float32Array([0, 0, 1920, 0, 1920, 860, 0, 860]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }), P_GAIN, { uTex: tex, uSampler: tex.style }, ug); this.blendMode = 'multiply'; } }
 // ------------------------------------------------------------------ rain: three depths, one draw; the card moves it
 const RAIN_VS = HEAD + `in vec4 aD; in vec4 aL; in vec2 aC; uniform vec4 uW; uniform vec4 uP; uniform vec4 uE; out float vD; out float vA; out float vH;
 void main(){ float H=uW.y+240.,W=uW.x+400.; vec2 b=aD.xy*vec2(W,H); float y=mod(b.y+aL.z*uW.z,H)-120.,x=mod(b.x+aL.z*uW.z*.20,W)-200.,xs=x-.2*(y+120.); bool f=xs+215.<uP.x||xs+50.>uP.y; if(uP.z>.5!=f||aD.w>uP.w){ gl_Position=vec4(2.,2.,0.,1.); vD=0.; vA=0.; vH=1.; return; }
   float w=aL.y*.5+1./uW.w; vec2 n=vec2(.98058,-.19612); vH=aL.y*.5; vD=aC.x*w; vA=aL.w*aD.z*uE.x; gl_Position=put(vec2(x,y)+vec2(.2,1.)*aL.x*aC.y+n*aC.x*w); }`;
+const P_RAIN = glsl(RAIN_VS, `#version 300 es
+precision highp float; in float vD; in float vA; in float vH; uniform vec4 uW; out vec4 finalColor; void main(){ float a=vA*clamp((vH-abs(vD))*uW.w+.5,0.,1.); finalColor=vec4(vec3(.72,.82,1.)*a,a); }`, 'rain');
 export class Rain extends Base {
   static geo?: Geometry;
   constructor(front: boolean, k = 1) {
     if (!Rain.geo) { const D: number[] = [], L: number[] = [], C: number[] = [], I: number[] = []; let v = 0; [[150, 44, 1.8, 1500, .34], [84, 82, 2.8, 2300, .46], [30, 132, 4.2, 3200, .50]].forEach(([n, l, w, s, a], i) => { const r = rng(3 + i); for (let j = 0; j < n * 2; j++) { const d = [r(), r(), .7 + .3 * r(), (j + .5) / n]; for (const [c, e] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { D.push(...d); L.push(l, w, s, a); C.push(c, e); } I.push(v, v + 1, v + 2, v, v + 2, v + 3); v += 4; } }); Rain.geo = new Geometry({ attributes: { aD: { buffer: new Float32Array(D), format: 'float32x4' }, aL: { buffer: new Float32Array(L), format: 'float32x4' }, aC: { buffer: new Float32Array(C), format: 'float32x2' } }, indexBuffer: new Uint16Array(I) }); }
-    const ug = new UniformGroup({ uW: v4(), uP: v4(), uE: v4() }); super(Rain.geo, RAIN_VS, `#version 300 es
-precision highp float; in float vD; in float vA; in float vH; uniform vec4 uW; out vec4 finalColor; void main(){ float a=vA*clamp((vH-abs(vD))*uW.w+.5,0.,1.); finalColor=vec4(vec3(.72,.82,1.)*a,a); }`, 'rain', {}, ug); this.u.uP[2] = front ? 1 : 0; this.u.uE[0] = k;
+    const ug = new UniformGroup({ uW: v4(), uP: v4(), uE: v4() }); super(Rain.geo, P_RAIN, {}, ug); this.u.uP[2] = front ? 1 : 0; this.u.uE[0] = k;
   }
   /** w, h: the window in film pixels; px: how many points of the card one of them has; b0, b1: where the board stands; n: how dense */
   set(t: number, w: number, h: number, px: number, b0: number, b1: number, n: number) { this.u.uW.set([w, h, t % 3600, px]); this.u.uP[0] = b0; this.u.uP[1] = b1; this.u.uP[3] = n; }
@@ -89,11 +93,12 @@ const P_VS = HEAD + `in vec2 aPosition; in vec4 aQ; in vec4 aCol; uniform vec4 u
 const P_FS = FRAG + `in vec2 vO; in vec4 vQ; in vec4 vC; uniform vec4 uK; uniform float uE[66];
 void main(){ if(gone(vO)) discard; if(uK.y>.5){ float f=clamp(vO.x/30.,0.,64.),i=floor(f); if(vO.y<mix(uE[int(i)],uE[int(i)+1],f-i)) discard; } float d=length(vQ.xy),a=clamp((vQ.z-d)*uK.x+.5,0.,1.)*vC.a; vec3 c=vQ.w>0.?mix(vC.rgb,vec3(.027,.086,.192),clamp((d-vQ.z+vQ.w)*uK.x+.5,0.,1.)):vC.rgb; finalColor=vec4(c*a,a); }`;
 export type Pt = [number, number];
+const P_PAINT = glsl(P_VS, P_FS, 'paint');
 export class Paint extends Base {
   private f: Float32Array; private i: Uint32Array; private buf: Buffer; private n = 0; private last = 0; px = 1;
   constructor(private cap: number, edge?: number[]) {
     const data = new Float32Array(cap * 28), buf = new Buffer({ data, usage: BufferUsage.VERTEX | BufferUsage.COPY_DST, shrinkToFit: false }), ix = new Uint16Array(cap * 6); for (let k = 0; k < cap; k++) ix.set([k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3], k * 6); const ug = new UniformGroup({ uK: v4(), uE: { value: new Float32Array(66), type: 'f32', size: 66 }, ...holes() });
-    super(new Geometry({ attributes: { aPosition: { buffer: buf, format: 'float32x2', stride: 28, offset: 0 }, aQ: { buffer: buf, format: 'float32x4', stride: 28, offset: 8 }, aCol: { buffer: buf, format: 'unorm8x4', stride: 28, offset: 24 } }, indexBuffer: ix }), P_VS, P_FS, 'paint', {}, ug); this.f = data; this.i = new Uint32Array(data.buffer); this.buf = buf; if (edge) { this.u.uE.set(edge.slice(0, 66)); this.u.uK[1] = 1; } this.visible = false;
+    super(new Geometry({ attributes: { aPosition: { buffer: buf, format: 'float32x2', stride: 28, offset: 0 }, aQ: { buffer: buf, format: 'float32x4', stride: 28, offset: 8 }, aCol: { buffer: buf, format: 'unorm8x4', stride: 28, offset: 24 } }, indexBuffer: ix }), P_PAINT, {}, ug); this.f = data; this.i = new Uint32Array(data.buffer); this.buf = buf; if (edge) { this.u.uE.set(edge.slice(0, 66)); this.u.uK[1] = 1; } this.visible = false;
   }
   begin() { this.n = 0; }
   end() { const a = this.n * 28, b = this.last * 28; if (b > a) this.f.fill(0, a, b); if (this.n || this.last) this.buf.update(); this.last = this.n; this.visible = this.n > 0; this.u.uK[0] = this.px; }
@@ -140,3 +145,4 @@ const BEAD = [[-1.6, .02], [-1.15, .30], [-.7, .70], [-.2, .95], [.25, .97], [.6
 const lobe = (p: number) => { p -= Math.floor(p); return Math.sqrt(Math.max(0, 1 - (2 * p - 1) ** 2)); }, rnd = (i: number, s: number) => { let h = Math.imul(i * 7919 + s * 104729 + 12345, 0x5bd1e995); h ^= h >>> 15; h = Math.imul(h, 0x27d4eb2d); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 /** a zigzag from p to q */
 export function zz(r: () => number, p: Pt, q: Pt, amp: number, n: number): Pt[] { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, P: Pt[] = [p]; let s = r() < .5 ? -1 : 1; for (let i = 1; i < n; i++) { const u = (i + .52 * r() - .26) / n, k = amp * s * (.35 + .65 * r()); P.push([p[0] + dx * u - dy / l * k, p[1] + dy * u + dx / l * k]); s = -s; } P.push(q); return P; }
+rehearse(() => new Gain(src(''))); rehearse(() => new Rain(false)); rehearse(() => new Paint(1));

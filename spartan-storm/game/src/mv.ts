@@ -1,6 +1,7 @@
 /** Smooth movement out of a few key pictures: each key slides toward the next along a small map of where every point goes (made by tools/mv.py), and they change over halfway, where both show the same thing. */
 import { Geometry, Mesh, Shader, UniformGroup, type TextureSource } from 'pixi.js';
-import { MAN, src } from './files'; import { LIGHTS, type Fires } from './lights';
+import { glsl, rehearse } from './prog';
+import { MAN, src } from './files'; import { Fires, LIGHTS } from './lights';
 const VS = `#version 300 es
 in vec2 aPosition; in vec2 aSheet; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix; uniform vec4 uColor; uniform vec4 uWorldColorAlpha; out vec2 vP; out vec4 vT;
 void main(){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; gl_Position=vec4((m*vec3(aPosition,1.0)).xy,0.0,1.0); vP=aSheet; vT=uColor*uWorldColorAlpha; }`;
@@ -23,13 +24,15 @@ void main(){
   finalColor=c*vT; }`;
 const VSL = VS.replace('out vec2 vP;', 'out vec2 vP; out vec2 vA;').replace('vP=aSheet;', 'vP=aSheet; vA=aPosition;'), FSL = FS.replace('in vec2 vP;', 'in vec2 vP; in vec2 vA;').replace('void main(){\n  vec2 pa', LIGHTS + '\nvoid main(){\n  vec2 pa').replace('finalColor=c*vT; }', 'c.rgb=lit(c.rgb,vA); finalColor=c*vT; }');
 export interface Clip { N: number; loop: boolean; keys: number[]; w: number; h: number; fw: number; fh: number; q: number; page: (i: number) => TextureSource; rect: (i: number) => number[]; psize: (i: number) => number[]; flow: TextureSource; fsize: number[]; fcols: number; mu?: number }
+const P_MORPHLIT = glsl(VSL, FSL, 'morphlit');
+const P_MORPH = glsl(VS, FS, 'morph');
 /** quads: [x0,y0,x1,y1 in the game, the same in sheet pixels] or a free list of corners */
 export class Morph extends Mesh<Geometry, Shader> {
   u: any; clip!: Clip; f = -1;
   constructor(pos: Float32Array, sheet: Float32Array, idx: Uint16Array | Uint32Array, fires?: Fires) {
     const v4 = () => ({ value: new Float32Array(4), type: 'vec4<f32>' as const }); const ug = new UniformGroup({ uRA: v4(), uRB: v4(), uBA: v4(), uBB: v4(), uMA: v4(), uMB: v4(), uK: v4(), uQ: v4(), uTint: { value: new Float32Array([1, 1, 1]), type: 'vec3<f32>' }, uRim: v4(), uMode: v4() });
     const E = src('');
-    super({ geometry: new Geometry({ attributes: { aPosition: pos, aSheet: sheet }, indexBuffer: idx }) as any, shader: (fires ? Shader.from({ gl: { vertex: VSL, fragment: FSL, name: 'morphlit' }, resources: { uA: E, uB: E, uF: E, mv: ug, fires: fires.group } }) : Shader.from({ gl: { vertex: VS, fragment: FS, name: 'morph' }, resources: { uA: E, uB: E, uF: E, mv: ug } })) as any });
+    super({ geometry: new Geometry({ attributes: { aPosition: pos, aSheet: sheet }, indexBuffer: idx }) as any, shader: (fires ? Shader.from({ gl: P_MORPHLIT, resources: { uA: E, uB: E, uF: E, mv: ug, fires: fires.group } }) : Shader.from({ gl: P_MORPH, resources: { uA: E, uB: E, uF: E, mv: ug } })) as any });
     this.u = (ug as any).uniforms; this.eventMode = 'none'; this.cullable = false;
   }
   /** only where he ever is (cells from tools/clip.py): the empty rest of the picture would cost as much as he does */
@@ -73,3 +76,4 @@ export function arenaMorph(dir: string, mode: string, hole?: number[], fires?: F
   const m = new Morph(new Float32Array(P), new Float32Array(S), new Uint16Array(I), fires), keys = Array.from({ length: j.keys }, (_, i) => i * j.gap), [sw, sh] = j.sheet;
   return m.use({ N: j.N, loop: true, keys, w: sw, h: sh, fw: Math.floor(sw / j.q), fh: Math.floor(sh / j.q), q: j.q, page: () => src(pf), rect: (i: number) => [0, i % j.cols * j.cell[0] + 2, Math.floor(i / j.cols) * j.cell[1] + 2, sw, sh, 0, 0], psize: () => j.page, get flow() { return src(ff); }, fsize: j.flow, fcols: j.cols } as any);
 }
+rehearse(() => Morph.quad(4, 4, 0, 0, 1)); rehearse(() => new Morph(new Float32Array(8), new Float32Array(8), new Uint16Array([0, 1, 2, 0, 2, 3]), new Fires()));

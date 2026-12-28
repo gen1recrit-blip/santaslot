@@ -1,20 +1,36 @@
 /** The loading screen and the way into the game (blender/loadfilm.py): both knights back to back in the arena, the thin gold line shows the real loading, they leap to their places, three cards drop, PRESS TO START;
  *  then the cards go, the name shrinks into its place on top of the board, the board falls in and the first symbols land. */
-import { BlurFilter, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js';
-import { back, clamp, mix, sm } from './clock'; import { drop, loaded, MAN, Sheet, src, TIER } from './files'; import { knightClip, Morph, type Clip } from './mv'; import { Layer } from './layer'; import type { Place } from './layout'; import { Txt } from './text';
+import { Container, Graphics, Rectangle, RenderTexture, Sprite, Texture } from 'pixi.js';
+import { back, clamp, mix, sm } from './clock'; import { drop, loaded, MAN, Sheet, src, TIER, renderer } from './files'; import { knightClip, Morph, type Clip } from './mv'; import { Layer } from './layer'; import type { Place } from './layout'; import { Txt } from './text';
 type K = 'b' | 'g'; const KN: K[] = ['g', 'b'];
 /** seconds of the film */
+/** how soft: the smaller the softer */ const SOFT_K = .85;
 const LEAP = 1.95, FULL = 4.30, FLIP = .16, CARD = [3.46, 3.80, 4.14], CR = 5 / 30, UP = .29, HANG = .06, DOWN = .25, REC = 14 / 30, HOP = .36, D1 = { g: 0, b: .09 }, D2 = { b: 0, g: .07 }, T2 = .24, TB0 = .36, TB = .80, TS = TB + .16, K0 = { b: 0, g: 20 };
 const down = (n: K) => LEAP + D1[n] + CR + UP + HANG + DOWN, there = (n: K) => T2 + D2[n] + CR + HOP, mod = (a: number, b: number) => ((a % b) + b) % b, pulse = (q: number, w = .32) => q > 0 && q < w ? Math.sin(Math.PI * q / w) : 0, eio = (u: number) => { const v = clamp(u); return v < .5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2; };
 interface Spot { x: number; y: number; s: number }
 interface Lay { u: number; a0: Record<K, Spot>; a1: Record<K, Spot>; a2: Record<K, Spot> | null; cards: { x: number[]; y: number; c: number }; logo: [number, number, number]; foot: { x: number; y: number; s: number; hw: number }; /** how far the arena is pushed up, so that there is room under their feet */ up: number; /** the cards stand on the sand (or hang over the knights) */ sand: boolean; blur: number }
 export interface StartHooks { /** the press itself */ press(): void; /** the board: so many of its units over its place; null: it stands */ board(dy: number | null): void; symbols(): Promise<void>; /** the game's own knights take over; the black one is at this picture */ knights(b: number, g: number): void; sound(n: string): void; done(): void }
 export const clip = (n: string): Clip & { ax: number; ay: number; k: number; files: string[]; cells?: number[][] } => { const d = TIER, j = MAN.json[d].load[n], F = j.pages.map((p: any[]) => d + '/' + p[0].replace('.png', '.webp')), fl = d + '/flow_' + n + '.webp'; return { N: j.N, loop: j.loop, keys: j.keys, w: j.w, h: j.h, fw: j.fw, fh: j.fh, q: j.q, page: (i: number) => src(F[j.pics[i][0]]), rect: (i: number) => j.pics[i], psize: (i: number) => [j.pages[j.pics[i][0]][1], j.pages[j.pics[i][0]][2]], get flow() { return src(fl); }, fsize: j.fpage, fcols: j.cols, ax: j.ax, ay: j.ay, k: j.k, cells: j.cells, files: [...F, fl] }; };
+/** The arena out of focus: it is painted small and shown large, which costs a fraction of a picture. After the press the sharp one stands under it and it fades. */
+class Soft {
+  /** what is seen of it */ s = new Sprite(); /** 1 out of focus .. 0 sharp */ much = 1; private host = new Container(); private half = new Sprite(); private a?: RenderTexture; private b?: RenderTexture; private open = false;
+  constructor(private scene: Container, private root: Container) { this.host.addChild(scene); this.s.eventMode = 'none'; root.addChildAt(this.s, 0); }
+  size(W: number, H: number, blur: number) {
+    const k = Math.max(.35, Math.min(1, SOFT_K / blur)), w = Math.ceil(W), h = Math.ceil(H); if (this.b && this.b.width === w && this.b.height === h && this.b.source.resolution === k) return; this.a?.destroy(true); this.b?.destroy(true);
+    this.a = RenderTexture.create({ width: w, height: h, resolution: 2 * k }); this.b = RenderTexture.create({ width: w, height: h, resolution: k }); for (const t of [this.a, this.b]) t.source.autoGarbageCollect = false; this.half.texture = this.a; this.s.texture = this.b;
+  }
+  paint() { if (this.open || !this.b) return; const r = renderer(); r.render({ container: this.host, target: this.a, clear: true } as any); r.render({ container: this.half, target: this.b, clear: true } as any); }
+  show(much: number) { this.much = much; if (much < 1 && !this.open) this.back(); this.s.alpha = much; }
+  /** the living arena is under it again */ private back() { this.open = true; this.root.addChildAt(this.scene, 0); }
+  end() { if (!this.open) this.back(); this.s.removeFromParent(); this.s.destroy(); this.half.destroy(); this.host.destroy(); this.a?.destroy(true); this.b?.destroy(true); }
+}
 export class Start extends Container {
+  /** he has pressed: it is on its way out */ get pressed() { return this.p >= 0; }
+  /** the arena behind it, for the one that paints */ get behindIt() { return this.soft?.s; }
   /** what has to be here before the screen can be shown, and the leaps, which may come a little later */
   static first() { return [...new Sheet(TIER, 'ld').files, ...clip('li_b').files, ...clip('li_g').files]; } static second() { return [...clip('lj_b').files, ...clip('lj_g').files]; }
   /** the board, the bar and the knights of the game stay away until it is their turn */ hides = true; away = 1; live = true; full = false; real = 0; /** tests: the bar runs as in the film */ film = false;
-  private ld!: Sheet; private L!: Lay; private pl!: Place; private shade = new Layer('normal', 8); private fx = new Layer('normal', 16); private men = new Container(); private cards: { c: Container; mv: (t: number) => void }[] = []; private logo = new Sprite(); private foot = new Container(); private line = new Graphics(); private pct = new Txt(8); private btn = new Sprite(); private blur: BlurFilter | null = null; private m: Record<string, { m: Morph; k?: string }> = {};
+  private ld!: Sheet; private L!: Lay; private pl!: Place; private shade = new Layer('normal', 8); private fx = new Layer('normal', 16); private men = new Container(); private cards: { c: Container; mv: (t: number) => void }[] = []; private logo = new Sprite(); private foot = new Container(); private line = new Graphics(); private pct = new Txt(8); private btn = new Sprite(); private soft: Soft | null = null; private m: Record<string, { m: Morph; k?: string }> = {};
   private t = 0; private leapt = false; private seekT = -1; private hasLeap = false; private f = { b: 0, g: 20 }; private go: Record<K, { f0: number; d: number; t: number; T: number } | null> = { b: null, g: null }; private shown = 0; private flip = -1; /** seconds since the press */ private p = -1; private quick = false; private sh = 0; private sht = 0; private hits = new Set<string>(); private dust_: { x: number; y: number; s: number; t: number }[] = []; private syms = false; private symsDone = false; private handed = false; private real0 = -1;
   constructor(private ui: Sheet, private puff: Sheet, private names: Sheet, private scene: Container, private root: Container, private H: StartHooks, private slow: boolean) { super(); this.eventMode = 'static'; this.cursor = 'default'; this.on('pointertap', () => this.press()); }
   // ---------------------------------------------------------------- its pictures
@@ -31,7 +47,7 @@ export class Start extends Container {
       }
       mv(0); this.cards.push({ c, mv });
     }
-    const p = S.pic('logo') ?? this.names.pic('stack'); this.logo.texture = p.tex; this.logo.anchor.set(.5); this.btn.visible = false; this.foot.addChild(this.line, this.pct, this.btn); this.addChild(this.shade, this.men, ...this.cards.map(c => c.c), this.fx, this.logo, this.foot); if (!this.slow) { this.blur = new BlurFilter({ strength: 2, quality: 2, resolution: 1 }); (this.blur as any).clipToViewport = false; this.scene.filters = [this.blur]; }
+    const p = S.pic('logo') ?? this.names.pic('stack'); this.logo.texture = p.tex; this.logo.anchor.set(.5); this.btn.visible = false; this.foot.addChild(this.line, this.pct, this.btn); this.addChild(this.shade, this.men, ...this.cards.map(c => c.c), this.fx, this.logo, this.foot); if (!this.slow) this.soft = new Soft(this.scene, this.root);
   }
   private knight(n: string, c: any) { const old = this.m[n]; if (old) { old.m.rest(); old.m.destroy(); } const m = Morph.cells(c, -c.ax / c.k, -c.ay / c.k, 1 / c.k); m.use(c); m.visible = false; this.men.addChildAt(m, n.endsWith('g') ? this.men.children.length : 0); this.m[n] = { m }; }
   /** the leaps are here */ leaps() { for (const n of ['b', 'g']) this.knight('lj_' + n, clip('lj_' + n)); this.hasLeap = true; }
@@ -46,11 +62,10 @@ export class Start extends Container {
       const A = pl.arena, b = Math.min(.62, W * .80 / 700), bh = 100 * b, lw = Math.min(W * .86, H * .19 * 767 / 273), ly = st + 8 + lw * 273 / 767 / 2, l1 = ly + lw * 273 / 767 / 2, sand = A.y + 945 * A.s, up = Math.max(0, sand - (H - sb - bh - 34)), floor = sand - up, by = Math.min(H - sb - bh / 2 - 12, floor + bh / 2 + Math.max(16, (H - sb - floor - bh) * .42)), room = floor - l1, c = Math.min((W - 14) / 1090, room * .50 / 624), k = Math.min((room - 624 * c - 34) / 710, W * .47 / 400), k0 = Math.min(room * .94 / 720, W * .95 / 700, .85), gap = Math.max(8, (room - 624 * c - 710 * k) / 3), cy = l1 + gap + 624 * c, mid = W / 2;
       this.L = { u: b, a0: { g: { x: mid - 150 * k0, y: floor, s: k0 }, b: { x: mid + 150 * k0, y: floor, s: k0 } }, a1: { b: { x: Math.max(W * .23, 205 * k), y: floor, s: k }, g: { x: W - Math.max(W * .23, 205 * k), y: floor, s: k } }, a2: null, cards: { x: [mid - 368 * c, mid, mid + 368 * c], y: cy, c }, logo: [mid, ly, lw], foot: { x: mid, y: by, s: b, hw: Math.min(470, W * .40 / b) }, up, sand: false, blur: 2.2 * Math.max(A.s, .4) };
     }
-    if (this.blur) { const m = this.pad; this.blur.strength = this.L.blur; this.scene.filterArea = new Rectangle(-m, -m, W + 2 * m, H + this.L.up + 2 * m); } if (this.p < 0) this.behind(this.L.up);
+    this.soft?.size(W, H, this.L.blur); if (this.p < 0) this.behind(this.L.up);
   }
-  /** a blurred picture needs a little more round its edges, or they turn dark */ private get pad() { return this.L.blur * 3 + 3; }
-  /** the arena behind it all: so far pushed up, and a touch bigger while it is blurred */
-  private behind(up: number) { const { W, H } = this.pl, z = this.blur ? 1 + 2.4 * this.pad / Math.min(W, H) * Math.min(1, this.blur.strength / this.L.blur) : 1; this.scene.scale.set(z); this.scene.position.set(W / 2 * (1 - z), (H + this.L.up) / 2 * (1 - z) - up); }
+  /** the arena behind it all: so far pushed up, and a touch bigger while it is out of focus */
+  private behind(up: number) { const { W, H } = this.pl, z = this.soft ? 1 + 2.4 * (this.L.blur * 3 + 3) / Math.min(W, H) * this.soft.much : 1; this.scene.scale.set(z); this.scene.position.set(W / 2 * (1 - z), (H + this.L.up) / 2 * (1 - z) - up); }
   /** the window as the arena has to be painted for it: a little higher when it is pushed up */
   tall(pl: Place): Place { if (pl !== this.pl) this.place(pl); return this.L.up > 0 && !this.hits.has('stand') ? { ...pl, H: pl.H + this.L.up } : pl; }
   // ---------------------------------------------------------------- the player
@@ -70,7 +85,7 @@ export class Start extends Container {
     const real = this.film ? this.curve(t) : this.real; this.shown = this.film ? real : Math.min(Math.max(this.shown, real), this.shown + step * (this.leapt ? .55 : .42)); if (this.full && this.flip < 0 && this.shown >= .9999 && t >= FULL) this.flip = t + FLIP;
     this.shade.begin(); this.fx.begin(); for (const n in this.m) this.m[n].m.visible = false; for (const n of KN) this.man(n, t, p); this.deck(t, p); this.sign(t, p); this.title(p); this.shade.end();
     for (let i = this.dust_.length - 1; i >= 0; i--) { const d = this.dust_[i], S = this.puff.seq('big'), u = d.t / .5; if (u >= 1) { this.dust_.splice(i, 1); continue; } this.fx.put(S[Math.min(S.length - 1, Math.floor(u * S.length))], d.x, d.y, d.s / .52); d.t += step; } this.fx.end();
-    if (this.blur) { const k = p < 0 ? 0 : sm((p - .08) / .5), g = this.L.blur * (1 - k); if (g < .25 * L.u) { this.scene.filters = []; this.scene.filterArea = undefined as any; this.blur.destroy(); this.blur = null; } else this.blur.strength = g; if (p >= 0) this.behind(this.L.up * (1 - sm((p - .10) / .62))); }
+    if (this.soft) { const k = p < 0 ? 0 : sm((p - .08) / .5); if (k > .9) { this.soft.end(); this.soft = null; } else this.soft.show(1 - k); if (p >= 0) this.behind(this.L.up * (1 - sm((p - .10) / .62))); this.soft?.paint(); }
     this.sht += dt; this.sh *= Math.exp(-dt * 9); if (this.sh > .3) { const z = 1 + 2.1 * this.sh * L.u / Math.min(this.pl.W, this.pl.H); this.root.scale.set(z); this.root.position.set(.45 * this.sh * Math.sin(this.sht * 97) * L.u + this.pl.W / 2 * (1 - z), this.sh * Math.cos(this.sht * 83) * L.u + this.pl.H / 2 * (1 - z)); } else if (this.sh) { this.sh = 0; this.root.scale.set(1); this.root.position.set(0, 0); }
     if (p >= 0) this.into(p);
   }
@@ -119,5 +134,5 @@ export class Start extends Container {
     const end = this.L.a2 ? there('g') + REC : TB + .5; if (!this.handed && p >= end) { this.handed = true; for (const n in this.m) this.m[n].m.visible = false; this.H.knights(this.f.b, this.f.g); }
     if (this.handed && this.symsDone && this.away === 0 && this.hits.has('stand') && !this.dust_.length) this.over();
   }
-  private over() { this.live = false; this.visible = false; if (this.sh) { this.root.scale.set(1); this.root.position.set(0, 0); } for (const n in this.m) this.m[n].m.rest(); this.H.done(); this.parent?.removeChild(this); this.destroy({ children: true }); for (const f of [...Start.first(), ...Start.second()]) if (loaded(f)) drop(f); }
+  private over() { this.live = false; this.visible = false; if (this.soft) { this.soft.end(); this.soft = null; } if (this.sh) { this.root.scale.set(1); this.root.position.set(0, 0); } for (const n in this.m) this.m[n].m.rest(); this.H.done(); this.parent?.removeChild(this); this.destroy({ children: true }); for (const f of [...Start.first(), ...Start.second()]) if (loaded(f)) drop(f); }
 }

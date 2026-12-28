@@ -1,5 +1,6 @@
 /** All lettering: one small picture of distances, sharp at any size, one draw for each Txt however many words it holds. */
 import { Buffer, BufferUsage, Geometry, Mesh, Shader } from 'pixi.js';
+import { glsl } from './prog';
 import { MAN, src } from './files';
 const VS = `#version 300 es
 in vec2 aPosition; in vec2 aUV; in vec4 aMisc; in vec4 aCol;
@@ -21,7 +22,8 @@ const BLANK = [.3]; const glyph = (font: string, ch: string) => { const G = J().
 /** width of a line, the same way the film sets it: letter widths plus sp, a space is .30 */
 export function width(s: string, size: number, sp = .05, font: 'c' | 'f' = 'c') { let w = 0; for (const ch of s) w += (ch === ' ' ? .30 : glyph(font, ch)[0]) + sp; return Math.max(0, w - sp) * size; }
 let SH: Shader | null = null;
-export function textShader() { return SH ??= Shader.from({ gl: { vertex: VS, fragment: FS, name: 'letters' }, resources: { uTex: src('ui/sdf_0.webp') } }); }
+const P_LETTERS = glsl(VS, FS, 'letters');
+export function textShader() { return SH ??= Shader.from({ gl: P_LETTERS, resources: { uTex: src('ui/sdf_0.webp') } }); }
 const F = 12; /** letters that found no room (tests look at it: it has to stay 0) */ export const lost = { n: 0 };
 export class Txt extends Mesh<Geometry, Shader> {
   private data: Float32Array; private buf: Buffer; private used = 0; private q = 0; private cap: number; key = '';

@@ -1,6 +1,7 @@
 /** MAX WIN, THE STORM (blender/bigwins.py Storm, his pick number 4): night rolls in over the arena from all sides, both leap, a white bolt goes through their crossed swords, and a bronze tablet on steps comes up out of the sand.
  *  Everything on the night's side is a film (tools/storm_film.py): wide, or upright for phones. What the night rolls over is the game itself: the edge of the clouds is worked out here. big.ts leads. */
 import { Mesh, MeshGeometry, Shader, UniformGroup } from 'pixi.js';
+import { glsl, rehearse } from './prog';
 import { CutFilm } from './cutfilm'; import { canReel } from './reel'; import { MAN, src, TIER } from './files'; import type { Place } from './layout'; import { clamp } from './clock';
 /** seconds of the film: the night begins and has closed; the tablet stands; the bolt has struck the words into it; the film ends */ export const R0 = .10, R1 = 1.50, UPRIGHT = 4.25, NAME = 5.5, END = 10.9;
 /** what is heard, by the second of the film */ const CUES: [number, string][] = [[.15, 'thunder_far'], [1.74, 'leap'], [2.29, 'clash'], [2.30, 'thunder'], [2.94, 'fall'], [3.25, 'gate_open'], [4.25, 'board'], [5.17, 'thunder'], [5.20, 'total'], [5.30, 'cheers'], [7.50, 'thunder'], [9.75, 'thunder']];
@@ -11,11 +12,12 @@ precision highp float; in vec2 vUV; in vec2 vP; in float vA; uniform sampler2D u
 float hole(vec2 p,float rho){ if(rho<.015) return 0.; vec2 q=(p-vec2(960.,620.))/vec2(1180.,1050.); float d=(length(q)-rho)*1100.; float a=atan(q.y,q.x); int k=int(floor(a/6.2831853*24.+48.));
   for(int j=-3;j<=3;j++){ vec4 b=uB[(k+j)%24]; float e=b.x+.10*sin(uR.z*1.7+b.x*3.); vec2 c=vec2(960.,620.)+vec2(cos(e)*1180.,sin(e)*1050.)*rho*(1.+b.z); d=min(d,length(p-c)-1180.*b.y*max(rho,.16)); } return smoothstep(3.,-3.,d); }
 void main(){ float m=1.; if(uR.w>0.){ vec2 p=(vP-uM.xy)*uM.z+vec2(960.,620.); float A=1.-hole(p,uR.x), B=1.-hole(p,uR.y); m=A+.52*B*(1.-A); } finalColor=vec4(texture(uTex,vUV).rgb,1.)*(m*vA); }`;
+const P_STORM = glsl(VS, FS, 'storm');
 export class Storm extends CutFilm {
   /** the second it is at */ w = 0; ok = false; private name_ = ''; private getting: Promise<void> | null = null; private uf: any; private ug: any; private cue = 0; private slow = 0; private lost = -1; /** it broke off before the words were there */ failed = false; private moving = false; private fw = 1600; private fh = 900;
   constructor(readonly test: boolean) {
     super(1, 1, test); const ug = new UniformGroup({ uB: { value: new Float32Array(96), type: 'vec4<f32>' as const, size: 24 }, uR: { value: new Float32Array(4), type: 'vec4<f32>' as const }, uM: { value: new Float32Array(4), type: 'vec4<f32>' as const } }); this.uf = (ug as any).uniforms; this.ug = ug;
-    const old = this.shader; (this as any as Mesh).shader = Shader.from({ gl: { vertex: VS, fragment: FS, name: 'storm' }, resources: { uTex: src(''), storm: ug } }) as any; old?.destroy(); void MeshGeometry;
+    const old = this.shader; (this as any as Mesh).shader = Shader.from({ gl: P_STORM, resources: { uTex: src(''), storm: ug } }) as any; old?.destroy(); void MeshGeometry;
   }
   /** upright phones have their own picture */ static movie(pl: Place) { const f = pl.kind === 'port' ? 'sd/storm_p.mp4' : TIER + '/storm.mp4'; return f in MAN.files ? f : ''; }
   /** fetched and its first picture unpacked. It stays quiet when that cannot be done */
@@ -39,3 +41,4 @@ export class Storm extends CutFilm {
     while (this.cue < CUES.length && CUES[this.cue][0] <= this.w) { const [t, n] = CUES[this.cue++]; if (this.w - t < .5) play(n); } this.edge(); return this.w >= END;
   }
 }
+rehearse(() => new Storm(true));

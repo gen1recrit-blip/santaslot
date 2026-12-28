@@ -1,7 +1,8 @@
 /** The question of the buy menu, look 2 FULL SCREEN (blender/buyconfirm.py): the gate he presses grows until its arena fills the window, the knight walks in from the left, the name slams down, then price, BUY and NO.
  *  Pictures: tools/ex_confirm.py + tools/cf.mjs. They are fetched when the menu opens, only the pressed one goes onto the graphics card, and everything is let go of when it closes. */
 import { Buffer, BufferUsage, Circle, Container, Geometry, Graphics, Mesh, Rectangle, Shader, Sprite, Texture } from 'pixi.js';
-import type { Buy } from './buy'; import { back, clamp, sm, TW } from './clock'; import { breath, drop, keep, letGo, load, MAN, type Pic, Sheet, src, TIER, upload } from './files'; import { rng } from './gen'; import { Layer } from './layer'; import type { Place } from './layout'; import { arenaMorph, Morph } from './mv'; import { gold, Txt, WHITE, width } from './text'; import { fill, say } from './words'; import { clipOf } from './worlds'; import RULES from './rules.json';
+import { glsl, rehearse } from './prog';
+import type { Buy } from './buy'; import { back, clamp, sm, TW } from './clock'; import { drop, load, loadAll, MAN, type Pic, Sheet, src, TIER } from './files'; import { rng } from './gen'; import { Layer } from './layer'; import type { Place } from './layout'; import { arenaMorph, Morph } from './mv'; import { gold, Txt, WHITE, width } from './text'; import { fill, say } from './words'; import { clipOf } from './worlds'; import RULES from './rules.json';
 const KEY = { random: 'r', night: 'n', flood: 'f', free: 'd' } as const, INK: [number, number, number] = [.10, .04, .05], hump = (u: number) => Math.sin(Math.PI * clamp(u)), eo = (u: number, p = 3) => 1 - (1 - clamp(u)) ** p;
 /** when what happens, in seconds after the press: the arena, the knights, the two lines of the name, then one after the other */
 const ABOVE = { n: 0x02030a, d: 0x031110, f: 0x242d52, r: 0x004aaf }, GROW = .35, WALK = [.16, .34], SLAM = [.40, .56], RIB = .70, SAY = .78, PLATE = .88, KEYS = [.96, 1.03], CROSS = 1.03, DONE = 1.28, LIFT = [.08, .40];
@@ -12,13 +13,14 @@ const VS = `#version 300 es
 in vec2 aPosition; in vec2 aUV; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix; uniform vec4 uColor; uniform vec4 uWorldColorAlpha; out vec2 vUV; out vec4 vT;
 void main(){ mat3 m=uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix; gl_Position=vec4((m*vec3(aPosition,1.0)).xy,0.0,1.0); vUV=aUV; vT=uColor*uWorldColorAlpha; }`, FS = `#version 300 es
 precision mediump float; in vec2 vUV; in vec4 vT; uniform sampler2D uTex; out vec4 finalColor; void main(){ finalColor=texture(uTex,vUV)*vT; }`;
+const P_NET = glsl(VS, FS, 'net');
 /** a picture that lives: a net of points over it, moved a little every frame. Its own shader, so that the picture can be let go of (rest) */
 class Net extends Mesh<Geometry, Shader> {
   b0: Float32Array; d: Float32Array; private buf: Buffer;
   constructor(p: Pic, public nx: number, public ny: number) {
     const n = nx * ny, b = new Float32Array(n * 2), uv = new Float32Array(n * 2), I = new Uint16Array((nx - 1) * (ny - 1) * 6), w = p.w * p.k, h = p.h * p.k, F = p.tex.frame, S = p.tex.source, W = S.pixelWidth, H = S.pixelHeight; let q = 0;
     for (let i = 0; i < n; i++) { const u = (i % nx) / (nx - 1), v = Math.floor(i / nx) / (ny - 1); b[i * 2] = (u - p.ax) * w; b[i * 2 + 1] = (v - p.ay) * h; uv[i * 2] = (F.x + u * F.width) / W; uv[i * 2 + 1] = (F.y + v * F.height) / H; if (u < 1 && v < 1) { I.set([i, i + 1, i + nx, i + 1, i + nx + 1, i + nx], q); q += 6; } }
-    const d = b.slice(), buf = new Buffer({ data: d, usage: BufferUsage.VERTEX | BufferUsage.COPY_DST }); super({ geometry: new Geometry({ attributes: { aPosition: { buffer: buf, format: 'float32x2' }, aUV: uv }, indexBuffer: I }) as any, shader: Shader.from({ gl: { vertex: VS, fragment: FS, name: 'net' }, resources: { uTex: S } }) as any }); this.b0 = b; this.d = d; this.buf = buf; this.eventMode = 'none'; this.cullable = false;
+    const d = b.slice(), buf = new Buffer({ data: d, usage: BufferUsage.VERTEX | BufferUsage.COPY_DST }); super({ geometry: new Geometry({ attributes: { aPosition: { buffer: buf, format: 'float32x2' }, aUV: uv }, indexBuffer: I }) as any, shader: Shader.from({ gl: P_NET, resources: { uTex: S } }) as any }); this.b0 = b; this.d = d; this.buf = buf; this.eventMode = 'none'; this.cullable = false;
   }
   done() { this.buf.update(); }
   rest() { (this.shader!.resources as any).uTex = src(''); }
@@ -49,11 +51,11 @@ export class Confirm extends Container {
   static files(b: Buy) { const j = MAN.json[TIER], k = KEY[b], d = TIER + '/'; if (!j['cf_' + k]) return []; return [...new Sheet(TIER, 'cf').files, d + 'cf_bg_' + k + '.webp', ...new Sheet(TIER, 'cf_' + k).files, ...(k === 'f' ? [d + 'cf_sky.webp'] : []), ...(k === 'r' ? [] : k === 'd' ? clipOf('cf_fireg', j.cf.fireg).files : clipOf('cf_fire', j.cf.fire).files)]; }
   private static all() { return [...new Set((Object.keys(KEY) as Buy[]).flatMap(k => Confirm.files(k)))]; }
   /** the menu is open: bring them here, quietly, one after the other */
-  static async fetch() { for (const f of Confirm.all()) try { await keep(f); } catch { /* it is asked for again when he presses */ } }
-  forget() { for (const f of Confirm.all()) { letGo(f); drop(f); } this.want = null; this.got = null; }
+  private static open_ = false; static async fetch() { Confirm.open_ = true; for (const f of Confirm.all()) { if (!Confirm.open_) return; try { await load(f, undefined, true); } catch { /* it is asked for again when he presses */ } } }
+  forget() { Confirm.open_ = false; for (const f of Confirm.all()) drop(f); this.want = null; this.got = null; }
   private want: Buy | null = null; private got: Promise<void> | null = null;
   /** his finger is on that gate: onto the graphics card with it */
-  ready(b: Buy) { if (this.want === b && this.got) return this.got; if (this.k) return this.got ?? Promise.resolve(); if (this.want) for (const f of Confirm.files(this.want)) if (!Confirm.files(b).includes(f)) drop(f); this.want = b; return this.got = (async () => { await Promise.all(Confirm.files(b).map(f => load(f))); for (const f of Confirm.files(b)) { upload(f); await breath(); } })(); }
+  ready(b: Buy) { if (this.want === b && this.got) return this.got; if (this.k) return this.got ?? Promise.resolve(); this.want = b; return this.got = loadAll(Confirm.files(b)); }
   /** true when it stands there */
   async open(b: Buy, ui: Sheet, menu: Sheet, now: () => [Place, GateAt]) { await this.ready(b); const [pl, at] = now(); this.k = b; this.ui = ui; this.pl = pl; this.at = at; this.build(b, menu); this.q = 0; this.dir = 1; this.g = -1; this.was = 0; this.live = this.visible = true; this.position.set(0, 0); this.place(pl, at); this.words(); this.update(0); }
   private build(b: Buy, menu: Sheet) {
@@ -105,7 +107,7 @@ export class Confirm extends Container {
   /** NO, X or Escape */
   away() { if (!this.live || this.dir < 0 || this.g >= 0) return; this.dir = -1; this.q = Math.min(this.q, DONE); this.snd('leave'); this.onNo(); }
   private yes() { if (this.g >= 0) return; this.g = 0; this.snd('press'); this.onYes(); }
-  private close() { this.live = this.visible = false; this.shake = 0; const b = this.k; this.k = null; this.clear(); if (b) for (const f of Confirm.files(b)) drop(f); this.want = null; this.got = null; this.onGone(); }
+  private close() { this.live = this.visible = false; this.shake = 0; this.k = null; this.clear(); this.want = null; this.got = null; this.onGone(); }
   update(dt: number) {
     if (!this.live) return; const t = this.t += dt; if (this.g >= 0) { this.g += dt; if (this.g > LIFT[0] + LIFT[1]) return this.close(); } else { this.q = this.dir > 0 ? this.q + dt : this.q - dt * 2.3; if (this.q <= 0 && this.dir < 0) return this.close(); } const q = this.q, on = this.dir > 0, { W, H } = this.pl, u = H / 1080, p = (a: number, d = .20) => { const v = clamp((q - a) / d); return v <= 0 ? 0 : on ? back(v) : sm(v); };
     // the opening grows, the arena in it with it
@@ -134,3 +136,4 @@ export class Confirm extends Container {
     const N = this.fore, { W, H } = this.pl, u = H / 1080; N.begin(); if (k === 'f') { const p = this.P!.pic('rain'); for (const [a, c, v] of this.rain) { const y = (c * 1.35 + t * 1.75 * v) % 1.35 - .15, z = v * 1.05 * u; N.put(p, (a * 1.3 * W + y * H * .20) % (1.3 * W) - .15 * W, y * H, z, z, -.197, .46 * v); } } else if (k === 'd') { const p = this.P!.pic('soul'); for (let i = 0; i < 26; i++) { const [a, c, v, e] = this.rain[i], q = (t / (4 + 5 * e) + c) % 1, z = v * .8 * u * (1 - .35 * q); N.put(p, a * W + 26 * u * Math.sin(q * 9 + i), H * (1.03 - q * .95), z, z, Math.PI + .5 * Math.cos(q * 9 + i), Math.min(1, q * 7) * Math.min(1, (1 - q) * 3.2) * .9); } } N.end();
   }
 }
+rehearse(() => new Net({ tex: Texture.WHITE, ax: 0, ay: 0, k: 1, w: 1, h: 1 }, 2, 2));

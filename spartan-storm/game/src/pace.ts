@@ -3,7 +3,10 @@ import type { Renderer } from 'pixi.js';
 const RES = [2, 1.5, 1.25, 1, .8, .65]; let MOST = 4.6e6;
 export class Pace {
   /** 0 everything moves, 1 the arena moves 12 times a second, 2 the arena stands still */ calm = 0; res = 1; private i = 0; private t: number[] = []; private last = 0; private hz = 60; private skip = 1; private n = 0; private win: number[] = []; private since = 0; private log: { res: number; med: number; i: number; calm: number }[] = []; private locked = false; private first = 0; private startI = 0; draws = 0; private counting = false; private box: HTMLElement | null = null; private js = 0; name = ''; slow = false; private start_ = 0; private quiet = 0; private hist: string[] = [];
-  onRes: (res: number) => void = () => { };
+  /** counted before anything is drawn: a phone that saves power, or a page inside a page that has not been touched yet, only gives 30 pictures a second */ private bare: number[] = []; private held30 = false;
+  probe() { let l = 0; const go = (t: number) => { if (l) this.bare.push(t - l); l = t; if (this.start_) { this.held30 = this.thirty(); return; } if (this.bare.length > 240) this.bare.splice(0, 120); requestAnimationFrame(go); }; requestAnimationFrame(go); }
+  private thirty() { const s = this.bare.slice().sort((a, b) => a - b); return s.length > 12 && s[Math.floor(s.length * .25)] > 30; }
+  onRes: (res: number) => void = () => { }; private due = false; /** the new size is on the screen */ taken() { this.due = false; this.rest(); }
   constructor(phone: boolean, W: number, H: number) { if (phone) MOST = 3.2e6; const d = window.devicePixelRatio || 1, want = Math.min(d, 2); this.res = this.cap(want, W, H); this.i = RES.findIndex(r => r <= want + .01); if (this.i < 0) this.i = 3; this.startI = this.i; }
   private cap(r: number, W: number, H: number) { return Math.max(.4, Math.min(r, Math.sqrt(MOST / Math.max(1, W * H)))); }
   /** the picture may never have more than so many pixels, however big the window is */
@@ -24,12 +27,12 @@ export class Pace {
   /** a moment that says nothing about the machine (loading, a resize): it is not counted */
   rest(ms = 600) { this.quiet = Math.max(this.quiet, performance.now() + ms); this.win.length = 0; this.since = performance.now(); }
   private watch(gap: number, now: number) {
-    this.t.push(now, gap); while (this.t.length > 2 && now - this.t[0] > 5000) this.t.splice(0, 2); if (this.box) this.draw(now); if (now < this.quiet || gap > 400) return; this.win.push(gap); const first = this.first === 0, full = first ? this.win.length >= 90 || now - this.since > 3000 : now - this.since > 2000 && this.win.length > 8; if (!full) return;
-    const s = this.win.slice().sort((a, b) => a - b), med = s[s.length >> 1]; this.first++; this.win = []; this.since = now; const goal = Math.max(20, 1000 * this.skip / this.hz * 1.25); if (this.locked || med <= goal) { return; }
+    this.t.push(now, gap); while (this.t.length > 2 && now - this.t[0] > 5000) this.t.splice(0, 2); if (this.box) this.draw(now); if (now < this.quiet || gap > 400 || this.due) return; this.win.push(gap); const first = this.first === 0, full = first ? this.win.length >= 90 || now - this.since > 3000 : now - this.since > 2000 && this.win.length > 8; if (!full) return;
+    const s = this.win.slice().sort((a, b) => a - b), med = s[s.length >> 1]; this.first++; this.win = []; this.since = now; if (this.held30) { if (med < 26) this.held30 = false; else if (med < 37) return; } const goal = Math.max(20, 1000 * this.skip / this.hz * 1.25); if (this.locked || med <= goal) { return; }
     this.log.push({ res: this.res, med, i: this.i, calm: this.calm }); const L = this.log, a = L[L.length - 4];
     // a screen or a phone that only gives 30 pictures a second (saving power): being coarser does not help, so everything goes back
-    if (a && med > a.med * .93 && Math.abs(med - 1000 / 30) < 2.5) { this.locked = true; this.i = a.i; this.calm = 0; this.hist.push('held at 30 by the device'); this.onRes(this.res); this.rest(); return; }
-    if (med > 45 && this.i < 3) this.i = 3; else if (this.i < RES.length - 1 && RES[this.i + 1] >= .8) this.i++; else if (this.calm < 2) this.calm++; else if (this.i < RES.length - 1) this.i++; else { this.locked = true; return; } if (med > 60 && this.calm < 2) this.calm = 2; this.hist.push(Math.round(med) + ' ms > ' + RES[this.i] + (this.calm ? ' calm ' + this.calm : '')); this.onRes(this.res); this.rest(500);
+    if (a && med > a.med * .93 && Math.abs(med - 1000 / 30) < 2.5) { this.locked = true; this.i = a.i; this.calm = 0; this.due = true; this.hist.push('held at 30 by the device'); this.onRes(this.res); this.rest(); return; }
+    if (med > 45 && this.i < 3) this.i = 3; else if (this.i < RES.length - 1 && RES[this.i + 1] >= .8) this.i++; else if (this.calm < 2) this.calm++; else if (this.i < RES.length - 1) this.i++; else { this.locked = true; return; } if (med > 60 && this.calm < 2) this.calm = 2; this.due = true; this.hist.push(Math.round(med) + ' ms > ' + RES[this.i] + (this.calm ? ' calm ' + this.calm : '')); this.onRes(this.res); this.rest(500);
   }
   // ---------------------------------------------------------------- the readout
   stats() { const g = this.t.filter((_, i) => i % 2).slice().sort((a, b) => a - b), n = g.length || 1; return { fps: +(1000 * n / Math.max(1, g.reduce((a, b) => a + b, 0))).toFixed(1), mid: +(g[n >> 1] ?? 0).toFixed(1), worst: +(g[n - 1] ?? 0).toFixed(0), js: +this.js.toFixed(2), draws: this.shown, hz: this.hz, every: this.skip, calm: this.calm, res: +this.res.toFixed(2), card: this.name, steps: this.hist }; }

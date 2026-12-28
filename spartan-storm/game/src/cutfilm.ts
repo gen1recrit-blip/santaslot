@@ -1,6 +1,7 @@
 /** A film with holes: an ordinary H.264 video whose upper half is the picture and whose lower half says how solid it is. It is laid over the living game as one flat picture.
  *  It is played by reel.ts; only a browser without its own decoder for games gets a <video> (its file straight from the server: Stake's page rules allow nothing else). */
 import { Geometry, Mesh, Shader, TextureSource, UniformGroup } from 'pixi.js';
+import { glsl, rehearse } from './prog';
 import { renderer, src, urlOf } from './files'; import { canReel, Reel } from './reel';
 const VS = `#version 300 es
 in vec2 aPosition; in vec2 aUV; uniform mat3 uProjectionMatrix; uniform mat3 uWorldTransformMatrix; uniform mat3 uTransformMatrix; uniform vec4 uColor; uniform vec4 uWorldColorAlpha; out vec2 vUV; out vec4 vT;
@@ -18,11 +19,12 @@ export function fetchFilm(path: string): Promise<Blob> {
 /** one player for every film: a phone lets it run by itself once it has been touched together with the page */
 let V: HTMLVideoElement | null = null; const player = () => { if (!V) { V = document.createElement('video'); V.muted = V.defaultMuted = true; V.playsInline = true; V.setAttribute('playsinline', ''); V.setAttribute('muted', ''); V.preload = 'auto'; (V as any).disableRemotePlayback = true; V.disablePictureInPicture = true; } return V; };
 { const bless = () => { if (canReel()) { window.removeEventListener('pointerup', bless, true); window.removeEventListener('keydown', bless, true); return; } const v = player(); if (!v.src) { try { v.load(); } catch { /* it asks again later */ } } window.removeEventListener('pointerup', bless, true); window.removeEventListener('keydown', bless, true); }; window.addEventListener('pointerup', bless, true); window.addEventListener('keydown', bless, true); }
+const P_CUTFILM = glsl(VS, FS, 'cutfilm');
 export class CutFilm extends Mesh<Geometry, Shader> {
   /** the second of the film that can be seen */ shown = -1; /** a picture has been seen since the start */ live = false; dead = false; private url = ''; private tex?: Frames; private at = -1; private fresh = false; private ask = 0; private seek_: Promise<void> | null = null; private want = -1; private u: any; private turn = 0; private reel: Reel | null = null; private pos = 0;
   constructor(public w: number, public h: number, /** tests: the clock is moved by hand */ private step = false) {
     const ug = new UniformGroup({ uFlat: { value: new Float32Array(4), type: 'vec4<f32>' as const } });
-    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array([0, 0, w, 0, w, h, 0, h]), aUV: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }) as any, shader: Shader.from({ gl: { vertex: VS, fragment: FS, name: 'cutfilm' }, resources: { uTex: src(''), cut: ug } }) as any });
+    super({ geometry: new Geometry({ attributes: { aPosition: new Float32Array([0, 0, w, 0, w, h, 0, h]), aUV: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]) }, indexBuffer: new Uint16Array([0, 1, 2, 0, 2, 3]) }) as any, shader: Shader.from({ gl: P_CUTFILM, resources: { uTex: src(''), cut: ug } }) as any });
     this.u = (ug as any).uniforms; this.eventMode = 'none'; this.cullable = false; this.visible = false;
   }
   /** both of them in one colour, or as they are */
@@ -66,3 +68,4 @@ export class CutFilm extends Mesh<Geometry, Shader> {
   settle() { const p = this.seek_; this.seek_ = null; return p; }
   unload() { this.turn++; this.visible = false; this.live = false; this.want = -1; if (this.reel) { this.reel.close(); this.reel = null; } const v = V; if (v && this.url) { if (this.ask && v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(this.ask); v.pause(); v.removeAttribute('src'); v.load(); } this.url = ''; (this.shader!.resources as any).uTex = src(''); this.tex?.destroy(); this.tex = undefined; }
 }
+rehearse(() => new CutFilm(4, 4));

@@ -14,7 +14,7 @@ export interface Stage { black?: Knight; gold?: Knight; place: Place }
 export interface Extras {
   /** the clash and the words of a big win or the total of a bonus */
   big(amount: number, x: number, label: 'big' | 'total' | 'max'): Promise<void>;
-  gates(at: Pos[], spins: number): Promise<void>; fight(w: Bonus): Promise<void>; enter(m: Bonus, spins: number): Promise<void>; leave(): Promise<void>; left(n: number, step: number, pop: boolean): void; round(e: { round: number; add: number; step: number; left: number }): Promise<void>; more(add: number, left: number, at: Pos[]): Promise<void>;
+  gates(at: Pos[], spins: number): Promise<void>; fight(w: Bonus): Promise<void>; enter(m: Bonus, spins: number): Promise<void>; /** the bonus waits for his press */ ask(m: Bonus, spins: number): Promise<void>; /** his press, if something waits for it */ go(): boolean; /** nothing moves right now (a bonus spin is about to begin) */ still(): void; leave(): Promise<void>; left(n: number, step: number, pop: boolean): void; round(e: { round: number; add: number; step: number; left: number }): Promise<void>; more(add: number, left: number, at: Pos[]): Promise<void>;
   /** the book is here: whatever it needs later can be fetched now */ ready(b: Book): void; done(): void;
   beaten(e: Beaten, mode: Mode): Promise<boolean>; toast(s: string): void; open(what: 'buy' | 'menu' | 'sound' | 'auto' | 'bets'): void; /** a short message: too little balance, no connection, the limit is reached */ tell(k: 'poor' | 'poorBuy' | 'lost' | 'ended' | 'error' | 'limit', v?: Record<string, string>): void;
 }
@@ -39,7 +39,7 @@ export class Game {
   setBoost(on: boolean) { if (this.busy || this.auto || this.shut || on === this.boost) return; const from = this.cost; this.boost = on; const to = this.cost; void this.clock.run(.25, q => { this.shownBet = q >= .25 ? -1 : from + (to - from) * sm(q / .25); this.paint(); }); }
   setBet(i: number) { if (this.busy || this.auto || this.shut) return; this.bi = clamp(i, 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); }
   private rep = 0; hold(a: Act, down: boolean) { clearTimeout(this.rep); if (!down || (a !== 'plus' && a !== 'minus')) return; const go = (n: number) => { if (this.busy || this.auto || this.shut) return; this.bi = clamp(this.bi + (a === 'plus' ? 1 : -1), 0, this.ses.bets.length - 1); this.shownWin = 0; this.paint(); this.rep = window.setTimeout(() => go(n + 1), n ? 90 : 420); }; go(0); }
-  press() { if (this.shut) return; if (this.auto) { this.stopAuto(); return; } if (this.busy) { if (this.noSkip) return; this.hurry = true; this.pace(); return; } void this.round(this.play); }
+  press() { if (this.x.go() || this.shut) return; if (this.auto) { this.stopAuto(); return; } if (this.busy) { if (this.noSkip) return; this.hurry = true; this.pace(); return; } void this.round(this.play); }
   /** a tap while a fight is on: faster, and autoplay goes on */ quick() { if (this.noSkip) return; this.hurry = true; this.pace(); }
   stopAuto() { this.auto = 0; this.paint(); }
   /** autoplay: until the spins are used up, or one of the limits he set is reached, or he presses stop */
@@ -75,7 +75,7 @@ export class Game {
     for (let n = 0; n < E.length; n++) {
       const e = E[n]; switch (e.t) {
         case 'reveal': {
-          this.hurry = this.hurry && this.auto > 0 ? this.hurry : false; this.pace(); if (e.mode !== 'base') { this.x.left(e.left ?? 0, e.step ?? 1, true); this.step = e.step ?? 1; }
+          this.hurry = this.hurry && this.auto > 0 ? this.hurry : false; this.pace(); if (e.mode !== 'base') { this.x.still(); this.x.left(e.left ?? 0, e.step ?? 1, true); this.step = e.step ?? 1; }
           if (e.mode === 'base') { let T = 9; for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) if (kind(e.grid[i][j]) === 'challenger') T = Math.min(T, this.board.outLeft + D.landsAt(i, j)); if (T < 9) this.slam(T, () => { }); }
           await this.reveal(e); break;
         }
@@ -89,7 +89,7 @@ export class Game {
         case 'tumble': await B.fall(e, this.stay); break;
         case 'gates': await this.x.gates(e.at, e.spins); break;
         case 'fight': await this.x.fight(e.winner); break;
-        case 'enter': this.mode = this.board.mode = e.mode; this.paint(); this.lock.clear(); this.step = 1; bonusFrom = this.shownWin; await this.x.enter(e.mode, e.spins); break;
+        case 'enter': this.mode = this.board.mode = e.mode; this.paint(); this.lock.clear(); this.step = 1; bonusFrom = this.shownWin; await this.x.enter(e.mode, e.spins); await this.x.ask(e.mode, e.spins); this.hurry = false; this.pace(); break;
         case 'more': await this.x.more(e.add, e.left, e.at); break;
         case 'round': await this.x.round(e); this.step = e.step; break;
         case 'max': break;

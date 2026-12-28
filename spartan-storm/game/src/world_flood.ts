@@ -2,6 +2,7 @@
  *  Drawn live by storm.ts; the arena itself (crowd, fires, banners) is scene.ts, its pictures come from tools/ex_arena.py + arena_flood.py, everything else from tools/ex_flood.py. */
 import { Container, Sprite, Texture, type UniformGroup } from 'pixi.js';
 import { back, clamp, sm, TW } from './clock'; import type { Beaten } from './book'; import { MAN, Sheet, src, TIER } from './files'; import { rng } from './gen'; import { Layer } from './layer'; import { BRD, CX, CY, type Place } from './layout'; import { Fires } from './lights'; import { Morph } from './mv'; import { alpha, Clouds, FOAM, Gain, INKW, Paint, type Pt, Rain, rgb, Sea, Waves, zz } from './storm'; import { clipOf, type Ctx, World, WORLDS } from './worlds';
+import { rehearse } from './prog';
 const D = Math.PI / 180, GY = 985, XB = 212, XG = 1742, XL = 170, NZ = 44, LOOP = 3, hump = (u: number) => Math.sin(Math.PI * clamp(u)), G24 = (v: number) => Math.floor(v * 24 + 1e-6);
 /** how bright a bolt is and how thick, picture by picture (24 a second) */
 const FLASH = [.30, 1, .80, .28, .10, .90, .62, .34, .20, .12, .06], WIDE = [.8, 1, .92, .42, 0, 1, .90, .62, .40, .22], ZW = [.8, 1, .95, .55, .30, .95, 1, .85, .45, .25, .9, 1, .8, .5, .2], ZF = [.30, 1, .80, .30, .12, .10, .10, .10, .10, .35, .85, .60, .35, .2, .1], LIT = [.22, .50, .42, .16, .08, .34, .22, .10, .04], CW = [8, 10, 11, 9, 4, 10, 7.5, 5, 2.5];
@@ -165,3 +166,4 @@ export class Flood extends World {
 }
 WORLDS.flood = Flood;
 const SMOKE0 = rgb('#0a0d1f'), SMOKE1 = rgb('#545976'), SMOKE2 = rgb('#8c94b3'), SW0 = rgb('#2b5c9e'), SW1 = rgb('#3d80cc'), SW2 = rgb('#26579e'), SWF = rgb('#f5fcff'), SWFI = rgb('#edfaff'); void FOAM;
+{ const J = MAN.json[TIER].flood; if (J) { for (const front of [false, true]) rehearse(() => new Clouds(J, src(''), front, 0, 1, Clouds.group(J))); rehearse(() => new Sea(new Waves(J), 1, 1, Sea.group(J))); } }

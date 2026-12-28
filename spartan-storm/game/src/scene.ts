@@ -1,6 +1,6 @@
 /** The place behind the board. The sky with its clouds, then all that stands still as one baked picture (still.ts), then what moves on it. */
 import { Container, Rectangle, Sprite, Texture } from 'pixi.js';
-import { bring, drop, load, loaded, MAN, Sheet, src, TIER, upload } from './files';
+import { drop, loadAll, loaded, MAN, Sheet, src, TIER } from './files';
 import { arenaMorph, type Morph } from './mv';
 import { BRD, type Place } from './layout';
 import type { Still } from './still'; import { type Ctx, type World, WORLDS } from './worlds'; import './world_free';
@@ -10,7 +10,8 @@ export class Scene extends Container {
   constructor(public still: Still) { super(); this.eventMode = 'none'; this.raw.addChild(this.walls, this.board); this.addChild(this.sky, still.top, still.low, this.live); }
   /** what belongs to a bonus alone, null in the day arena. front: in front of the board, for the root */ w: World | null = null; front = new Container(); ctx!: Ctx; private res = 1; private board_ = [true, true]; onGo: (name: string) => void = () => { };
   /** the pictures of a place, unpacked and on the graphics card, before it is needed */
-  async prepare(name: string) { const L = [...Scene.list(name, this.pl!), ...(WORLDS[name]?.files() ?? [])]; if (L.some(f => !(f in MAN.files))) throw new Error('no arena yet: ' + name); /* nothing is asked for that is not there */ await bring(L); }
+  async prepare(name: string) { const L = [...Scene.list(name, this.pl!), ...(WORLDS[name]?.files() ?? [])]; if (L.some(f => !(f in MAN.files))) throw new Error('no arena yet: ' + name); /* nothing is asked for that is not there */ await loadAll(L); }
+  /** every picture of a bonus's place */ static all(name: string, pl: Place) { return [...Scene.list(name, pl), ...(WORLDS[name]?.files() ?? [])].filter(f => f in MAN.files); }
   /** changes the place at once. Its pictures must be there (prepare); those of the place left behind are let go of */
   go(name: string) { if (name === this.world) return; const old = this.world; this.mv?.rest(); this.live.addChildAt(this.sky, 0); this.addChildAt(this.sky, 0); if (this.w) { this.w.close(); this.w = null; } this.build(name); const K = WORLDS[name]; if (K) { this.w = new K(this.ctx); this.w.sky?.(this.sky); this.addChild(this.w.behind); this.front.addChild(this.w.before); } this.onGo(name); this.place(this.pl!, this.res, ...(this.board_ as [boolean, boolean])); const now = new Set([...Scene.list(name, this.pl!), ...(K?.files() ?? [])]); for (const f of [...Scene.list(old, this.pl!), ...(WORLDS[old]?.files() ?? [])]) if (!now.has(f)) drop(f); }
   static list(name: string, pl: Place): string[] { const d = TIER + '/', n = Scene.need(pl); return [...n.map(k => d + name + '_' + k + '.webp'), d + name + '_mv.webp', d + 'flow_' + name + '.webp', d + name + '_plate.webp', ...(MAN.json[TIER][name + '_sky'] ? new Sheet(TIER, name + '_sky').files : [])]; }
@@ -37,6 +38,4 @@ export class Scene extends Container {
     this.t += dt; this.w?.update(dt); if (this.calm === 0) this.mv?.at(this.t * 24 % 48); else if (this.calm === 1 && this.mv) { const k = Math.floor(this.t * 12); if (k !== this.last) { this.last = k; this.mv.at(k * 2 % 48); this.still.over(this.crowd); } }
     if (this.calm < 2) for (const c of this.clouds) { c.x -= c.v * dt; if (c.x < -c.w) c.x += 2600; c.s.x = c.x; }
   }
-  static async warm(name: string, pl: Place) { for (const f of Scene.list(name, pl)) { await load(f); upload(f); } }
-  static drop(name: string) { for (const k of ['l', 'c', 'r', 'mv', 'plate']) drop(TIER + '/' + name + '_' + k + '.webp'); drop(TIER + '/flow_' + name + '.webp'); }
 }
